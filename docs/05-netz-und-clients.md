@@ -55,9 +55,10 @@ Alle Switches mit ihren Verbindungen, die CNI per LLDP erkennt.
 - **Wo steckt das Kabel?** Jede Linie beginnt direkt unter (oder über) dem Port, an dem das Kabel steckt. Das kleine Kästchen am Linienende nennt den Port, z. B. `25` oder `Trk1`. Die Beschriftung in der Mitte zeigt beide Ports und den Wert, z. B. `25⇄9 0.3 %` – wird es eng, steht dort nur der Wert.
 - **Linien führen um die Switches herum,** nie durch sie hindurch, und jede bekommt nach Möglichkeit ihre eigene Spur. Kreuzen sich zwei Linien, laufen sie möglichst gerade durch – Knicke an Kreuzungen vermeidet CNI, damit nichts wie eine Abzweigung aussieht.
 - **Hervorheben:** Mit der Maus auf eine Linie, ihre Beschriftung oder einen verbundenen Port zeigen – dann treten diese Linie und die beiden Ports hervor, alles andere wird blass. Antippen bzw. Klicken zeigt Ports, Geschwindigkeit und Datenrate als Meldung.
+- **Port-Kacheln:** Mit der Maus auf einen Port zeigen – CNI zeigt Geschwindigkeit, Auslastung, Portname und **was dranhängt**: das angeschlossene Gerät mit IP und VLAN bzw. bei Uplinks den Switch und Port gegenüber. **Klick auf den Port** öffnet die Port-Einstellungen wie in der Switch-Übersicht (Name, VLANs, an/aus, sperren, Live-Traffic). Klick daneben auf die Kachel zeigt wie bisher die Übersicht des Switches.
 - **Am Handy** stehen die Switches untereinander; die Linien laufen dann in einer Gasse am rechten Rand.
 - **Finden:** Gerät, IP, MAC, Switch oder Raum eintippen – CNI zeigt, an welchem Switch und Port es hängt.
-- **Räume bearbeiten:** Räume anlegen (z. B. FOH-Platz, Bühne links) und Switches zuordnen. Die Räume gelten auch für die Übersicht.
+- **Räume bearbeiten:** Räume anlegen (z. B. FOH-Platz, Bühne links) und Switches zuordnen. Name tippen, **Enter** – das Feld bleibt aktiv, du kannst gleich den nächsten Raum tippen. Die Räume gelten auch für die Übersicht.
 - **Nachbar** (gestrichelter Rahmen): Switches, die CNI nicht verwaltet, aber per LLDP gefunden hat. CNI liest sie nur mit – so siehst du auch Geräte dahinter.
 
 ## Clients

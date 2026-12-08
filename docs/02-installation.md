@@ -26,7 +26,13 @@ Deinstallieren: Windows-Einstellungen → Apps → CNI.
 | Demo-Modus starten | Demo in eigenem Fenster |
 | Nach Updates suchen | siehe unten |
 
-**Vom Handy auf den Laptop zugreifen:** Ab Werk ist CNI unter Windows nur auf dem Laptop selbst erreichbar. Soll die Android-App sich mit dem Laptop verbinden, in der `config.yaml` unter `web:` die Zeile `host: 127.0.0.1` in `host: 0.0.0.0` ändern, ein Passwort setzen (`password: …`) und CNI neu starten.
+**Freigabe im Netzwerk (Handy-App, Browser, Kollegen):** Das Windows-Programm hat denselben Webserver wie der Pi – ab Werk ist er aber nur auf dem Laptop selbst erreichbar. Einschalten unter **System → Allgemein → Freigabe im Netzwerk → An**:
+
+- CNI zeigt die Adressen, unter denen es erreichbar ist (z. B. `http://192.168.1.23:8080/`). Im Browser öffnen oder in der Android-App **Server suchen**.
+- **Passwort** für andere Geräte vergeben (Benutzer `admin`) – sonst kann jeder im selben Netz Switches umstellen. Das Fenster am Laptop selbst braucht nie ein Passwort.
+- Beim ersten Einschalten fragt Windows nach der Firewall: **Zugriff zulassen**. Show-Netze ohne Internet stuft Windows oft als „Öffentliches Netzwerk“ ein – dann auch dort den Haken setzen.
+- Beim Umschalten startet CNI seinen Server kurz neu (ein paar Sekunden, die Verlaufskurven beginnen neu). Die Einstellung bleibt gespeichert.
+- CNI muss am Laptop laufen, solange andere zugreifen. Fürs Dauerlaufen ist der Raspberry Pi die bessere Wahl.
 
 Unterschiede zum Pi: kein DHCP-Server, und IP-Adressen von Geräten in den Show-VLANs sieht CNI nur, wenn der Laptop selbst in diesen VLANs hängt.
 

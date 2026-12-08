@@ -63,6 +63,19 @@ Oben zeigt CNI, ob das Projekt stimmig ist (z. B. fehlendes Management-VLAN, dop
 
 „neu“ heißt: Der Switch ist noch keiner Rolle zugewiesen.
 
+### Aktive Rolle live anpassen
+
+Hat ein Switch eine Rolle bekommen, ist die Rolle „aktiv“: Bei den Switch-Rollen steht ein grüner Punkt davor, und über der Rollen-Tabelle steht **Aktiv auf Switch „…“**. Ab dann gilt:
+
+- **Was du an der Rolle änderst, wird für den Switch vorgemerkt – genau wie eine Änderung im Reiter VLANs.** Zelle umschalten, mit der Maus ziehen, Schnelleingabe, Portname, Port an/aus, Querier, IP: Alles landet unter **Änderungen** (Zähler oben, Knopf „n Änderungen prüfen“ in der grünen Leiste). Dort prüfen und anwenden.
+- Vorgemerkt wird nur, **was du gerade geändert hast**. Weicht der Switch sonst vom Projekt ab, bleibt das unberührt – dafür gibt es weiter „Projekt anwenden“.
+- Stellst du eine Zelle zurück auf den Stand des Switches, verschwindet die Vormerkung wieder.
+- **VLAN-Einstellungen des Projekts** (Name, IGMP, QoS, Jumbo) gelten für alle Rollen – eine Änderung dort wird für **alle** zugewiesenen Switches vorgemerkt, die das VLAN haben.
+- Am Switch **gesperrte Ports** werden nicht angefasst; CNI sagt Bescheid.
+- Soll eine Änderung erst einmal nur im Projekt stehen: Haken **live vormerken** in der grünen Leiste herausnehmen.
+
+So bleiben Projekt und Switch beieinander: Du arbeitest während der Produktion einfach im Projekt weiter, und das Projekt stimmt am Ende für den nächsten Aufbau.
+
 ### Suchbereich: Switches in anderen IP-Netzen
 
 Ab Werk sucht CNI in den eigenen Netzen des Rechners (z. B. `10.10.1.0/24`). Haben Switches andere Adressen – etwa Mietgeräte mit `10.10.2.x` oder `192.168.1.x` –, trägst du ihre Netze dazu ein: **Suchbereich → Ändern**.

@@ -60,7 +60,7 @@ In dem VLAN ist kein Switch als Querier eingestellt (oder er hat keine IP im VLA
 |---|---|
 | Windows: SmartScreen blockiert | **Weitere Informationen → Trotzdem ausführen** |
 | Windows: sieht nach dem Update alt aus oder Knöpfe reagieren nicht | Menü **CNI → Neu laden**; hilft das nicht, CNI schließen und neu starten |
-| Android-App findet CNI nicht | Handy im selben Netz? Pi: Port 8080. Windows: ab Werk nur lokal erreichbar – siehe [Installation](02-installation.md#windows) |
+| Android-App findet CNI nicht | Handy im selben Netz? Pi: Port 8080. Windows: ab Werk nur lokal erreichbar – **System → Freigabe im Netzwerk** einschalten und die Firewall-Frage von Windows zulassen, siehe [Installation](02-installation.md#windows) |
 | Pi: Update findet nichts | Der Pi braucht dafür kurz Internet |
 | Windows: **Export** tut nichts | Bis Version 1.46 ließ das Fenster keine Downloads zu. Ab 1.47 öffnet sich „Speichern unter“ – aktualisieren |
 | Zelle lässt sich nicht umschalten, Meldung „gesperrt“ | Der Port ist gesperrt – Portnummer antippen → **Entsperren** |
