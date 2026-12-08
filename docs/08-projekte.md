@@ -38,13 +38,29 @@ Oben zeigt CNI, ob das Projekt stimmig ist (z. B. fehlendes Management-VLAN, dop
 ## Vor Ort: Switches zuweisen
 
 1. CNI-Rechner ins Management-VLAN (siehe [Kapitel 3](03-switches-vorbereiten.md#cni-rechner-ins-management-vlan)), Projekt wählen.
-2. **Switches suchen** – zeigt alle Switches mit SNMP im Netz: IP, Name, Typ, Modell, Seriennummer, MAC.
-3. Bei jeder IP die passende **Rolle** wählen → **Zuweisen**. Die Zuordnung bleibt gespeichert.
-4. **Projekt anwenden → Vorschau**: Unter **Änderungen** stehen pro Switch die genauen Befehle. Stimmt ein Switch schon, steht dort „entspricht bereits dem Projekt“. Prüfen, anwenden, fertig.
+2. Prüfen, ob der **Suchbereich** passt (Zeile über „Switches suchen“, siehe unten).
+3. **Switches suchen** – zeigt alle Switches mit SNMP im Suchbereich: IP, Name, Typ, Modell, Seriennummer, MAC.
+4. Bei jeder IP die passende **Rolle** wählen → **Zuweisen**. Die Zuordnung bleibt gespeichert.
+5. **Projekt anwenden → Vorschau**: Unter **Änderungen** stehen pro Switch die genauen Befehle. Stimmt ein Switch schon, steht dort „entspricht bereits dem Projekt“. Prüfen, anwenden, fertig.
 
 ![Switches suchen und Rollen zuweisen](bilder/projekt-zuweisen.png)
 
 „neu“ heißt: Der Switch ist noch keiner Rolle zugewiesen.
+
+### Suchbereich: Switches in anderen IP-Netzen
+
+Ab Werk sucht CNI in den eigenen Netzen des Rechners (z. B. `10.10.1.0/24`). Haben Switches andere Adressen – etwa Mietgeräte mit `10.10.2.x` oder `192.168.1.x` –, trägst du ihre Netze dazu ein: **Suchbereich → Ändern**.
+
+![Suchbereich einstellen](bilder/projekt-suchbereich.png)
+
+- **Eigene Netze durchsuchen** – an lassen, wenn die eigenen Switches im selben Netz wie CNI liegen.
+- **Weitere Netze oder Bereiche** – pro Zeile ein Netz (`10.10.2.0/24`), ein Bereich von–bis (`10.10.2.10-60`) oder eine einzelne IP. Zusammen höchstens 4096 Adressen.
+- **Eigene IP** (nur Raspberry Pi) – CNI erreicht Switches in einem anderen IP-Netz nur mit einer eigenen Adresse in diesem Netz, außer ein Router verbindet die Netze. Trag eine **freie** Adresse mit Netzmaske ein, z. B. `10.10.2.250/24`. CNI prüft, ob sie frei ist, setzt sie selbst an der Netzwerkschnittstelle (dort, wo es die Switches erreicht) und behält sie, solange der Bereich eingetragen ist – auch nach einem Neustart. Löschst du den Bereich, nimmt CNI die Adresse wieder weg.
+- Unter jeder Zeile steht, wie CNI das Netz erreicht: „erreichbar über eth0“ passt; bei „kein eigenes Netz“ fehlt die eigene IP.
+- **Windows:** Die eigene IP trägst du selbst ein (braucht Admin-Rechte): Systemsteuerung → Netzwerk- und Freigabecenter → Adaptereinstellungen ändern → LAN-Adapter → Eigenschaften → Internetprotokoll, Version 4 → Eigenschaften → **Erweitert** → IP-Adressen → **Hinzufügen**. Das geht nur, wenn die erste Adresse fest eingestellt ist (nicht per DHCP).
+- Die Suche fragt mit der **Standard-Community**. Haben die fremden Switches eine andere, die Standard-Community vorübergehend umstellen oder die Switches danach per IP mit eigenen Zugangsdaten hinzufügen.
+
+Nach **Speichern und suchen** stehen die gefundenen Switches in der Liste und lassen sich wie gewohnt einer Rolle zuweisen.
 
 **Schutz:** CNI erkennt selbst, über welchen Port jeder Switch den CNI-Rechner sieht, und lehnt Änderungen ab, die dort das Management-VLAN entfernen würden – zusätzlich zu den geschützten Ports der Rolle.
 

@@ -11,6 +11,8 @@ Erst hier nachsehen. Wenn nichts davon hilft: Screenshot, Versionsnummer (System
 | Verbindungstest: SNMP „keine Antwort – Community oder IP prüfen“ | IP falsch, Switch nicht im Management-VLAN, SNMP aus oder andere Community | Switch vom CNI-Rechner aus anpingen. Am Switch SNMP und Community prüfen, in CNI dieselbe Community eintragen (System → Allgemein) |
 | Punkt rot, „nicht erreichbar“ | Switch aus, Kabel/Uplink weg oder Management-VLAN fehlt auf dem Weg | Uplinks prüfen: Ist das Management-VLAN auf allen Uplinks bis zum CNI-Rechner tagged? |
 | **Switches suchen** findet nichts | Rechner nicht im Management-VLAN oder Community passt nicht | Feste IP im Management-Netz am Laptop/Pi prüfen; Standard-Community unter System → Allgemein |
+| Switches mit anderen Adressen (z. B. `10.10.2.x`) werden nicht gefunden | Ihr Netz ist nicht im Suchbereich, oder CNI hat dort keine eigene Adresse | **Projekt → Suchbereich → Ändern**: Netz eintragen, auf dem Pi eine freie eigene IP dazu (siehe [Projekte](08-projekte.md#suchbereich-switches-in-anderen-ip-netzen)) |
+| Suchbereich: „Die Adresse benutzt schon ein anderes Gerät“ | Die eingetragene eigene IP ist belegt | Eine andere freie Adresse im selben Netz wählen |
 | Windows: Laptop hat IP, findet aber nichts | Windows-Firewall oder falsche Netzwerkkarte | CNI in der Firewall erlauben; die richtige Netzwerkkarte (LAN statt WLAN) mit IP im Management-Netz |
 
 ## SSH klappt nicht

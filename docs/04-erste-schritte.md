@@ -28,7 +28,7 @@ Zwei Wege:
 
 ![Switch per IP hinzufügen](bilder/system-switch-hinzufuegen.png)
 
-**Per Suche** – **Projekt → Switches suchen** findet alle Switches mit SNMP im eigenen Netz. Jedem gefundenen Switch gibst du eine Rolle aus dem Projekt (siehe [Projekte](08-projekte.md)).
+**Per Suche** – **Projekt → Switches suchen** findet alle Switches mit SNMP im Suchbereich (ab Werk das eigene Netz; weitere Netze stellst du dort unter **Suchbereich → Ändern** ein). Jedem gefundenen Switch gibst du eine Rolle aus dem Projekt (siehe [Projekte](08-projekte.md)).
 
 ## Verbindung testen
 
