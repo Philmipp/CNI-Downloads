@@ -27,7 +27,7 @@ Ab da arbeitest du wie mit jedem Projekt: Ports in den Rollen ändern, anwenden,
 **Projekt** → **Neu** (optional mit Standard-VLANs sACN 10, Dante 20, Mgmt 99). Oben wählst du das Projekt; daneben **Import**, **Export** (als `.cni.json`-Datei), **Kopie**, **Löschen**.
 
 1. **Grunddaten:** Projektname, Management-VLAN, Räume (z. B. FOH-Platz, Bühne, Video-Regie). Das Häkchen „VLANs, die nicht im Projekt sind, am Switch löschen“ räumt fremde VLANs ab – nur setzen, wenn du das wirklich willst.
-2. **VLANs:** ID, Name, IGMP an/aus. Über ⚙ QoS-Priorität und Jumbo-Frames (gilt für alle Switches). **Standard-VLANs ergänzen** fügt sACN, Dante und Mgmt hinzu.
+2. **VLANs:** ID, Name, IGMP an/aus. Über ⚙ QoS-Priorität und Jumbo-Frames (gilt für alle Switches). **Standard-VLANs ergänzen** holt die Netze aus eurer Standard-Config dazu. Das **Farbfeld** vor jedem Netz ist seine Farbe in der Planung und auf der Portbelegung – antippen, um eine eigene zu wählen (siehe [Farben der Netze](#farben-der-netze)). Bei mehr als acht Netzen ist die Liste eingeklappt; ein Tipp auf „VLANs (32)“ öffnet sie.
 3. **Switch-Rollen:** eine Rolle pro Switch-Position, z. B. FOH, Bühne-L, Video. Die Rollen stehen nach Räumen gruppiert und darin alphabetisch, Rollen ohne Raum zuletzt.
 
 ![Switch-Rollen im Projekt](bilder/projekt-rollen.png)
@@ -38,11 +38,30 @@ Pro Rolle:
 - **Modell** – bestimmt die Portanzahl (Aruba 2530, Netgear AV-Line M4250 GSM4212P, TP-Link TL-SX3206HPP, HP 1810 …).
 - **Raum** – der Switch landet beim Zuweisen in diesem Raum.
 - **Geschützte Ports** – z. B. Uplinks und der Port zum CNI-Rechner; dort bleibt das Management-VLAN immer.
+
+Die Ports der Rolle gibt es in zwei Ansichten – der Umschalter steht darüber:
+
+**Anschlüsse** – eine Zeile pro Port: was dort angeschlossen wird und in welchem Netz der Port ist. Hier planst du, welches Gerät wohin kommt (Bild oben).
+
+- **Gerät** – der Name steht später als Portname am Switch und auf der Portbelegung (PDF). Enter springt zum nächsten Port.
+- **Netz am Port** – das Netz, in dem der Port untagged ist. „– kein Netz –“ nimmt es weg; „nicht im Projekt“ heißt: CNI lässt den Port am Switch, wie er ist.
+- **weitere Netze** – was zusätzlich tagged anliegt, z. B. „+ alle 31 anderen“ bei einem Uplink. Das stellst du in der VLAN-Matrix ein.
+- Der Farbpunkt vor dem Netz ist dessen Farbe auf der Portbelegung.
+
+So reicht später ein Satz an die Kollegen: „Schau auf die Liste – du hast das DM7, also an den Port, an dem DM7 steht.“
+
+**VLAN-Matrix** – alle Netze und Ports in einer Tabelle. Die brauchst du für mehrere Netze auf einem Port (Uplinks):
+
+![VLAN-Matrix einer Rolle](bilder/projekt-matrix.png)
+
 - **Matrix** – wie unter [VLANs und Ports](06-vlans-und-ports.md): antippen, Rechtsklick, ziehen, lange drücken. Schraffierte Ports sind **nicht verwaltet** und bleiben am Switch, wie sie sind.
 - **Schnelleingabe** – z. B. Ports `1-8` → „untagged in“ → `10 sACN` → **Setzen**.
 - **Q an/aus** unter dem VLAN-Namen – diese Rolle ist in dem VLAN der IGMP-Querier.
 - **VLAN-Name** antippen – IP-Adresse des Switches in diesem VLAN (nicht verwalten / keine / DHCP / statisch).
-- **Portnummer** antippen – Portname, an/aus, geschützt und **sperren**: Ein in der Rolle gesperrter Port (Schloss) lässt sich in der Matrix, per Schnelleingabe, „Standard-Belegung laden“ oder „Vom Switch übernehmen“ nicht mehr versehentlich ändern; seine geplante Belegung wird beim Anwenden trotzdem aufgespielt. Soll CNI einen Port am echten Switch gar nicht anfassen, sperrst du ihn dort (siehe [Ports sperren](06-vlans-und-ports.md#ports-sperren)).
+
+In beiden Ansichten:
+
+- **Portnummer** antippen – Portname, an/aus, geschützt und **sperren**: Ein in der Rolle gesperrter Port (Schloss) lässt sich in der Liste, in der Matrix, per Schnelleingabe, „Standard-Belegung laden“ oder „Vom Switch übernehmen“ nicht mehr versehentlich ändern; seine geplante Belegung wird beim Anwenden trotzdem aufgespielt. Soll CNI einen Port am echten Switch gar nicht anfassen, sperrst du ihn dort (siehe [Ports sperren](06-vlans-und-ports.md#ports-sperren)).
 - **Vom Switch übernehmen** – liest einen laufenden Switch in diese Rolle ein (siehe oben).
 - **Standard-Belegung laden** – übernimmt die Belegung aus einer eurer Standard-Configs.
 - **Rolle kopieren** – praktisch für gleiche Bühnen-Switches.
@@ -50,6 +69,18 @@ Pro Rolle:
 4. **Funktionen (alle Switches):** Loop-Schutz, EEE, Dante-QoS, DHCP-Snooping für alle Aruba-Switches im Projekt. „nicht verwalten“ lässt die Einstellung an den Switches in Ruhe.
 
 Oben zeigt CNI, ob das Projekt stimmig ist (z. B. fehlendes Management-VLAN, doppelte Rollennamen, Port gibt es beim Modell nicht).
+
+### Farben der Netze
+
+Jedes Netz hat eine Farbe: als Farbpunkt in der Planung und auf der Portbelegung (PDF). CNI vergibt sie von selbst. Du kannst jedem Netz aber eine eigene geben – zum Beispiel passend zu euren Kabelfarben.
+
+![Farbe eines Netzes wählen](bilder/projekt-farben.png)
+
+- Unter **VLANs** das **Farbfeld** vor dem Netz antippen und eine Farbe wählen. **+** mischt eine beliebige eigene Farbe, **automatisch** gibt die Wahl wieder an CNI zurück.
+- Die anderen Netze behalten ihre Farbe. Nur ein Netz, das bisher fast genauso aussah wie die gewählte Farbe, weicht auf eine andere aus – zwei Netze sollen nicht gleich aussehen.
+- **Automatisch** heißt: Die Netze, die an den meisten Switches an einem Port anliegen, bekommen die acht kräftigen Farben. Weitere Netze bekommen dieselben Farben gestreift, hohl oder halb gefüllt. So lassen sich auch dreißig Netze unterscheiden – sogar schwarz-weiß gedruckt. Das Management-VLAN ist dunkelgrau, VLAN 1 hellgrau.
+- Automatische Farben können sich ändern, wenn du Ports anders belegst oder Netze dazukommen. Eine selbst gewählte Farbe bleibt.
+- Die Farbe gehört zum Projekt: Sie wird mit exportiert und gilt auch offline in der App. Am Switch ändert sie nichts.
 
 ## Vor Ort: Switches zuweisen
 
@@ -107,22 +138,33 @@ Im Fenster wählst du den Umfang:
 - **Ein Raum** – nur die Switches dieses Raums.
 - **Ein Switch** – ein einzelnes Blatt.
 
+Und mit drei Häkchen, was darauf steht (CNI merkt sich die Wahl):
+
+- **Freie Ports ohne Namen zusammenfassen** – „9–22 frei“ in einer Zeile statt vierzehn.
+- **Liste der Netze auf jedem Blatt** – ohne Haken stehen alle Netze einmal auf einer eigenen Seite, und auf den Blättern bleibt mehr Platz für die Ports.
+- **Geräteliste von A bis Z vorneweg** – jedes Gerät mit Switch, Port und Netz (ab zwei Switches).
+
 **So ist ein Blatt aufgebaut:**
 
 - **Kopf:** Raum, Name des Switches, Modell und – wenn bekannt – seine IP-Adresse.
 - **Ports als Kästchen,** angeordnet wie am Gerät (bei zwei Reihen: ungerade oben, gerade unten). Die Farbe zeigt das Netz. Ein weißes Kästchen mit dickem Rand führt mehrere Netze (Uplink), schraffiert heißt abgeschaltet.
-- **Tabelle:** Port, **Anschluss** (der Portname aus dem Projekt), Netz am Port, weitere Netze (tagged) und Hinweise wie „geschützt“ oder „abgeschaltet“. Freie Ports ohne Namen stehen zusammengefasst in einer Zeile, z. B. „9–22 frei“ – das Häkchen im Fenster schaltet das ab.
-- **Legende** mit den Netzen dieses Switches.
+- **Tabelle:** Port, **Anschluss** (das Gerät aus dem Projekt), Netz am Port, weitere Netze (tagged) und Hinweise wie „geschützt“ oder „abgeschaltet“.
+- **Legende** mit den Netzen, die an den Ports dieses Switches anliegen. Was nur über die Uplinks mitläuft, steht in der Übersicht.
 
 Gut zu wissen:
 
-- **Die Farbe hängt an der VLAN-Nummer:** VLAN 10 ist auf jedem Blatt und in jedem Projekt blau, 20 orange, 30 türkis … Das Management-VLAN ist dunkelgrau, VLAN 1 hellgrau. Name oder Nummer stehen immer dabei – die Blätter funktionieren also auch schwarz-weiß gedruckt.
-- **Portnamen so vergeben, wie es auf dem Blatt stehen soll** („Pult FOH“, „Uplink Bühne links“). Was dort steht, kommt direkt aus dem Projekt.
+- **Jedes Netz hat auf allen Blättern dieselbe Farbe** – die selbst gewählte oder die automatische (siehe [Farben der Netze](#farben-der-netze)). Name oder Nummer stehen immer dabei; die Blätter funktionieren also auch schwarz-weiß gedruckt.
+- **Geräte so benennen, wie es auf dem Blatt stehen soll** („Pult FOH“, „DM7 Monitor“). Was dort steht, kommt direkt aus der Liste **Anschlüsse** der Rolle.
+- **Uplinks mit vielen Netzen** bleiben lesbar: Statt dreißig Nummern steht dort „alle 31 anderen“, „alle außer 101, 111“ oder Bereiche wie „11–17, 21–27“.
 - **Ist CNI gerade mit den Switches verbunden,** stehen in der Übersicht zusätzlich die **Verbindungen** zwischen den Switches – so, wie die Switches sie selbst melden – und bei jedem Uplink-Port, wohin er führt („zu Buehne-L, Port 9“).
 - Hat ein Switch sehr viele benannte Ports, bekommt er ein zweites Blatt, statt dass die Schrift winzig wird.
 - Geht auch **offline in der Android-App** – das PDF entsteht auf dem Gerät selbst.
 
 ![Übersicht mit Switches, Netzen und Verbindungen](bilder/portbelegung-uebersicht.png)
+
+Die **Geräteliste** ist für alle, die nur wissen wollen, wohin ihr Gerät gehört – alphabetisch, mit Switch, Port und Netz:
+
+![Geräteliste von A bis Z](bilder/portbelegung-geraete.png)
 
 Gespeichert wird wie beim Export: im Windows-Programm über „Speichern unter“, in der App über den Android-Dialog, im Browser als Download.
 

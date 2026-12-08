@@ -15,6 +15,8 @@ Pro Switch und VLAN siehst du:
 - **Aktiver Querier** – welche IP gerade tatsächlich Querier ist.
 - **Multicast-Gruppen** – wer welche Gruppe empfängt. Adressen `239.255.x.y` zeigt CNI als sACN-Universe an (Dante nutzt teils denselben Bereich).
 
+Hat ein Switch viele Netze, stehen die ohne IGMP zusammengefasst in einer Zeile („28 Netze ohne IGMP“). Antippen klappt sie auf – dort schaltest du IGMP für ein weiteres Netz ein.
+
 **Wichtig:**
 
 - **Pro VLAN genau einen Querier** einplanen, meist den zentralen Switch (FOH). Ohne Querier laufen die Anmeldungen nach einigen Minuten aus und der Multicast bricht ab – CNI markiert das mit „kein Querier“ und meldet es oben.

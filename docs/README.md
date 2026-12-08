@@ -7,7 +7,7 @@
 ## Schnellstart
 
 1. **Installieren:** [CNI-Setup.exe](https://github.com/Philmipp/CNI-Downloads/releases/download/windows/CNI-Setup.exe) herunterladen und ausführen → [Installation](02-installation.md)
-2. **Ausprobieren ohne Switches:** Startmenü → **CNI Demo**. Sieben simulierte Switches, du kannst nichts kaputt machen.
+2. **Ausprobieren ohne Switches:** Startmenü → **CNI Demo**. Acht simulierte Switches, du kannst nichts kaputt machen.
 3. **Switches vorbereiten:** Management-IP, SSH und SNMP – einmal pro Gerät → [Switches vorbereiten](03-switches-vorbereiten.md)
 4. **Verbinden:** CNI starten → **System → Switches** → Zugangsdaten eintragen, Switch per IP hinzufügen, **Verbindung testen** → [Erste Schritte](04-erste-schritte.md)
 5. **Arbeiten:** **VLANs → Ports** – Zellen in der Matrix antippen, unten auf **Prüfen**, Befehle ansehen, **Anwenden** → [VLANs und Ports](06-vlans-und-ports.md)
@@ -23,9 +23,9 @@
 | 5 | [Netz und Clients](05-netz-und-clients.md) | Switch-Übersicht, Show-Monitor im Vollbild, Karte, wo steckt welches Gerät |
 | 6 | [VLANs und Ports](06-vlans-und-ports.md) | Matrix, VLAN-Einstellungen, Ports sperren, Änderungen prüfen und anwenden, Backups |
 | 7 | [IGMP, PTP und Switch-Funktionen](07-igmp-ptp-funktionen.md) | Multicast, PTP beim Netgear, Loop-Schutz, EEE, Dante-QoS … |
-| 8 | [Projekte und Vorplanung](08-projekte.md) | Bestehende Installation übernehmen, im Büro planen, vor Ort Switches zuweisen und aufspielen, Portbelegung als PDF zum Aufhängen |
+| 8 | [Projekte und Vorplanung](08-projekte.md) | Bestehende Installation übernehmen, im Büro planen (welches Gerät an welchen Port, Farben der Netze), vor Ort Switches zuweisen und aufspielen, Portbelegung als PDF zum Aufhängen |
 | 9 | [Standard-Configs und Zurücksetzen](09-standard-configs.md) | Switches nach der Produktion wieder auf euren Standard bringen |
-| 10 | [DHCP und Meldungen](10-dhcp-und-meldungen.md) | DHCP-Server am Pi, Fehlermeldungen, Push aufs Handy |
+| 10 | [Raspberry Pi, DHCP und Meldungen](10-dhcp-und-meldungen.md) | Adresse, WLAN und Uhr des Pi einstellen, DHCP-Server am Pi, Fehlermeldungen, Push aufs Handy |
 | 11 | [Fehlersuche](11-fehlersuche.md) | Wenn etwas nicht geht – erst hier nachsehen |
 | 12 | [Begriffe](12-begriffe.md) | untagged, tagged, PVID, Querier, Uplink … kurz erklärt |
 

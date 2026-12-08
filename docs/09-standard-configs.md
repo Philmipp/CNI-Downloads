@@ -53,4 +53,4 @@ Normalerweise meldet sich CNI mit Benutzer und Passwort an. Nehmen eure Switches
 
 CNI probiert immer zuerst den Schlüssel und dann das Passwort.
 
-Weiter: [10. DHCP und Meldungen →](10-dhcp-und-meldungen.md)
+Weiter: [10. Raspberry Pi, DHCP und Meldungen →](10-dhcp-und-meldungen.md)

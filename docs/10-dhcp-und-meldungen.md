@@ -1,6 +1,48 @@
-# 10. DHCP und Meldungen
+# 10. Raspberry Pi, DHCP und Meldungen
 
 [← Handbuch](README.md)
+
+## Einstellungen des Raspberry Pi
+
+Läuft CNI auf einem Raspberry Pi, stellst du unter **System → Pi** ein, was sonst nur auf der Kommandozeile geht: die Adresse des Netzwerk-Ports, das eigene WLAN und die Uhrzeit. Dort fährst du den Pi auch sauber herunter. Unter Windows gibt es die Seite nicht; in der Demo steht dort ein simulierter Pi zum Ausprobieren.
+
+![System → Pi](bilder/system-pi.png)
+
+**Netzwerk-Port** – der Anschluss ins Management-VLAN:
+
+- **Automatisch (DHCP)** oder **Feste Adresse** mit Netzmaske, z. B. `10.10.1.250/23`. Gateway und DNS-Server nur eintragen, wenn der Pi über diesen Anschluss ins Internet soll – im Management-VLAN braucht er beides nicht.
+- Steckt kein Kabel, zeigt CNI, was gespeichert ist. Es gilt, sobald eines steckt.
+
+**Eigenes WLAN** – damit erreichst du CNI vom Handy oder Laptop ohne Kabel:
+
+- Name, Passwort (mindestens 8 Zeichen), Frequenz und Kanal. 2,4 GHz reicht weiter, 5 GHz ist meist weniger gestört (geht nur, wenn am Pi das WLAN-Land eingestellt ist).
+- Der Haken **WLAN eingeschaltet** schaltet es aus und wieder an.
+- Über den Feldern steht die Adresse, unter der CNI in diesem WLAN erreichbar ist.
+- Das Passwort zeigt CNI nie wieder an; ein leeres Feld heißt „unverändert“.
+
+Steckst du später einen USB-Netzwerkadapter oder eine zweite WLAN-Karte an, erscheint dafür von selbst eine weitere Karte. Die VLAN-Anschlüsse des DHCP-Servers stehen zur Ansicht dabei.
+
+### Erst auf Probe, dann behalten
+
+Eine falsche Adresse oder ein vertipptes WLAN-Passwort – und der Pi wäre nicht mehr erreichbar. Deshalb gilt jede Änderung am Netzwerk zuerst **drei Minuten auf Probe**. So lange steht auf jeder Seite eine Leiste:
+
+![Leiste, solange eine Änderung auf Probe gilt](bilder/pi-auf-probe.png)
+
+- Erreichst du CNI weiterhin, drückst du **Behalten**. Erst dann bleibt die Einstellung.
+- **Zurücknehmen** stellt sofort die alte wieder her.
+- Drückst du nichts – etwa weil du nicht mehr drankommst –, stellt der Pi nach drei Minuten von selbst die alte Einstellung wieder her. Auch dann, wenn er zwischendurch neu startet.
+- Änderst du den Anschluss, über den du gerade verbunden bist (dort steht „du bist hier verbunden“), sagt CNI vorher, wo es danach zu finden ist, und wechselt von selbst zur neuen Adresse, sobald der Pi dort antwortet. Beim WLAN heißt das: mit dem neuen Namen und Passwort neu verbinden.
+
+### Uhrzeit und Ausschalten
+
+- **Uhrzeit:** Ohne Internet weiß der Pi nach dem Einschalten die Zeit nicht – dann stimmen die Zeiten bei Backups und Meldungen nicht. **Uhrzeit von diesem Gerät übernehmen** stellt seine Uhr nach deinem Handy oder Laptop.
+- **Neu starten** und **Herunterfahren:** Den Pi herunterfahren, bevor du den Strom trennst – sonst kann die Speicherkarte Schaden nehmen. Die Switches laufen weiter, nur CNI ist so lange weg.
+
+Gut zu wissen:
+
+- **Wer CNI öffnen kann, kann auch diese Einstellungen ändern.** Ist der Pi über sein WLAN oder ein Show-VLAN erreichbar, gib dem WLAN ein Passwort und setz ein Web-Passwort (siehe [Installation](02-installation.md#raspberry-pi)).
+- Adresse und WLAN brauchen den NetworkManager. Raspberry Pi OS bringt ihn ab „Bookworm“ mit; auf älteren Systemen zeigt CNI dort einen Hinweis.
+- Kommt der Pi von einer älteren CNI-Version, ist die Seite nach dem Update von selbst da.
 
 ## DHCP-Server (nur Raspberry Pi)
 

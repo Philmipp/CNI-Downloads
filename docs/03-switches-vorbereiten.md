@@ -90,7 +90,7 @@ Tipp: Die Schreib-Community ist ein Passwort. Lieber SNMPv3 mit Verschlüsselung
 
 **Windows-Laptop:** An einen Port, der im Management-VLAN **untagged** ist, und der Netzwerkkarte eine feste IP geben (z. B. `10.99.0.5 / 255.255.255.0`).
 
-**Raspberry Pi, Variante A – ein VLAN:** Pi an einen Port, der in VLAN 99 untagged ist, feste IP vergeben:
+**Raspberry Pi, Variante A – ein VLAN:** Pi an einen Port, der in VLAN 99 untagged ist, und ihm eine feste IP geben. Am einfachsten in CNI: **System → Pi → Netzwerk-Port → Feste Adresse**, z. B. `10.99.0.2/24` (siehe [Einstellungen des Raspberry Pi](10-dhcp-und-meldungen.md#einstellungen-des-raspberry-pi)). Oder auf der Kommandozeile:
 
 ```bash
 sudo nmcli con mod "Wired connection 1" ipv4.method manual ipv4.addresses 10.99.0.2/24

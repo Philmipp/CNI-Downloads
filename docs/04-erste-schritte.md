@@ -6,7 +6,9 @@
 
 Zum Ausprobieren ohne Switches: Startmenü → **CNI Demo**, Menü **CNI → Demo-Modus starten** oder **System → Allgemein → Demo ansehen**.
 
-Die Demo simuliert sieben Switches (Aruba, Netgear, TP-Link, HP 1810 und einen ohne eigenen Treiber, den CNI als „Universal“ führt) mit Geräten, Verkehr und einer Fehlermeldung. Sie öffnet sich in einem eigenen Fenster, fängt jedes Mal frisch an und lässt deine echten Einstellungen und Projekte in Ruhe. Du kannst dort alles anklicken und „anwenden“ – es passiert nur in der Simulation. Erkennbar am gelben **Demo** neben dem Logo.
+Die Demo simuliert das Netz einer größeren Produktion mit acht Switches: einen Ring aus vier Aruba 2530-24G (FOH, Bühne links und rechts, Dimmercity) mit 32 Netzen, dazu einen Netgear AV-Line als Intercom-Switch, einen TP-Link, einen HP 1810 und einen ohne eigenen Treiber, den CNI als „Universal“ führt – mit Geräten, Verkehr und einer Fehlermeldung. Unter **System → Pi** gibt es außerdem einen simulierten Raspberry Pi.
+
+Die Demo öffnet sich in einem eigenen Fenster, fängt jedes Mal frisch an und lässt deine echten Einstellungen und Projekte in Ruhe. Du kannst dort alles anklicken und „anwenden“ – es passiert nur in der Simulation. Erkennbar am gelben **Demo** neben dem Logo.
 
 ## Zugangsdaten eintragen
 
