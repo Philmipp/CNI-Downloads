@@ -51,7 +51,11 @@ Alle Switches mit ihren Verbindungen, die CNI per LLDP erkennt.
 ![Karte mit Verbindungen](bilder/netz-karte.png)
 
 - **Auslastung | Geschwindigkeit** (oben rechts): Die Ports zeigen entweder die Auslastung (Farbe) oder die ausgehandelte Geschwindigkeit (10M, 100M, 1G, 2,5G, 10G …). Praktisch, um Kabel zu finden, die nur mit 100 Mbit laufen.
-- **Linien:** Stärke = Geschwindigkeit, Farbe = Auslastung, gestrichelt = getrennt, doppelt = Trunk (mehrere Kabel gebündelt). Die Zahlen an den Linien sind die Ports auf beiden Seiten, z. B. `25⇄9`.
+- **Linien:** Stärke = Geschwindigkeit, Farbe = Auslastung, gestrichelt = getrennt, doppelt = Trunk (mehrere Kabel gebündelt).
+- **Wo steckt das Kabel?** Jede Linie beginnt direkt unter (oder über) dem Port, an dem das Kabel steckt. Das kleine Kästchen am Linienende nennt den Port, z. B. `25` oder `Trk1`. Die Beschriftung in der Mitte zeigt beide Ports und den Wert, z. B. `25⇄9 0.3 %` – wird es eng, steht dort nur der Wert.
+- **Linien führen um die Switches herum,** nie durch sie hindurch, und jede bekommt nach Möglichkeit ihre eigene Spur. Kreuzen sich zwei Linien, laufen sie möglichst gerade durch – Knicke an Kreuzungen vermeidet CNI, damit nichts wie eine Abzweigung aussieht.
+- **Hervorheben:** Mit der Maus auf eine Linie, ihre Beschriftung oder einen verbundenen Port zeigen – dann treten diese Linie und die beiden Ports hervor, alles andere wird blass. Antippen bzw. Klicken zeigt Ports, Geschwindigkeit und Datenrate als Meldung.
+- **Am Handy** stehen die Switches untereinander; die Linien laufen dann in einer Gasse am rechten Rand.
 - **Finden:** Gerät, IP, MAC, Switch oder Raum eintippen – CNI zeigt, an welchem Switch und Port es hängt.
 - **Räume bearbeiten:** Räume anlegen (z. B. FOH-Platz, Bühne links) und Switches zuordnen. Die Räume gelten auch für die Übersicht.
 - **Nachbar** (gestrichelter Rahmen): Switches, die CNI nicht verwaltet, aber per LLDP gefunden hat. CNI liest sie nur mit – so siehst du auch Geräte dahinter.
