@@ -20,7 +20,8 @@ Oben den Switch wählen. Zeilen = VLANs, Spalten = Ports.
 | hell **T** | Port ist in diesem VLAN **tagged** (z. B. Uplink zum nächsten Switch) |
 | leer | Port ist nicht in diesem VLAN |
 | oranger Rahmen | vorgemerkte Änderung |
-| Schloss unter der Portnummer | geschützter Port (CNI-Rechner oder Uplink) |
+| Schloss unter der Portnummer | **gesperrter** Port – CNI ändert dort nichts (Zellen schraffiert) |
+| Schild unter der Portnummer | geschützter Port (CNI-Rechner oder Uplink): das Management-VLAN bleibt dort immer |
 
 **Bedienen:**
 
@@ -94,6 +95,25 @@ CNI erkennt selbst, über welchen Port jeder Switch den CNI-Rechner sieht, und s
 
 - lässt CNI das Management-VLAN nie entfernen,
 - lässt CNI den Port nicht abschalten.
+
+## Ports sperren
+
+Damit an wichtigen Ports nichts aus Versehen passiert – Pult, Stagebox, Uplink zur Fremdfirma: Portnummer antippen → **Sperren**.
+
+![Port sperren](bilder/port-gesperrt.png)
+
+An einem gesperrten Port ändert CNI **nichts mehr**:
+
+- Die Zellen in der Matrix sind schraffiert und lassen sich nicht umschalten; auch Ziehen, Mehrfachauswahl, Port-Bereiche in den VLAN-Einstellungen und „Auf allen Uplinks taggen“ lassen ihn aus.
+- Portname und an/aus sind in den Port-Details gesperrt.
+- Auch beim **Anwenden eines Projekts** bleibt er, wie er ist – unter „Änderungen“ steht dann „Port … ist gesperrt und bleibt, wie er ist“.
+- Ein VLAN, in dem ein gesperrter Port Mitglied ist, lässt sich nicht löschen.
+
+![Gesperrter Port in der Matrix](bilder/matrix-gesperrt.png)
+
+**Entsperren** geht genauso über die Portnummer. Die Sperre ist eine Einstellung von CNI, am Switch selbst ändert sich dadurch nichts. Sie hängt an der IP des Switches und wird aufgehoben, wenn du den Switch aus CNI entfernst.
+
+Nicht verwechseln mit **geschützten** Ports (Schild): Dort bleibt nur das Management-VLAN erhalten, alles andere lässt sich ändern.
 
 ## Backups und Verlauf
 

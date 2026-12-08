@@ -28,7 +28,7 @@ Ab da arbeitest du wie mit jedem Projekt: Ports in den Rollen ändern, anwenden,
 
 1. **Grunddaten:** Projektname, Management-VLAN, Räume (z. B. FOH-Platz, Bühne, Video-Regie). Das Häkchen „VLANs, die nicht im Projekt sind, am Switch löschen“ räumt fremde VLANs ab – nur setzen, wenn du das wirklich willst.
 2. **VLANs:** ID, Name, IGMP an/aus. Über ⚙ QoS-Priorität und Jumbo-Frames (gilt für alle Switches). **Standard-VLANs ergänzen** fügt sACN, Dante und Mgmt hinzu.
-3. **Switch-Rollen:** eine Rolle pro Switch-Position, z. B. FOH, Bühne-L, Video.
+3. **Switch-Rollen:** eine Rolle pro Switch-Position, z. B. FOH, Bühne-L, Video. Die Rollen stehen nach Räumen gruppiert und darin alphabetisch, Rollen ohne Raum zuletzt.
 
 ![Switch-Rollen im Projekt](bilder/projekt-rollen.png)
 
@@ -42,7 +42,7 @@ Pro Rolle:
 - **Schnelleingabe** – z. B. Ports `1-8` → „untagged in“ → `10 sACN` → **Setzen**.
 - **Q an/aus** unter dem VLAN-Namen – diese Rolle ist in dem VLAN der IGMP-Querier.
 - **VLAN-Name** antippen – IP-Adresse des Switches in diesem VLAN (nicht verwalten / keine / DHCP / statisch).
-- **Portnummer** antippen – Portname, an/aus, geschützt.
+- **Portnummer** antippen – Portname, an/aus, geschützt und **sperren**: Ein in der Rolle gesperrter Port (Schloss) lässt sich in der Matrix, per Schnelleingabe, „Standard-Belegung laden“ oder „Vom Switch übernehmen“ nicht mehr versehentlich ändern; seine geplante Belegung wird beim Anwenden trotzdem aufgespielt. Soll CNI einen Port am echten Switch gar nicht anfassen, sperrst du ihn dort (siehe [Ports sperren](06-vlans-und-ports.md#ports-sperren)).
 - **Vom Switch übernehmen** – liest einen laufenden Switch in diese Rolle ein (siehe oben).
 - **Standard-Belegung laden** – übernimmt die Belegung aus einer eurer Standard-Configs.
 - **Rolle kopieren** – praktisch für gleiche Bühnen-Switches.
@@ -91,6 +91,6 @@ Die App kann Projekte **ohne Verbindung** anlegen – mit VLANs, Rollen und Räu
 
 ## Projekte zwischen Rechnern austauschen
 
-**Export** speichert das Projekt als Datei, **Import** lädt es auf einem anderen Rechner oder Pi. So könnt ihr ein Projekt im Büro am Laptop planen und vor Ort auf dem Pi verwenden.
+**Export** speichert das Projekt als Datei (im Windows-Programm über „Speichern unter“, in der App über den Android-Dialog, im Browser als Download), **Import** lädt es auf einem anderen Rechner oder Pi. So könnt ihr ein Projekt im Büro am Laptop planen und vor Ort auf dem Pi verwenden.
 
 Weiter: [9. Standard-Configs und Zurücksetzen →](09-standard-configs.md)

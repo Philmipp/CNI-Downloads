@@ -11,6 +11,7 @@
 | **Management-VLAN** | Das VLAN, über das CNI die Switches erreicht. Darf auf dem Weg zum CNI-Rechner nie fehlen. |
 | **Uplink** | Verbindung zu einem anderen Switch. CNI erkennt Uplinks über LLDP, Trunks oder viele MAC-Adressen an einem Port. In der Übersicht mit Rahmen. |
 | **Trunk** | Mehrere Kabel zwischen zwei Switches, gebündelt zu einer Verbindung (beim Aruba „Trk1“). Auf der Karte als Doppellinie. |
+| **Gesperrter Port** | Port, an dem CNI gar nichts ändert – weder von Hand noch per Projekt. In der Rolle gesperrt: die geplante Belegung ist vor versehentlichem Ändern geschützt. |
 | **Geschützter Port** | Port, auf dem CNI das Management-VLAN nicht entfernen und den Port nicht abschalten lässt – der Port zum CNI-Rechner und eingetragene Uplinks. |
 | **LLDP** | Switches und Geräte sagen ihren Nachbarn, wer sie sind. Daraus baut CNI die Karte. |
 | **SNMP / Community** | Protokoll, über das CNI die Switches liest. Die Community ist eine Art Lese-Passwort (oft „public“). |

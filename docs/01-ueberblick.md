@@ -12,6 +12,8 @@
 - **Vorplanen:** Projekt mit VLANs und Switch-Rollen im Büro oder offline auf dem Handy planen, vor Ort Switches zuweisen und alles auf einmal aufspielen.
 - **Zurücksetzen:** Switches nach der Produktion auf eure Standard-Config bringen – IPs und Hostname bleiben erhalten.
 - **Melden:** Switch weg, Uplink getrennt, Port-Fehler, kein IGMP-Querier – oben in der Leiste und auf Wunsch als Push aufs Handy.
+- **Show-Monitor:** alle Switches, Meldungen und Durchsatz auf einen Blick im Vollbild – für einen Bildschirm an FOH während der Show.
+- **Ports sperren:** einzelne Ports vor versehentlichen Änderungen schützen, am Switch und im Projekt.
 
 ## Wo CNI läuft
 
@@ -49,7 +51,7 @@ Der Rechner mit CNI muss die Switches also im Management-VLAN erreichen können 
 
 | Reiter | Unterseiten | Was du dort machst |
 |---|---|---|
-| **Netz** | Switche · Karte | Status aller Switches, Verbindungen, Auslastung, Geschwindigkeit, Räume |
+| **Netz** | Switche · Karte · **Monitor** | Status aller Switches, Verbindungen, Auslastung, Geschwindigkeit, Räume; Show-Monitor im Vollbild |
 | **VLANs** | Ports · IGMP | Port-/VLAN-Matrix, VLAN-Einstellungen, Switch-Funktionen, PTP, Multicast |
 | **Clients** | – | Alle Geräte im Netz mit Switch, Port, VLAN, IP, Hersteller |
 | **Projekt** | – | Vorplanung, Switches suchen und Rollen zuweisen |

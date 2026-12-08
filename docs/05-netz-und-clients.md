@@ -24,10 +24,25 @@ Eine Karte pro Switch, nach Räumen gruppiert.
 - Dunkle Nummer = Link, helle Nummer = kein Link.
 - Punkt unten rechts = Auslastung: grün unter 30 %, orange unter 70 %, rot ab 70 %.
 - Rahmen = Uplink (Verbindung zu einem anderen Switch).
+- Kleines Schloss = Port ist gesperrt (siehe [Ports sperren](06-vlans-und-ports.md#ports-sperren)).
 - Rot schraffiert = Port ist abgeschaltet.
 - **Antippen** öffnet die Port-Details (siehe [VLANs und Ports](06-vlans-und-ports.md#port-details)).
 
 Meldet ein Switch Probleme, steht das direkt in seiner Karte (z. B. „1 Port(s) mit Fehlern“, „SSH: …“).
+
+## Show-Monitor (Vollbild)
+
+Für die Show: **Netz → Switche → Monitor** (oben rechts). Alles auf einen Blick, groß und dunkel, ohne Menüs – zum Beispiel auf einem zweiten Bildschirm an FOH.
+
+![Show-Monitor](bilder/monitor.png)
+
+- **Oben:** Gesamtzustand in einem Wort („Alles in Ordnung“, „1 Hinweis“, „2 Störungen“), erreichbare Switches, Clients, Gesamtdurchsatz und die Uhrzeit. Der farbige Rand links wird gelb bzw. rot, wenn etwas ist.
+- **Darunter:** alle aktiven Meldungen mit Text und seit wann.
+- **Eine Kachel pro Switch**, nach Raum und Name sortiert (farbiger Rand = Raum): Durchsatz, höchste Auslastung, Verlauf, Ports als Kästchen (Farbe = Auslastung, Rahmen = Uplink, rot umrandet = Fehler, dunkel = kein Link), PTP beim Netgear. Hat ein Switch ein Problem, ist seine Kachel gelb bzw. rot umrandet und nennt es.
+- **Kachel antippen** springt zu Ports & VLANs dieses Switches.
+- **Vollbild** an/aus mit dem Knopf oder der Taste **F**, **Esc** beendet erst das Vollbild, dann den Monitor. **Hell** schaltet für Tageslicht um.
+- Direkt aufrufen: `http://<CNI>:8080/#monitor` – praktisch für einen eigenen Bildschirm oder Browser, der nur den Monitor zeigt.
+- Der Bildschirm bleibt an, solange der Monitor läuft (Android-App und Browser, die das unterstützen).
 
 ## Netz → Karte
 

@@ -61,6 +61,9 @@ In dem VLAN ist kein Switch als Querier eingestellt (oder er hat keine IP im VLA
 | Windows: sieht nach dem Update alt aus oder Knöpfe reagieren nicht | Menü **CNI → Neu laden**; hilft das nicht, CNI schließen und neu starten |
 | Android-App findet CNI nicht | Handy im selben Netz? Pi: Port 8080. Windows: ab Werk nur lokal erreichbar – siehe [Installation](02-installation.md#windows) |
 | Pi: Update findet nichts | Der Pi braucht dafür kurz Internet |
+| Windows: **Export** tut nichts | Bis Version 1.46 ließ das Fenster keine Downloads zu. Ab 1.47 öffnet sich „Speichern unter“ – aktualisieren |
+| Zelle lässt sich nicht umschalten, Meldung „gesperrt“ | Der Port ist gesperrt – Portnummer antippen → **Entsperren** |
+| Unter Änderungen: „Port … ist gesperrt und bleibt, wie er ist“ | Gewollt: An gesperrten Ports ändert CNI nichts, auch nicht per Projekt |
 | Werte bei IGMP sind alt | IGMP liest CNI per SSH nur alle zwei Minuten – **Jetzt neu einlesen** |
 | Switch aus alter Produktion taucht noch auf | System → Allgemein → Switches → **Entfernen** bzw. **Alle entfernen** |
 | Entfernter Switch steht als „Nachbar“ da | Er hängt noch im Netz und CNI sieht ihn per LLDP. Verschwindet, wenn er abgesteckt ist. |
