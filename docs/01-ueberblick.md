@@ -15,6 +15,7 @@
 - **Melden:** Switch weg, Uplink getrennt, Port-Fehler, kein IGMP-Querier – oben in der Leiste und auf Wunsch als Push aufs Handy.
 - **Show-Monitor:** alle Switches, Meldungen und Durchsatz auf einen Blick im Vollbild – für einen Bildschirm an FOH während der Show.
 - **Ports sperren:** einzelne Ports vor versehentlichen Änderungen schützen, am Switch und im Projekt.
+- **Farben für Netze:** Jedes VLAN hat überall dieselbe Farbe – in Matrix, Clientliste, Karte, Planung und Portbelegung. Auf Wunsch eure eigenen ([Kapitel 8](08-projekte.md#farben-der-netze)).
 - **Raspberry Pi einstellen:** Adresse des Netzwerk-Ports, eigenes WLAN, Uhrzeit und Neustart in der Oberfläche statt auf der Kommandozeile ([Kapitel 10](10-dhcp-und-meldungen.md#einstellungen-des-raspberry-pi)).
 
 ## Wo CNI läuft
@@ -53,7 +54,7 @@ Der Rechner mit CNI muss die Switches also im Management-VLAN erreichen können 
 
 | Reiter | Unterseiten | Was du dort machst |
 |---|---|---|
-| **Netz** | Switche · Karte · **Monitor** | Status aller Switches, Verbindungen, Auslastung, Geschwindigkeit, Räume; Show-Monitor im Vollbild |
+| **Netz** | Switche · Karte · **Monitor** | Status aller Switches, Verbindungen, Auslastung, Geschwindigkeit, Netz je Port, Räume; Show-Monitor im Vollbild |
 | **VLANs** | Ports · IGMP | Port-/VLAN-Matrix, VLAN-Einstellungen, Switch-Funktionen, PTP, Multicast |
 | **Clients** | – | Alle Geräte im Netz mit Switch, Port, VLAN, IP, Hersteller |
 | **Projekt** | – | Vorplanung, Switches suchen und Rollen zuweisen, Portbelegung als PDF |

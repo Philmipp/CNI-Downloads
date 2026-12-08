@@ -50,7 +50,11 @@ Alle Switches mit ihren Verbindungen, die CNI per LLDP erkennt.
 
 ![Karte mit Verbindungen](bilder/netz-karte.png)
 
-- **Auslastung | Geschwindigkeit** (oben rechts): Die Ports zeigen entweder die Auslastung (Farbe) oder die ausgehandelte Geschwindigkeit (10M, 100M, 1G, 2,5G, 10G …). Praktisch, um Kabel zu finden, die nur mit 100 Mbit laufen.
+- **Auslastung | Geschwindigkeit | Netz** (oben rechts): Die Ports zeigen die Auslastung (Farbe), die ausgehandelte Geschwindigkeit (10M, 100M, 1G, 2,5G, 10G …) oder ihr Netz. „Geschwindigkeit“ ist praktisch, um Kabel zu finden, die nur mit 100 Mbit laufen.
+- **Netz:** Jeder Port hat die Farbe seines Netzes – dieselbe wie in der VLAN-Matrix, der Clientliste und auf der Portbelegung (siehe [Farben der Netze](08-projekte.md#farben-der-netze)). Weiß mit dunklem Rand heißt: mehrere Netze auf dem Port (Uplink). Blasse Ports sind gerade getrennt. Darüber steht, welche Farbe welches Netz ist.
+
+![Karte in der Ansicht „Netz“](bilder/netz-karte-netze.png)
+
 - **Linien:** Stärke = Geschwindigkeit, Farbe = Auslastung, gestrichelt = getrennt, doppelt = Trunk (mehrere Kabel gebündelt).
 - **Wo steckt das Kabel?** Jede Linie beginnt direkt unter (oder über) dem Port, an dem das Kabel steckt. Das kleine Kästchen am Linienende nennt den Port, z. B. `25` oder `Trk1`. Die Beschriftung in der Mitte zeigt beide Ports und den Wert, z. B. `25⇄9 0.3 %` – wird es eng, steht dort nur der Wert.
 - **Linien führen um die Switches herum,** nie durch sie hindurch, und jede bekommt nach Möglichkeit ihre eigene Spur. Kreuzen sich zwei Linien, laufen sie möglichst gerade durch – Knicke an Kreuzungen vermeidet CNI, damit nichts wie eine Abzweigung aussieht.
@@ -68,6 +72,7 @@ Alle Geräte im Netz: CNI führt die MAC-Tabellen aller Switches zusammen.
 ![Clientliste](bilder/clients.png)
 
 - **Suche:** Name, IP, MAC, Hersteller, Port oder Raum.
+- Der **Farbpunkt** vor dem VLAN ist die Farbe des Netzes – so siehst du auf einen Blick, wer im selben Netz hängt.
 - **Nur direkt angeschlossene:** blendet Einträge auf Uplinks aus – so steht jedes Gerät nur einmal da, an seinem echten Port.
 - **Sortieren** nach Port, IP, Name oder VLAN.
 - Der **Hersteller** kommt aus der MAC-Adresse.

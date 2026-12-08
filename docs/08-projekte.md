@@ -72,15 +72,28 @@ Oben zeigt CNI, ob das Projekt stimmig ist (z. B. fehlendes Management-VLAN, dop
 
 ### Farben der Netze
 
-Jedes Netz hat eine Farbe: als Farbpunkt in der Planung und auf der Portbelegung (PDF). CNI vergibt sie von selbst. Du kannst jedem Netz aber eine eigene geben – zum Beispiel passend zu euren Kabelfarben.
+Jedes Netz hat eine Farbe – und überall dieselbe: in der VLAN-Matrix, der Clientliste, bei IGMP, auf der Karte (Ansicht „Netz“), in der Planung und auf der Portbelegung (PDF). CNI vergibt sie von selbst. Du kannst jedem Netz aber eine eigene geben, zum Beispiel passend zu euren Kabelfarben.
 
 ![Farbe eines Netzes wählen](bilder/projekt-farben.png)
 
-- Unter **VLANs** das **Farbfeld** vor dem Netz antippen und eine Farbe wählen. **+** mischt eine beliebige eigene Farbe, **automatisch** gibt die Wahl wieder an CNI zurück.
-- Die anderen Netze behalten ihre Farbe. Nur ein Netz, das bisher fast genauso aussah wie die gewählte Farbe, weicht auf eine andere aus – zwei Netze sollen nicht gleich aussehen.
-- **Automatisch** heißt: Die Netze, die an den meisten Switches an einem Port anliegen, bekommen die acht kräftigen Farben. Weitere Netze bekommen dieselben Farben gestreift, hohl oder halb gefüllt. So lassen sich auch dreißig Netze unterscheiden – sogar schwarz-weiß gedruckt. Das Management-VLAN ist dunkelgrau, VLAN 1 hellgrau.
-- Automatische Farben können sich ändern, wenn du Ports anders belegst oder Netze dazukommen. Eine selbst gewählte Farbe bleibt.
-- Die Farbe gehört zum Projekt: Sie wird mit exportiert und gilt auch offline in der App. Am Switch ändert sie nichts.
+**Farbe wählen** – an zwei Stellen, mit demselben Ergebnis:
+
+- im Projekt unter **VLANs**: das **Farbfeld** vor dem Netz antippen,
+- oder unter **VLANs → Ports**: den Namen des Netzes antippen, dann **Farbe**.
+
+**+** mischt eine beliebige eigene Farbe, **automatisch** gibt die Wahl wieder an CNI zurück. Am Switch ändert eine Farbe nichts; sie wird auch nicht vorgemerkt.
+
+**So bleiben Projekt und Switches gleich:**
+
+- Läuft das Projekt auf den Switches (eine Rolle ist zugewiesen), gilt jede Farbe sofort an beiden Stellen – egal, wo du sie wählst.
+- Planst du ein Projekt vorab (im Büro oder offline in der App), stehen die Farben erst nur im Projekt. Sobald du eine Rolle **zuweist** oder das Projekt **anwendest**, bringt es seine Farben mit. Für Netze, denen das Projekt keine Farbe gibt, übernimmt es die Farbe, die in CNI schon eingestellt ist.
+- Ein Projekt aus den laufenden Switches (**Ist-Zustand übernehmen**) hat die Farben gleich dabei. Beim Export reisen sie mit der Datei.
+
+**Automatische Farben:**
+
+- Die Netze, die an den meisten Switches an einem Port anliegen, bekommen die acht kräftigen Farben. Weitere Netze bekommen dieselben Farben gestreift, hohl oder halb gefüllt. So lassen sich auch dreißig Netze unterscheiden – sogar schwarz-weiß gedruckt. Das Management-VLAN ist dunkelgrau, VLAN 1 hellgrau.
+- Wählst du für ein Netz selbst eine Farbe, behalten die anderen ihre. Nur ein Netz, das dann fast genauso aussähe, weicht aus.
+- Automatische Farben können sich ändern, wenn Ports anders belegt werden oder Netze dazukommen – und im Projekt anders ausfallen als an den Switches, solange Plan und Wirklichkeit verschieden sind. Soll eine Farbe sicher bleiben: selbst wählen.
 
 ## Vor Ort: Switches zuweisen
 

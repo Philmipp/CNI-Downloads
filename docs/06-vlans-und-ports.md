@@ -43,6 +43,7 @@ VLAN-Name in der Matrix antippen.
 ![VLAN-Einstellungen](bilder/vlan-einstellungen.png)
 
 - **Name** des VLANs.
+- **Farbe** des Netzes: eine der festen Farben, **+** für eine eigene oder **automatisch**. Sie gilt sofort und in allen Ansichten (Matrix, Clients, IGMP, Karte, Projekt, Portbelegung) und für alle Switches – am Switch selbst ändert sie nichts (siehe [Farben der Netze](08-projekte.md#farben-der-netze)).
 - **Ports per Eingabe setzen:** untagged, tagged oder entfernen, mit Bereichen wie `1-8,12`. Schneller als die Matrix bei vielen Ports.
 - **Auf allen Uplinks taggen:** legt das VLAN auf alle erkannten Uplinks.
 - **IGMP-Snooping** und **IGMP-Querier** (siehe [Kapitel 7](07-igmp-ptp-funktionen.md)).
