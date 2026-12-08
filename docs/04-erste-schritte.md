@@ -6,7 +6,7 @@
 
 Zum Ausprobieren ohne Switches: Startmenü → **CNI Demo**, Menü **CNI → Demo-Modus starten** oder **System → Allgemein → Demo ansehen**.
 
-Die Demo simuliert sechs Switches (Aruba, Netgear, TP-Link, HP 1810) mit Geräten, Verkehr und einer Fehlermeldung. Sie öffnet sich in einem eigenen Fenster, fängt jedes Mal frisch an und lässt deine echten Einstellungen und Projekte in Ruhe. Du kannst dort alles anklicken und „anwenden“ – es passiert nur in der Simulation. Erkennbar am gelben **Demo** neben dem Logo.
+Die Demo simuliert sieben Switches (Aruba, Netgear, TP-Link, HP 1810 und einen „Standard“-Switch ohne eigenen Treiber) mit Geräten, Verkehr und einer Fehlermeldung. Sie öffnet sich in einem eigenen Fenster, fängt jedes Mal frisch an und lässt deine echten Einstellungen und Projekte in Ruhe. Du kannst dort alles anklicken und „anwenden“ – es passiert nur in der Simulation. Erkennbar am gelben **Demo** neben dem Logo.
 
 ## Zugangsdaten eintragen
 

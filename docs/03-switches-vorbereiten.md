@@ -63,6 +63,21 @@ Der 1810 hat **keine Kommandozeile** und SNMP nur lesend. In seiner Weboberfläc
 
 CNI zeigt den 1810 dann ganz normal an. Wenn du VLANs oder Ports änderst, bekommst du statt Befehlen eine **nummerierte Schrittliste mit Menüpfad** für die Weboberfläche (siehe [VLANs und Ports](06-vlans-und-ports.md#hp-1810-schrittliste-statt-befehle)).
 
+## Alle anderen Switches („Standard“)
+
+Jeder verwaltete Switch, der SNMP spricht, lässt sich mit CNI **überwachen** – auch ohne eigenen Treiber: Ports, Traffic, Fehler, Clients, VLANs, Nachbarn auf der Karte, Monitor und Meldungen. CNI liest dafür nur Standard-Tabellen, die praktisch jeder Hersteller anbietet; fehlt eine, nimmt es eine ältere Ersatz-Tabelle.
+
+Im Switch: Management-IP setzen, **SNMP** einschalten, LLDP an lassen. Entweder eine v2c-Community oder einen **SNMPv3-Benutzer** anlegen – v3 trägst du in CNI unter **System → Switches → Bearbeiten → SNMP erweitert** ein.
+
+**Ändern per SNMP:** Damit CNI dort VLANs anlegt/löscht, Ports tagged/untagged setzt, die PVID, Portnamen und Port an/aus, braucht es einen **Schreibzugang**: eine Schreib-Community (v2c) oder einen v3-Benutzer mit Schreibrecht. Danach unter **System → Switches** auf **Schreibtest** drücken. Der Test schreibt das Kontakt-Feld unverändert zurück und legt kurz ein leeres Test-VLAN (4090 abwärts) an und löscht es wieder – im Betrieb ändert sich nichts.
+
+- Test bestanden → CNI setzt Änderungen selbst (unter „Änderungen“ steht dann „Per SNMP setzen“).
+- Kein Schreibzugang oder Test nicht bestanden → CNI zeigt die Änderungen als **Schrittliste für die Weboberfläche**, wie beim HP 1810.
+- **Speichern:** Für „dauerhaft speichern“ gibt es per SNMP keinen Standardbefehl. Die meisten Switches übernehmen SNMP-Änderungen sofort; sonst in der Weboberfläche speichern.
+- IGMP, IP-Adressen, QoS, Jumbo-Frames, PTP und Switch-Funktionen sind nicht standardisiert – die macht CNI hier nicht.
+
+Tipp: Die Schreib-Community ist ein Passwort. Lieber SNMPv3 mit Verschlüsselung (SHA + AES) nehmen und den Zugriff am Switch aufs Management-VLAN beschränken.
+
 ## Checkliste pro Switch
 
 - [ ] IP im Management-VLAN, vom CNI-Rechner aus anpingbar

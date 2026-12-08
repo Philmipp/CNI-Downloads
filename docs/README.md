@@ -7,7 +7,7 @@
 ## Schnellstart
 
 1. **Installieren:** [CNI-Setup.exe](https://github.com/Philmipp/CNI-Downloads/releases/download/windows/CNI-Setup.exe) herunterladen und ausführen → [Installation](02-installation.md)
-2. **Ausprobieren ohne Switches:** Startmenü → **CNI Demo**. Sechs simulierte Switches, du kannst nichts kaputt machen.
+2. **Ausprobieren ohne Switches:** Startmenü → **CNI Demo**. Sieben simulierte Switches, du kannst nichts kaputt machen.
 3. **Switches vorbereiten:** Management-IP, SSH und SNMP – einmal pro Gerät → [Switches vorbereiten](03-switches-vorbereiten.md)
 4. **Verbinden:** CNI starten → **System → Allgemein** → Zugangsdaten eintragen, Switch per IP hinzufügen, **Verbindung testen** → [Erste Schritte](04-erste-schritte.md)
 5. **Arbeiten:** **VLANs → Ports** – Zellen in der Matrix antippen, unten auf **Prüfen**, Befehle ansehen, **Anwenden** → [VLANs und Ports](06-vlans-und-ports.md)

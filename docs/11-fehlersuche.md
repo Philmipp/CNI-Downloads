@@ -28,7 +28,7 @@ Auf der Switch-Karte steht dann „SSH: …“ und der Verbindungstest zeigt SSH
 
 ## Falscher Switch-Typ
 
-Steht auf der Karte das falsche Kennzeichen (z. B. „nur Anzeige“ bei einem Netgear): **System → Allgemein → Switches → Bearbeiten → Gerätetyp** von Hand wählen.
+Steht auf der Karte das falsche Kennzeichen (z. B. „Standard · SNMP“ bei einem Netgear): **System → Allgemein → Switches → Bearbeiten → Gerätetyp** von Hand wählen.
 
 ## Änderungen lassen sich nicht anwenden
 
@@ -38,7 +38,8 @@ Steht auf der Karte das falsche Kennzeichen (z. B. „nur Anzeige“ bei einem N
 | „Port … ist geschützt: Management-VLAN … muss dort bleiben“ | Uplink oder eingetragener geschützter Port. Wenn wirklich nötig: Schutz in der Projekt-Rolle bzw. `config.yaml` entfernen. |
 | „Port … soll in VLAN … und … untagged sein – nur eins geht“ | Ein Port kann nur ein untagged-VLAN haben. Eins der beiden zurücknehmen. |
 | „Noch keine Daten vom Switch (SNMP)“ | CNI hat den Switch noch nicht gelesen – kurz warten oder Erreichbarkeit prüfen. |
-| „Dieser Switch wird nur angezeigt“ | Unbekannter Typ – Gerätetyp festlegen (siehe oben). |
+| „Kein geprüfter SNMP-Schreibzugang …“ | Standard-Switch: Schreib-Community oder SNMPv3-Benutzer eintragen und **Schreibtest** drücken – oder die Schritte in der Weboberfläche machen. |
+| „… abgelehnt: notWritable / noAccess“ | Der Switch lässt das per SNMP nicht zu (Rechte oder Funktion fehlt). Ab da in der Weboberfläche weitermachen; was schon gesetzt ist, steht im Ergebnis. |
 | Fehler nach dem Anwenden (rot im Ergebnis) | Der Switch hat einen Befehl abgelehnt. Die Antwort des Switches steht im Ergebnis; das Backup von vorher liegt unter System → Backups. |
 
 HP 1810: „bitte in der Weboberfläche umsetzen“ ist kein Fehler – der 1810 hat keine Kommandozeile. Die Schritte stehen unter Änderungen.

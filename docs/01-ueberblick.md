@@ -35,7 +35,7 @@ CNI erkennt den Switch-Typ automatisch. Je nach Typ kann es unterschiedlich viel
 | **Netgear AV-Line M4250** (GSM4212P …) | ja | ja, per SSH | PTP (Transparent Clock) |
 | **TP-Link TL-SX3206HPP** (JetStream/Omada) | ja | ja, per SSH | – |
 | **HP 1810G-24 / 1810-8G** | ja | **Schrittliste** für die Weboberfläche | – (der 1810 hat keine Kommandozeile) |
-| Andere Switches mit SNMP | ja | nein | nur Anzeige |
+| **Jeder andere Switch mit SNMP** („Standard“) | ja (Ports, Traffic, Fehler, Clients, VLANs, LLDP-Karte, Meldungen) | **per SNMP**, wenn der Schreibtest klappt – sonst Schrittliste | – (IGMP, QoS, PTP … sind nicht standardisiert) |
 
 Andere Switches, die CNI per LLDP als Nachbarn findet, zeigt es als „Nachbar“ mit an (nur lesend).
 
