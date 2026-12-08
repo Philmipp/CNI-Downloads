@@ -1,0 +1,76 @@
+# 11. Fehlersuche
+
+[← Handbuch](README.md)
+
+Erst hier nachsehen. Wenn nichts davon hilft: Screenshot, Versionsnummer (System → Allgemein → Programm) und bei Windows die Datei `%APPDATA%\CNI\cni.log` an den schicken, der CNI bei euch betreut. Beim Pi liefert `journalctl -u cni -n 200` das Protokoll.
+
+## Switch wird nicht gefunden oder ist rot
+
+| Meldung / Symptom | Ursache | Lösung |
+|---|---|---|
+| Verbindungstest: SNMP „keine Antwort – Community oder IP prüfen“ | IP falsch, Switch nicht im Management-VLAN, SNMP aus oder andere Community | Switch vom CNI-Rechner aus anpingen. Am Switch SNMP und Community prüfen, in CNI dieselbe Community eintragen (System → Allgemein) |
+| Punkt rot, „nicht erreichbar“ | Switch aus, Kabel/Uplink weg oder Management-VLAN fehlt auf dem Weg | Uplinks prüfen: Ist das Management-VLAN auf allen Uplinks bis zum CNI-Rechner tagged? |
+| **Switches suchen** findet nichts | Rechner nicht im Management-VLAN oder Community passt nicht | Feste IP im Management-Netz am Laptop/Pi prüfen; Standard-Community unter System → Allgemein |
+| Windows: Laptop hat IP, findet aber nichts | Windows-Firewall oder falsche Netzwerkkarte | CNI in der Firewall erlauben; die richtige Netzwerkkarte (LAN statt WLAN) mit IP im Management-Netz |
+
+## SSH klappt nicht
+
+Auf der Switch-Karte steht dann „SSH: …“ und der Verbindungstest zeigt SSH rot. CNI kann den Switch dann **anzeigen**, aber nichts **ändern**.
+
+| Meldung | Lösung |
+|---|---|
+| „Benutzer oder Passwort falsch“ | Benutzer/Passwort unter System → Allgemein prüfen; Mietgeräte mit anderen Daten: beim Switch **Bearbeiten** → eigene Zugangsdaten |
+| „keine Verbindung auf Port 22“ | SSH am Switch einschalten (Aruba: `ip ssh`), Port prüfen |
+| Fehler mit „key“ oder „algorithm“ | Alte Firmware: in der `config.yaml` bei `defaults:` `ssh_legacy_rsa: true` setzen, CNI neu starten |
+| TP-Link: Anmeldung geht, aber Befehle schlagen fehl | Switch wird von einem Omada-Controller verwaltet – auf Standalone umstellen |
+
+## Falscher Switch-Typ
+
+Steht auf der Karte das falsche Kennzeichen (z. B. „nur Anzeige“ bei einem Netgear): **System → Allgemein → Switches → Bearbeiten → Gerätetyp** von Hand wählen.
+
+## Änderungen lassen sich nicht anwenden
+
+| Meldung unter „Änderungen“ | Bedeutung |
+|---|---|
+| „Port … führt zum CNI: Management-VLAN … muss dort bleiben“ | Du würdest dich aussperren. Gewollt – CNI lässt das nicht zu. |
+| „Port … ist geschützt: Management-VLAN … muss dort bleiben“ | Uplink oder eingetragener geschützter Port. Wenn wirklich nötig: Schutz in der Projekt-Rolle bzw. `config.yaml` entfernen. |
+| „Port … soll in VLAN … und … untagged sein – nur eins geht“ | Ein Port kann nur ein untagged-VLAN haben. Eins der beiden zurücknehmen. |
+| „Noch keine Daten vom Switch (SNMP)“ | CNI hat den Switch noch nicht gelesen – kurz warten oder Erreichbarkeit prüfen. |
+| „Dieser Switch wird nur angezeigt“ | Unbekannter Typ – Gerätetyp festlegen (siehe oben). |
+| Fehler nach dem Anwenden (rot im Ergebnis) | Der Switch hat einen Befehl abgelehnt. Die Antwort des Switches steht im Ergebnis; das Backup von vorher liegt unter System → Backups. |
+
+HP 1810: „bitte in der Weboberfläche umsetzen“ ist kein Fehler – der 1810 hat keine Kommandozeile. Die Schritte stehen unter Änderungen.
+
+## Clients ohne IP-Adresse
+
+- Der Port zum CNI-Rechner muss in den Show-VLANs **tagged** sein, damit CNI dort ARP mithören kann.
+- Am Windows-Laptop sieht CNI IPs nur in VLANs, in denen der Laptop selbst hängt.
+- Geräte, die nichts senden, tauchen erst auf, wenn sie sich melden.
+
+## IGMP: „kein Querier“
+
+In dem VLAN ist kein Switch als Querier eingestellt (oder er hat keine IP im VLAN). Einen zentralen Switch als Querier setzen: VLANs → IGMP → „Querier“ antippen, ggf. VLAN-Einstellungen → IP-Adresse. Pro VLAN nur **einen** Querier.
+
+## Oberfläche und Programm
+
+| Problem | Lösung |
+|---|---|
+| Windows: SmartScreen blockiert | **Weitere Informationen → Trotzdem ausführen** |
+| Windows: sieht nach dem Update alt aus oder Knöpfe reagieren nicht | Menü **CNI → Neu laden**; hilft das nicht, CNI schließen und neu starten |
+| Android-App findet CNI nicht | Handy im selben Netz? Pi: Port 8080. Windows: ab Werk nur lokal erreichbar – siehe [Installation](02-installation.md#windows) |
+| Pi: Update findet nichts | Der Pi braucht dafür kurz Internet |
+| Werte bei IGMP sind alt | IGMP liest CNI per SSH nur alle zwei Minuten – **Jetzt neu einlesen** |
+| Switch aus alter Produktion taucht noch auf | System → Allgemein → Switches → **Entfernen** bzw. **Alle entfernen** |
+| Entfernter Switch steht als „Nachbar“ da | Er hängt noch im Netz und CNI sieht ihn per LLDP. Verschwindet, wenn er abgesteckt ist. |
+
+## Vor dem ersten echten Einsatz
+
+Neue Switch-Typen und große Änderungen erst an einem Switch ausprobieren:
+
+1. Eine harmlose Änderung (Portname) anwenden.
+2. Ein VLAN an einem freien Port.
+3. Die Befehlsvorschau unter **Änderungen** lesen, bevor du anwendest.
+
+Die Unterstützung für Netgear, TP-Link und HP 1810 ist neu und folgt den Handbüchern der Hersteller; an echten Geräten dieser Typen ist sie noch nicht erprobt. Wenn dort etwas nicht klappt: Meldung und Befehlsvorschau weitergeben.
+
+Weiter: [12. Begriffe →](12-begriffe.md)

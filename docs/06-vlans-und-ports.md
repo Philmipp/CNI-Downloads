@@ -1,0 +1,109 @@
+# 6. VLANs und Ports
+
+[← Handbuch](README.md)
+
+Hier richtest du die Switches ein. Alles läuft in drei Schritten:
+
+1. **Vormerken** – in der Matrix, in den VLAN-Einstellungen oder in den Port-Details.
+2. **Prüfen** – unten in der Leiste auf **Prüfen** tippen: CNI zeigt pro Switch die genauen Befehle.
+3. **Anwenden** – alle Switches gleichzeitig, mit Backup vorher.
+
+## Die Matrix (VLANs → Ports)
+
+Oben den Switch wählen. Zeilen = VLANs, Spalten = Ports.
+
+![Port-VLAN-Matrix](bilder/vlans-ports.png)
+
+| Zelle | Bedeutung |
+|---|---|
+| dunkel **U** | Port ist in diesem VLAN **untagged** (das Gerät am Port ist in diesem VLAN) |
+| hell **T** | Port ist in diesem VLAN **tagged** (z. B. Uplink zum nächsten Switch) |
+| leer | Port ist nicht in diesem VLAN |
+| oranger Rahmen | vorgemerkte Änderung |
+| Schloss unter der Portnummer | geschützter Port (CNI-Rechner oder Uplink) |
+
+**Bedienen:**
+
+- **Antippen / Linksklick:** leer → U → T → leer.
+- **Rechtsklick:** rückwärts (leer → T → U → leer).
+- **Mehrere Zellen auf einmal (Maus):** auf der ersten Zelle gedrückt halten und über die anderen ziehen – alle bekommen denselben Wert.
+- **Mehrere Zellen auf einmal (Handy):** erste Zelle lange drücken, dann weitere Zellen antippen; unten steht, welchen Wert sie bekommen. Mit **Fertig** beenden.
+- Beim Überfahren mit der Maus zeigen gestrichelte Linien, zu welchem VLAN und Port die Zelle gehört.
+- **Portnummer** antippen = Port-Details. **VLAN-Name** antippen = VLAN-Einstellungen.
+
+Ein Port kann nur in **einem** VLAN untagged sein. Setzt du ihn in einem anderen VLAN auf U, nimmt CNI ihn aus dem alten automatisch heraus.
+
+**Verwerfen** (rechts) löscht alle vorgemerkten Änderungen dieses Switches.
+
+## VLAN-Einstellungen
+
+VLAN-Name in der Matrix antippen.
+
+![VLAN-Einstellungen](bilder/vlan-einstellungen.png)
+
+- **Name** des VLANs.
+- **Ports per Eingabe setzen:** untagged, tagged oder entfernen, mit Bereichen wie `1-8,12`. Schneller als die Matrix bei vielen Ports.
+- **Auf allen Uplinks taggen:** legt das VLAN auf alle erkannten Uplinks.
+- **IGMP-Snooping** und **IGMP-Querier** (siehe [Kapitel 7](07-igmp-ptp-funktionen.md)).
+- **IP-Adresse des Switches in diesem VLAN:** keine / statisch / per DHCP. Nötig z. B. für den Querier. Die Management-IP lässt sich hier nicht ändern.
+- **QoS-Priorität** (0–7) und **Jumbo-Frames** für das ganze VLAN.
+- **VLAN löschen** (nicht bei VLAN 1 und dem Management-VLAN).
+
+IGMP, IP, QoS und Jumbo gehen nur bei Aruba-Switches. Bei den anderen steht dort ein Hinweis.
+
+## Neues VLAN auf mehreren Switches
+
+**+ VLAN** (oben rechts): VLAN-ID und Name eingeben, Switches auswählen, optional **Auf allen Uplinks taggen** und **IGMP-Snooping einschalten**. Die Ports weist du danach in der Matrix zu.
+
+## Port-Details
+
+Portnummer antippen (in der Matrix oder in der Übersicht).
+
+![Port-Details](bilder/port-details.png)
+
+- Link-Status und Geschwindigkeit, Durchsatz live, Multicast/Broadcast, Fehlerzähler, PVID.
+- **LLDP:** welcher Switch bzw. welches Gerät am anderen Ende hängt.
+- **MAC-Adressen** am Port.
+- Ändern: **Portname**, **Untagged VLAN**, **Tagged VLANs**, **Port eingeschaltet**.
+
+## Änderungen prüfen und anwenden
+
+Sobald etwas vorgemerkt ist, erscheint unten die Leiste „… Switches mit offenen Änderungen“ und oben der Reiter **Änderungen**. **Prüfen** öffnet ihn.
+
+![Änderungen mit Befehlsvorschau](bilder/aenderungen.png)
+
+- Pro Switch: was sich ändert (in Worten) und unter **CLI-Befehle** die exakten Befehle, die CNI schickt.
+- **Gelbe Hinweise** (Warnungen) halten dich nicht auf, z. B. „VLAN-Name gekürzt“ oder „Port ist danach in keinem VLAN mehr“.
+- **Rote Fehler** blockieren das Anwenden, z. B. wenn du dem Port zum CNI-Rechner das Management-VLAN wegnehmen würdest.
+- **Dauerhaft speichern (write memory):** normalerweise an lassen – sonst ist die Änderung nach einem Neustart des Switches weg.
+- **Auf N Switch(es) anwenden** → Sicherheitsabfrage → **Jetzt anwenden**. CNI sichert vorher die laufende Config jedes Switches, schickt die Befehle an alle gleichzeitig und liest sie danach neu ein.
+
+Während VLAN-Änderungen kann der Verkehr auf den betroffenen Ports kurz unterbrochen sein – also nicht mitten in der Show.
+
+**Verwerfen** pro Switch oder **Alles verwerfen** löscht Vorgemerktes, ohne etwas am Switch zu ändern. Vorgemerktes bleibt übrigens erhalten, wenn du CNI schließt.
+
+## HP 1810: Schrittliste statt Befehle
+
+Der HP 1810 hat keine Kommandozeile. Unter **Änderungen** steht für ihn deshalb eine nummerierte Schrittliste mit dem Menüpfad in seiner Weboberfläche, dazu ein Knopf **Weboberfläche öffnen**.
+
+Die Reihenfolge ist Absicht: erst die neuen Mitgliedschaften (U/T), dann die PVID, dann das Entfernen aus dem alten VLAN. Sobald du es am Switch gemacht hast, sieht CNI die Änderung per SNMP und hakt sie selbst ab.
+
+## Geschützte Ports
+
+CNI erkennt selbst, über welchen Port jeder Switch den CNI-Rechner sieht, und schützt ihn. Zusätzlich kannst du Ports als geschützt eintragen (in der Projekt-Rolle oder in der `config.yaml` als `protect_ports`), z. B. Uplinks. Auf geschützten Ports
+
+- lässt CNI das Management-VLAN nie entfernen,
+- lässt CNI den Port nicht abschalten.
+
+## Backups und Verlauf
+
+**System → Backups**, Switch wählen:
+
+- **Backup jetzt** – sichert die laufende Config sofort.
+- **running-config anzeigen** – die aktuelle Config des Switches.
+- **Gespeicherte Backups** – automatisch vor jeder Änderung und von Hand; antippen zeigt den Inhalt.
+- **Verlauf** – wann auf welche Switches wie viele Befehle gingen und ob es geklappt hat.
+
+Ein Backup zurückspielen (Aruba): die Backup-Datei unter **System → Standard** als Vorlage hochladen und den Switch darauf zurücksetzen (siehe [Kapitel 9](09-standard-configs.md)).
+
+Weiter: [7. IGMP, PTP und Switch-Funktionen →](07-igmp-ptp-funktionen.md)

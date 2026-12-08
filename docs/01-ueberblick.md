@@ -1,0 +1,63 @@
+# 1. Überblick
+
+[← Handbuch](README.md)
+
+## Was CNI kann
+
+- **Überwachen:** Status, Uptime und Auslastung jedes Ports, Durchsatz-Verlauf, Fehlerzähler, Verbindungen zwischen den Switches (Karte), Geschwindigkeit der Links (100M, 1G, 10G …).
+- **Finden:** Welches Gerät steckt an welchem Switch und Port, in welchem VLAN, mit welcher IP und welchem Namen.
+- **Einrichten:** VLANs anlegen, Ports untagged/tagged zuweisen, Portnamen, Ports an/aus – auf allen Switches in einer Oberfläche, mit Befehlsvorschau.
+- **Multicast und Timing:** IGMP-Snooping und Querier (Aruba), PTP-Transparent-Clock (Netgear).
+- **Switch-Funktionen (Aruba):** Loop-Schutz, Port-Spiegelung für Wireshark, EEE aus, Dante-QoS, DHCP-Snooping.
+- **Vorplanen:** Projekt mit VLANs und Switch-Rollen im Büro oder offline auf dem Handy planen, vor Ort Switches zuweisen und alles auf einmal aufspielen.
+- **Zurücksetzen:** Switches nach der Produktion auf eure Standard-Config bringen – IPs und Hostname bleiben erhalten.
+- **Melden:** Switch weg, Uplink getrennt, Port-Fehler, kein IGMP-Querier – oben in der Leiste und auf Wunsch als Push aufs Handy.
+
+## Wo CNI läuft
+
+| | Wofür | Besonderheiten |
+|---|---|---|
+| **Windows-Programm** | Am FOH- oder Netzwerk-Laptop | Eigenes Fenster, Updates mit einem Klick, Demo-Modus |
+| **Raspberry Pi** | Dauerhaft im Rack / Netzwerkkoffer | Läuft rund um die Uhr, kann DHCP-Server sein, Bedienung im Browser |
+| **Android-App** | Fernbedienung, Offline-Planung, Push-Meldungen | CNI selbst läuft auf Pi oder Laptop; die App verbindet sich damit |
+
+Alle drei haben dieselbe Oberfläche und dieselbe Versionsnummer.
+
+## Welche Switches
+
+CNI erkennt den Switch-Typ automatisch. Je nach Typ kann es unterschiedlich viel:
+
+| Switch | Anzeigen | VLANs, Ports, Namen | Weiteres |
+|---|---|---|---|
+| **Aruba 2530** (8G, 24G, 48G …) | ja | ja, per SSH | IGMP, IP/QoS/Jumbo pro VLAN, Switch-Funktionen, Standard-Config |
+| **Netgear AV-Line M4250** (GSM4212P …) | ja | ja, per SSH | PTP (Transparent Clock) |
+| **TP-Link TL-SX3206HPP** (JetStream/Omada) | ja | ja, per SSH | – |
+| **HP 1810G-24 / 1810-8G** | ja | **Schrittliste** für die Weboberfläche | – (der 1810 hat keine Kommandozeile) |
+| Andere Switches mit SNMP | ja | nein | nur Anzeige |
+
+Andere Switches, die CNI per LLDP als Nachbarn findet, zeigt es als „Nachbar“ mit an (nur lesend).
+
+## Wie CNI mit den Switches spricht
+
+- **SNMP (lesend):** Alle paar Sekunden Ports, VLANs, MAC-Tabellen, LLDP-Nachbarn; jede Sekunde die Bytezähler für die Auslastung.
+- **SSH (schreibend):** Nur wenn du Änderungen anwendest – plus alle zwei Minuten ein Blick in die laufende Config (IGMP, Switch-Funktionen, PTP).
+- **TFTP:** Nur beim Zurücksetzen auf eine Standard-Config.
+
+Der Rechner mit CNI muss die Switches also im Management-VLAN erreichen können (siehe [Switches vorbereiten](03-switches-vorbereiten.md)).
+
+## Aufbau der Oberfläche
+
+| Reiter | Unterseiten | Was du dort machst |
+|---|---|---|
+| **Netz** | Switche · Karte | Status aller Switches, Verbindungen, Auslastung, Geschwindigkeit, Räume |
+| **VLANs** | Ports · IGMP | Port-/VLAN-Matrix, VLAN-Einstellungen, Switch-Funktionen, PTP, Multicast |
+| **Clients** | – | Alle Geräte im Netz mit Switch, Port, VLAN, IP, Hersteller |
+| **Projekt** | – | Vorplanung, Switches suchen und Rollen zuweisen |
+| **Änderungen** | – | Erscheint, sobald etwas vorgemerkt ist: Befehle prüfen und anwenden |
+| **System** | Allgemein · DHCP · Standard · Backups | Zugangsdaten, Darstellung, Meldungen, Updates, Standard-Configs |
+
+Oben rechts siehst du immer, wie viele Switches erreichbar sind, und eine Sprechblase mit der Zahl der aktiven Meldungen. Unten erscheint eine Leiste, sobald Änderungen vorgemerkt sind.
+
+Hell/Dunkel stellst du unter **System → Allgemein → Darstellung** ein („System“ folgt Windows bzw. Android).
+
+Weiter: [2. Installation und Updates →](02-installation.md)
