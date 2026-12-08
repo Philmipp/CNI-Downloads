@@ -21,11 +21,11 @@
 | 3 | [Switches vorbereiten](03-switches-vorbereiten.md) | Grundkonfiguration für Aruba, Netgear, TP-Link, HP 1810 |
 | 4 | [Erste Schritte](04-erste-schritte.md) | Demo, Zugangsdaten, Switches hinzufügen und entfernen (neuer Job), Verbindungstest |
 | 5 | [Netz und Clients](05-netz-und-clients.md) | Switch-Übersicht, Show-Monitor im Vollbild, Karte, wo steckt welches Gerät |
-| 6 | [VLANs und Ports](06-vlans-und-ports.md) | Matrix, VLAN-Einstellungen, Ports sperren, Änderungen prüfen und anwenden, Backups |
+| 6 | [VLANs und Ports](06-vlans-und-ports.md) | Matrix, VLAN-Einstellungen, Ports sperren, Änderungen prüfen und anwenden, Backups, CNI sichern und wiederherstellen |
 | 7 | [IGMP, PTP und Switch-Funktionen](07-igmp-ptp-funktionen.md) | Multicast, PTP beim Netgear, Loop-Schutz, EEE, Dante-QoS … |
-| 8 | [Projekte und Vorplanung](08-projekte.md) | Bestehende Installation übernehmen, im Büro planen (welches Gerät an welchen Port, Farben der Netze), vor Ort Switches zuweisen und aufspielen, Portbelegung als PDF zum Aufhängen |
+| 8 | [Projekte und Vorplanung](08-projekte.md) | Bestehende Installation übernehmen, im Büro planen (welches Gerät an welchen Port, Farben der Netze), vor Ort Switches zuweisen und aufspielen, Portbelegung als PDF zum Aufhängen, Etiketten |
 | 9 | [Standard-Configs und Zurücksetzen](09-standard-configs.md) | Switches nach der Produktion wieder auf euren Standard bringen |
-| 10 | [Raspberry Pi, DHCP und Meldungen](10-dhcp-und-meldungen.md) | Adresse, WLAN und Uhr des Pi einstellen, DHCP-Server am Pi, Fehlermeldungen, Push aufs Handy |
+| 10 | [Raspberry Pi, DHCP und Meldungen](10-dhcp-und-meldungen.md) | Adresse, WLAN und Uhr des Pi einstellen, Passwort für die Oberfläche, DHCP-Server am Pi, Fehlermeldungen, Push aufs Handy |
 | 11 | [Fehlersuche](11-fehlersuche.md) | Wenn etwas nicht geht – erst hier nachsehen |
 | 12 | [Begriffe](12-begriffe.md) | untagged, tagged, PVID, Querier, Uplink … kurz erklärt |
 

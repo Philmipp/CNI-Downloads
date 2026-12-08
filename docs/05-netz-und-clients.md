@@ -27,6 +27,7 @@ Eine Karte pro Switch, nach Räumen gruppiert.
 - Kleines Schloss = Port ist gesperrt (siehe [Ports sperren](06-vlans-und-ports.md#ports-sperren)).
 - Rot schraffiert = Port ist abgeschaltet.
 - **Antippen** öffnet die Port-Details (siehe [VLANs und Ports](06-vlans-und-ports.md#port-details)).
+- **Auslastung | Netz** (oben rechts): Bei „Netz“ hat jede Kachel die Farbe ihres Netzes, wie auf der Karte. Weiß mit dunklem Rand = mehrere Netze auf dem Port (Uplink), blass = kein Link. Der Punkt zeigt weiter die Auslastung; unter den Switches steht, welche Farbe welches Netz ist.
 
 Meldet ein Switch Probleme, steht das direkt in seiner Karte (z. B. „1 Port(s) mit Fehlern“, „SSH: …“).
 

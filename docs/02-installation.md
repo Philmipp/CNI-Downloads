@@ -62,7 +62,7 @@ Danach:
 - Daten (Projekte, Backups, Standard-Configs): `/opt/cni/data/`
 - Adresse, eigenes WLAN und Uhrzeit des Pi: in CNI unter **System → Pi** (siehe [Einstellungen des Raspberry Pi](10-dhcp-und-meldungen.md#einstellungen-des-raspberry-pi))
 
-**Web-Passwort setzen** (empfohlen, sobald der Pi in einem Show-VLAN oder über sein eigenes WLAN erreichbar ist): in `/opt/cni/config.yaml` unter `web:` bei `password:` eintragen, CNI neu starten. Benutzername ist `admin`.
+**Passwort für die Oberfläche setzen** (empfohlen, sobald der Pi in einem Show-VLAN oder über sein eigenes WLAN erreichbar ist): in CNI unter **System → Allgemein → Zugang zur Oberfläche** (siehe [Passwort für die Oberfläche](10-dhcp-und-meldungen.md#passwort-für-die-oberfläche)). Benutzername ist `admin`.
 
 Wie der Pi ins Management-VLAN kommt, steht in [Switches vorbereiten](03-switches-vorbereiten.md#cni-rechner-ins-management-vlan).
 

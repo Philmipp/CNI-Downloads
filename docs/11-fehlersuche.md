@@ -15,6 +15,10 @@ Erst hier nachsehen. Wenn nichts davon hilft: Screenshot, Versionsnummer (System
 | Suchbereich: „Die Adresse benutzt schon ein anderes Gerät“ | Die eingetragene eigene IP ist belegt | Eine andere freie Adresse im selben Netz wählen |
 | Windows: Laptop hat IP, findet aber nichts | Windows-Firewall oder falsche Netzwerkkarte | CNI in der Firewall erlauben; die richtige Netzwerkkarte (LAN statt WLAN) mit IP im Management-Netz |
 
+## Passwort der Oberfläche vergessen
+
+Am Raspberry Pi die Datei `/opt/cni/data/web_auth.json` löschen und CNI neu starten (`sudo systemctl restart cni`). Danach ist CNI ohne Passwort offen und du setzt unter **System → Allgemein → Zugang zur Oberfläche** ein neues. Steht ein Passwort in der `config.yaml`, gilt dann wieder das.
+
 ## SSH klappt nicht
 
 Auf der Switch-Karte steht dann „SSH: …“ und der Verbindungstest zeigt SSH rot. CNI kann den Switch dann **anzeigen**, aber nichts **ändern**.

@@ -40,9 +40,22 @@ Eine falsche Adresse oder ein vertipptes WLAN-Passwort – und der Pi wäre nich
 
 Gut zu wissen:
 
-- **Wer CNI öffnen kann, kann auch diese Einstellungen ändern.** Ist der Pi über sein WLAN oder ein Show-VLAN erreichbar, gib dem WLAN ein Passwort und setz ein Web-Passwort (siehe [Installation](02-installation.md#raspberry-pi)).
+- **Wer CNI öffnen kann, kann auch diese Einstellungen ändern.** Ist der Pi über sein WLAN oder ein Show-VLAN erreichbar, gib dem WLAN ein Passwort und setz ein Passwort für die Oberfläche (nächster Abschnitt).
 - Adresse und WLAN brauchen den NetworkManager. Raspberry Pi OS bringt ihn ab „Bookworm“ mit; auf älteren Systemen zeigt CNI dort einen Hinweis.
 - Kommt der Pi von einer älteren CNI-Version, ist die Seite nach dem Update von selbst da.
+
+## Passwort für die Oberfläche
+
+Ohne Passwort kann jeder, der im selben Netz ist, CNI bedienen. Am Raspberry Pi setzt du eines unter **System → Allgemein → Zugang zur Oberfläche**:
+
+![Passwort für die Oberfläche setzen](bilder/system-zugang.png)
+
+- Passwort zweimal eintippen (mindestens 8 Zeichen), **Passwort setzen**. Der Benutzername ist `admin`.
+- Danach fragt der Browser einmal nach Benutzername und Passwort, die Android-App auch.
+- CNI speichert das Passwort nicht lesbar und zeigt es nie wieder an. **Passwort ändern** und **Passwort entfernen** gehen an derselben Stelle.
+- **Vergessen?** Am Pi die Datei `/opt/cni/data/web_auth.json` löschen und CNI neu starten (`sudo systemctl restart cni`) – dann ist CNI wieder ohne Passwort offen.
+- Im **Windows-Programm** stellst du das Passwort bei der **Freigabe im Netzwerk** ein (System → Allgemein); das eigene Fenster braucht keins.
+- Ein Passwort aus der `config.yaml` (`web: password:`) gilt weiter, solange in der Oberfläche keines gesetzt ist.
 
 ## DHCP-Server (nur Raspberry Pi)
 

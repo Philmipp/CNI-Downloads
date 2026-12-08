@@ -127,4 +127,21 @@ Nicht verwechseln mit **geschützten** Ports (Schild): Dort bleibt nur das Manag
 
 Ein Backup zurückspielen (Aruba): die Backup-Datei unter **System → Standard** als Vorlage hochladen und den Switch darauf zurücksetzen (siehe [Kapitel 9](09-standard-configs.md)).
 
+## CNI sichern und wiederherstellen
+
+Oben unter **System → Backups** sicherst du nicht einen Switch, sondern **CNI selbst** – alles in einer Datei. Damit läuft ein Ersatz-Pi in zwei Minuten, oder du ziehst vom Laptop auf den Pi um.
+
+![CNI sichern](bilder/system-sichern.png)
+
+- **Sicherung speichern** – eine Datei mit Projekten, Standard-Configs, Einstellungen (Meldungen, Suchbereich, Farben der Netze), der Switch-Liste, Räumen, gesperrten Ports und DHCP-Bereichen. Mit Haken auch die gesicherten Configs der Switches.
+- **Wiederherstellen …** – Datei wählen. CNI zeigt, von wann und von welchem Gerät sie ist und was drinsteckt, und fragt nach. Danach startet CNI neu; die Seite lädt sich von selbst.
+
+Gut zu wissen:
+
+- **Passwörter sind nicht in der Datei** – weder die der Switches noch das der Oberfläche, auch nicht der SSH-Schlüssel von CNI. Am neuen Gerät trägst du das Switch-Passwort einmal unter **System → Switches** ein. Passwörter, die dort schon stehen, bleiben beim Wiederherstellen erhalten.
+- Standard-Configs und Switch-Configs stehen so in der Datei, wie sie sind. Behandle sie deshalb wie eine Switch-Config und gib sie nicht weiter.
+- Wiederherstellen **ersetzt** Projekte, Standard-Configs, Einstellungen, Räume und Switch-Liste – es mischt nicht. Den Stand davor legt CNI im Datenordner ab (`vor-wiederherstellung.cnibackup.json`); falls es die falsche Datei war, stellst du den wieder her.
+- An den Switches ändert sich nichts.
+- Nehmen eure Switches nur einen bestimmten SSH-Schlüssel an, muss der am neuen Gerät wieder hinterlegt werden (siehe [Kapitel 9](09-standard-configs.md)).
+
 Weiter: [7. IGMP, PTP und Switch-Funktionen →](07-igmp-ptp-funktionen.md)

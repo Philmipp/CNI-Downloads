@@ -181,6 +181,20 @@ Die **Geräteliste** ist für alle, die nur wissen wollen, wohin ihr Gerät geh�
 
 Gespeichert wird wie beim Export: im Windows-Programm über „Speichern unter“, in der App über den Android-Dialog, im Browser als Download.
 
+## Etiketten für Kabel und Ports
+
+**Projekt → Etiketten** macht aus den Geräten, die du unter „Anschlüsse“ eingetragen hast, Etiketten: eines je Port mit Gerät – mit Gerätename, Switch und Port und dem Netz in seiner Farbe.
+
+![Etiketten auf einem A4-Bogen](bilder/etiketten.png)
+
+- **Umfang:** ganzes Projekt, ein Raum oder ein Switch.
+- **Jedes Etikett zweimal** – für beide Enden des Kabels.
+- **PDF speichern** – für A4-Etikettenbogen. Zur Wahl stehen 70 × 37 mm (24 je Blatt), 70 × 25,4 mm (33) und 52,5 × 29,7 mm (40). Bei einem angebrochenen Bogen trägst du ein, bei welchem Etikett es losgehen soll.
+- **Liste (CSV) speichern** – Gerät, Switch, Port, Netz, VLAN, Raum. Die liest das Programm eines Etikettendruckers mit Band ein, ebenso Excel.
+- Beim Drucken **„Tatsächliche Größe“ bzw. 100 %** wählen, nicht „an Seite anpassen“ – sonst verrutschen die Etiketten. Am besten erst ein Blatt Papier drucken und gegen den Bogen halten.
+- Abgeschaltete Ports und Ports ohne Namen bekommen kein Etikett.
+- Geht auch offline in der Android-App.
+
 ## Offline planen mit der Android-App
 
 Die App kann Projekte **ohne Verbindung** anlegen – mit VLANs, Rollen und Räumen.
