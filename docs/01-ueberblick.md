@@ -10,6 +10,7 @@
 - **Multicast und Timing:** IGMP-Snooping und Querier (Aruba), PTP-Transparent-Clock (Netgear).
 - **Switch-Funktionen (Aruba):** Loop-Schutz, Port-Spiegelung für Wireshark, EEE aus, Dante-QoS, DHCP-Snooping.
 - **Vorplanen:** Projekt mit VLANs und Switch-Rollen im Büro oder offline auf dem Handy planen, vor Ort Switches zuweisen und alles auf einmal aufspielen.
+- **Portbelegung ausdrucken:** aus dem Projekt ein PDF mit einem Blatt pro Switch – welcher Port in welchem Netz ist und was dort angeschlossen wird. Zum Aufhängen am Rack ([Kapitel 8](08-projekte.md#portbelegung-als-pdf)).
 - **Zurücksetzen:** Switches nach der Produktion auf eure Standard-Config bringen – IPs und Hostname bleiben erhalten.
 - **Melden:** Switch weg, Uplink getrennt, Port-Fehler, kein IGMP-Querier – oben in der Leiste und auf Wunsch als Push aufs Handy.
 - **Show-Monitor:** alle Switches, Meldungen und Durchsatz auf einen Blick im Vollbild – für einen Bildschirm an FOH während der Show.
@@ -54,7 +55,7 @@ Der Rechner mit CNI muss die Switches also im Management-VLAN erreichen können 
 | **Netz** | Switche · Karte · **Monitor** | Status aller Switches, Verbindungen, Auslastung, Geschwindigkeit, Räume; Show-Monitor im Vollbild |
 | **VLANs** | Ports · IGMP | Port-/VLAN-Matrix, VLAN-Einstellungen, Switch-Funktionen, PTP, Multicast |
 | **Clients** | – | Alle Geräte im Netz mit Switch, Port, VLAN, IP, Hersteller |
-| **Projekt** | – | Vorplanung, Switches suchen und Rollen zuweisen |
+| **Projekt** | – | Vorplanung, Switches suchen und Rollen zuweisen, Portbelegung als PDF |
 | **Änderungen** | – | Erscheint, sobald etwas vorgemerkt ist: Befehle prüfen und anwenden |
 | **System** | Allgemein · Switches · DHCP · Standard · Backups | Darstellung, Updates, Meldungen · Zugangsdaten und Switch-Liste · DHCP-Server · Standard-Configs · Backups |
 

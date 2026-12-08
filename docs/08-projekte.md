@@ -95,6 +95,37 @@ Nach **Speichern und suchen** stehen die gefundenen Switches in der Liste und la
 
 **Neuer Job:** Erst unter **System → Switches → Alle entfernen** die Switches der alten Produktion aus CNI nehmen, dann wie oben suchen und zuweisen (siehe [Erste Schritte](04-erste-schritte.md#switches-entfernen-und-neuer-job)).
 
+## Portbelegung als PDF
+
+**Projekt → Portbelegung (PDF)** macht aus dem Projekt Blätter zum Aufhängen am Rack oder Case: ein Blatt pro Switch, damit vor Ort jeder sieht, was an welchen Port gehört.
+
+![Blatt eines Switches](bilder/portbelegung.png)
+
+Im Fenster wählst du den Umfang:
+
+- **Ganzes Projekt** – alle Switches, vorneweg eine Übersicht.
+- **Ein Raum** – nur die Switches dieses Raums.
+- **Ein Switch** – ein einzelnes Blatt.
+
+**So ist ein Blatt aufgebaut:**
+
+- **Kopf:** Raum, Name des Switches, Modell und – wenn bekannt – seine IP-Adresse.
+- **Ports als Kästchen,** angeordnet wie am Gerät (bei zwei Reihen: ungerade oben, gerade unten). Die Farbe zeigt das Netz. Ein weißes Kästchen mit dickem Rand führt mehrere Netze (Uplink), schraffiert heißt abgeschaltet.
+- **Tabelle:** Port, **Anschluss** (der Portname aus dem Projekt), Netz am Port, weitere Netze (tagged) und Hinweise wie „geschützt“ oder „abgeschaltet“. Freie Ports ohne Namen stehen zusammengefasst in einer Zeile, z. B. „9–22 frei“ – das Häkchen im Fenster schaltet das ab.
+- **Legende** mit den Netzen dieses Switches.
+
+Gut zu wissen:
+
+- **Die Farbe hängt an der VLAN-Nummer:** VLAN 10 ist auf jedem Blatt und in jedem Projekt blau, 20 orange, 30 türkis … Das Management-VLAN ist dunkelgrau, VLAN 1 hellgrau. Name oder Nummer stehen immer dabei – die Blätter funktionieren also auch schwarz-weiß gedruckt.
+- **Portnamen so vergeben, wie es auf dem Blatt stehen soll** („Pult FOH“, „Uplink Bühne links“). Was dort steht, kommt direkt aus dem Projekt.
+- **Ist CNI gerade mit den Switches verbunden,** stehen in der Übersicht zusätzlich die **Verbindungen** zwischen den Switches – so, wie die Switches sie selbst melden – und bei jedem Uplink-Port, wohin er führt („zu Buehne-L, Port 9“).
+- Hat ein Switch sehr viele benannte Ports, bekommt er ein zweites Blatt, statt dass die Schrift winzig wird.
+- Geht auch **offline in der Android-App** – das PDF entsteht auf dem Gerät selbst.
+
+![Übersicht mit Switches, Netzen und Verbindungen](bilder/portbelegung-uebersicht.png)
+
+Gespeichert wird wie beim Export: im Windows-Programm über „Speichern unter“, in der App über den Android-Dialog, im Browser als Download.
+
 ## Offline planen mit der Android-App
 
 Die App kann Projekte **ohne Verbindung** anlegen – mit VLANs, Rollen und Räumen.
