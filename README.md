@@ -1,6 +1,6 @@
 # CNI – Downloads
 
-**CNI – Central Network Interface** richtet die Netzwerk-Switches einer Produktion zentral ein und zeigt, was im Netz los ist: Ports, Auslastung, VLANs, welches Gerät wo steckt. Unterstützt werden Aruba 2530, Netgear AV-Line M4250, TP-Link TL-SX3206HPP und HP 1810.
+**CNI – Central Network Interface** richtet die Netzwerk-Switches einer Produktion zentral ein und zeigt, was im Netz los ist: Ports, Auslastung, VLANs, welches Gerät wo steckt. Unterstützt werden Aruba 2530, Netgear AV-Line M4250, TP-Link TL-SX3206HPP und HP 1810 – und jeder andere Switch mit SNMP zum Überwachen und für VLANs und Ports.
 
 ## 📖 [Handbuch – hier anfangen](docs/README.md)
 

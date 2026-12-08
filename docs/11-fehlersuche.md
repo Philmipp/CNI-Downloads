@@ -8,9 +8,9 @@ Erst hier nachsehen. Wenn nichts davon hilft: Screenshot, Versionsnummer (System
 
 | Meldung / Symptom | Ursache | Lösung |
 |---|---|---|
-| Verbindungstest: SNMP „keine Antwort – Community oder IP prüfen“ | IP falsch, Switch nicht im Management-VLAN, SNMP aus oder andere Community | Switch vom CNI-Rechner aus anpingen. Am Switch SNMP und Community prüfen, in CNI dieselbe Community eintragen (System → Allgemein) |
+| Verbindungstest: SNMP „keine Antwort – Community oder IP prüfen“ | IP falsch, Switch nicht im Management-VLAN, SNMP aus oder andere Community | Switch vom CNI-Rechner aus anpingen. Am Switch SNMP und Community prüfen, in CNI dieselbe Community eintragen (System → Switches) |
 | Punkt rot, „nicht erreichbar“ | Switch aus, Kabel/Uplink weg oder Management-VLAN fehlt auf dem Weg | Uplinks prüfen: Ist das Management-VLAN auf allen Uplinks bis zum CNI-Rechner tagged? |
-| **Switches suchen** findet nichts | Rechner nicht im Management-VLAN oder Community passt nicht | Feste IP im Management-Netz am Laptop/Pi prüfen; Standard-Community unter System → Allgemein |
+| **Switches suchen** findet nichts | Rechner nicht im Management-VLAN oder Community passt nicht | Feste IP im Management-Netz am Laptop/Pi prüfen; Standard-Community unter System → Switches |
 | Switches mit anderen Adressen (z. B. `10.10.2.x`) werden nicht gefunden | Ihr Netz ist nicht im Suchbereich, oder CNI hat dort keine eigene Adresse | **Projekt → Suchbereich → Ändern**: Netz eintragen, auf dem Pi eine freie eigene IP dazu (siehe [Projekte](08-projekte.md#suchbereich-switches-in-anderen-ip-netzen)) |
 | Suchbereich: „Die Adresse benutzt schon ein anderes Gerät“ | Die eingetragene eigene IP ist belegt | Eine andere freie Adresse im selben Netz wählen |
 | Windows: Laptop hat IP, findet aber nichts | Windows-Firewall oder falsche Netzwerkkarte | CNI in der Firewall erlauben; die richtige Netzwerkkarte (LAN statt WLAN) mit IP im Management-Netz |
@@ -21,14 +21,14 @@ Auf der Switch-Karte steht dann „SSH: …“ und der Verbindungstest zeigt SSH
 
 | Meldung | Lösung |
 |---|---|
-| „Benutzer oder Passwort falsch“ | Benutzer/Passwort unter System → Allgemein prüfen; Mietgeräte mit anderen Daten: beim Switch **Bearbeiten** → eigene Zugangsdaten |
+| „Benutzer oder Passwort falsch“ | Benutzer/Passwort unter System → Switches prüfen; Mietgeräte mit anderen Daten: beim Switch **Bearbeiten** → eigene Zugangsdaten |
 | „keine Verbindung auf Port 22“ | SSH am Switch einschalten (Aruba: `ip ssh`), Port prüfen |
 | Fehler mit „key“ oder „algorithm“ | Alte Firmware: in der `config.yaml` bei `defaults:` `ssh_legacy_rsa: true` setzen, CNI neu starten |
 | TP-Link: Anmeldung geht, aber Befehle schlagen fehl | Switch wird von einem Omada-Controller verwaltet – auf Standalone umstellen |
 
 ## Falscher Switch-Typ
 
-Steht auf der Karte das falsche Kennzeichen (z. B. „Standard · SNMP“ bei einem Netgear): **System → Allgemein → Switches → Bearbeiten → Gerätetyp** von Hand wählen.
+Steht auf der Karte das falsche Kennzeichen (z. B. „Universal · SNMP“ bei einem Netgear): **System → Switches → Bearbeiten → Gerätetyp** von Hand wählen.
 
 ## Änderungen lassen sich nicht anwenden
 
@@ -38,7 +38,7 @@ Steht auf der Karte das falsche Kennzeichen (z. B. „Standard · SNMP“ bei ei
 | „Port … ist geschützt: Management-VLAN … muss dort bleiben“ | Uplink oder eingetragener geschützter Port. Wenn wirklich nötig: Schutz in der Projekt-Rolle bzw. `config.yaml` entfernen. |
 | „Port … soll in VLAN … und … untagged sein – nur eins geht“ | Ein Port kann nur ein untagged-VLAN haben. Eins der beiden zurücknehmen. |
 | „Noch keine Daten vom Switch (SNMP)“ | CNI hat den Switch noch nicht gelesen – kurz warten oder Erreichbarkeit prüfen. |
-| „Kein geprüfter SNMP-Schreibzugang …“ | Standard-Switch: Schreib-Community oder SNMPv3-Benutzer eintragen und **Schreibtest** drücken – oder die Schritte in der Weboberfläche machen. |
+| „Kein geprüfter SNMP-Schreibzugang …“ | Gerätetyp „Universal“: Schreib-Community oder SNMPv3-Benutzer eintragen und **Schreibtest** drücken – oder die Schritte in der Weboberfläche machen. |
 | „… abgelehnt: notWritable / noAccess“ | Der Switch lässt das per SNMP nicht zu (Rechte oder Funktion fehlt). Ab da in der Weboberfläche weitermachen; was schon gesetzt ist, steht im Ergebnis. |
 | Fehler nach dem Anwenden (rot im Ergebnis) | Der Switch hat einen Befehl abgelehnt. Die Antwort des Switches steht im Ergebnis; das Backup von vorher liegt unter System → Backups. |
 
@@ -66,7 +66,7 @@ In dem VLAN ist kein Switch als Querier eingestellt (oder er hat keine IP im VLA
 | Zelle lässt sich nicht umschalten, Meldung „gesperrt“ | Der Port ist gesperrt – Portnummer antippen → **Entsperren** |
 | Unter Änderungen: „Port … ist gesperrt und bleibt, wie er ist“ | Gewollt: An gesperrten Ports ändert CNI nichts, auch nicht per Projekt |
 | Werte bei IGMP sind alt | IGMP liest CNI per SSH nur alle zwei Minuten – **Jetzt neu einlesen** |
-| Switch aus alter Produktion taucht noch auf | System → Allgemein → Switches → **Entfernen** bzw. **Alle entfernen** |
+| Switch aus alter Produktion taucht noch auf | System → Switches → **Entfernen** bzw. **Alle entfernen** |
 | Entfernter Switch steht als „Nachbar“ da | Er hängt noch im Netz und CNI sieht ihn per LLDP. Verschwindet, wenn er abgesteckt ist. |
 
 ## Vor dem ersten echten Einsatz

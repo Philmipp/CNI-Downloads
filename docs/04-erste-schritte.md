@@ -6,11 +6,11 @@
 
 Zum Ausprobieren ohne Switches: Startmenü → **CNI Demo**, Menü **CNI → Demo-Modus starten** oder **System → Allgemein → Demo ansehen**.
 
-Die Demo simuliert sieben Switches (Aruba, Netgear, TP-Link, HP 1810 und einen „Standard“-Switch ohne eigenen Treiber) mit Geräten, Verkehr und einer Fehlermeldung. Sie öffnet sich in einem eigenen Fenster, fängt jedes Mal frisch an und lässt deine echten Einstellungen und Projekte in Ruhe. Du kannst dort alles anklicken und „anwenden“ – es passiert nur in der Simulation. Erkennbar am gelben **Demo** neben dem Logo.
+Die Demo simuliert sieben Switches (Aruba, Netgear, TP-Link, HP 1810 und einen ohne eigenen Treiber, den CNI als „Universal“ führt) mit Geräten, Verkehr und einer Fehlermeldung. Sie öffnet sich in einem eigenen Fenster, fängt jedes Mal frisch an und lässt deine echten Einstellungen und Projekte in Ruhe. Du kannst dort alles anklicken und „anwenden“ – es passiert nur in der Simulation. Erkennbar am gelben **Demo** neben dem Logo.
 
 ## Zugangsdaten eintragen
 
-**System → Allgemein → Zugangsdaten (Standard)**: Community, SSH-Benutzer, Passwort und SSH-Port, die für **alle** Switches gelten.
+**System → Switches → Zugangsdaten (Standard)**: Community, SSH-Benutzer, Passwort und SSH-Port, die für **alle** Switches gelten.
 
 ![Zugangsdaten für alle Switches](bilder/system-zugangsdaten.png)
 
@@ -24,7 +24,7 @@ Hier stellst du bei Bedarf auch den **Gerätetyp** fest ein. Normal steht er auf
 
 Zwei Wege:
 
-**Per IP** – **System → Allgemein → Switch hinzufügen**: IP und Namen eintragen, **Verbindung testen**, dann **Hinzufügen**.
+**Per IP** – **System → Switches → Switch hinzufügen**: IP und Namen eintragen, **Verbindung testen**, dann **Hinzufügen**.
 
 ![Switch per IP hinzufügen](bilder/system-switch-hinzufuegen.png)
 
@@ -32,7 +32,7 @@ Zwei Wege:
 
 ## Verbindung testen
 
-**Verbindung testen** (bei jedem Switch unter System → Allgemein) prüft nacheinander:
+**Verbindung testen** (bei jedem Switch unter System → Switches) prüft nacheinander:
 
 1. **SNMP** – antwortet der Switch, welcher Typ ist er?
 2. **SSH** – klappt die Anmeldung? (nicht beim HP 1810)
@@ -41,7 +41,7 @@ Das Ergebnis steht direkt darunter. Was die Fehlermeldungen bedeuten, steht in [
 
 ## Switches entfernen und neuer Job
 
-Wenn sich etwas ändert oder die Produktion vorbei ist: **System → Allgemein → Switches**.
+Wenn sich etwas ändert oder die Produktion vorbei ist: **System → Switches**.
 
 ![Switches entfernen](bilder/system-switches.png)
 

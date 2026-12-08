@@ -35,7 +35,7 @@ CNI erkennt den Switch-Typ automatisch. Je nach Typ kann es unterschiedlich viel
 | **Netgear AV-Line M4250** (GSM4212P …) | ja | ja, per SSH | PTP (Transparent Clock) |
 | **TP-Link TL-SX3206HPP** (JetStream/Omada) | ja | ja, per SSH | – |
 | **HP 1810G-24 / 1810-8G** | ja | **Schrittliste** für die Weboberfläche | – (der 1810 hat keine Kommandozeile) |
-| **Jeder andere Switch mit SNMP** („Standard“) | ja (Ports, Traffic, Fehler, Clients, VLANs, LLDP-Karte, Meldungen) | **per SNMP**, wenn der Schreibtest klappt – sonst Schrittliste | – (IGMP, QoS, PTP … sind nicht standardisiert) |
+| **Jeder andere Switch mit SNMP** (Gerätetyp „Universal“) | ja (Ports, Traffic, Fehler, Clients, VLANs, LLDP-Karte, Meldungen) | **per SNMP**, wenn der Schreibtest klappt – sonst Schrittliste | – (IGMP, QoS, PTP … sind nicht standardisiert) |
 
 Andere Switches, die CNI per LLDP als Nachbarn findet, zeigt es als „Nachbar“ mit an (nur lesend).
 
@@ -56,10 +56,10 @@ Der Rechner mit CNI muss die Switches also im Management-VLAN erreichen können 
 | **Clients** | – | Alle Geräte im Netz mit Switch, Port, VLAN, IP, Hersteller |
 | **Projekt** | – | Vorplanung, Switches suchen und Rollen zuweisen |
 | **Änderungen** | – | Erscheint, sobald etwas vorgemerkt ist: Befehle prüfen und anwenden |
-| **System** | Allgemein · DHCP · Standard · Backups | Zugangsdaten, Darstellung, Meldungen, Updates, Standard-Configs |
+| **System** | Allgemein · Switches · DHCP · Standard · Backups | Darstellung, Updates, Meldungen · Zugangsdaten und Switch-Liste · DHCP-Server · Standard-Configs · Backups |
 
 Oben rechts siehst du immer, wie viele Switches erreichbar sind, und eine Sprechblase mit der Zahl der aktiven Meldungen. Unten erscheint eine Leiste, sobald Änderungen vorgemerkt sind.
 
-Hell/Dunkel stellst du unter **System → Allgemein → Darstellung** ein („System“ folgt Windows bzw. Android).
+Hell/Dunkel stellst du unter **System → Allgemein → Anzeige** ein („System“ folgt Windows bzw. Android).
 
 Weiter: [2. Installation und Updates →](02-installation.md)

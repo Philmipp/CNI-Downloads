@@ -93,7 +93,7 @@ Nach **Speichern und suchen** stehen die gefundenen Switches in der Liste und la
 
 **Schutz:** CNI erkennt selbst, über welchen Port jeder Switch den CNI-Rechner sieht, und lehnt Änderungen ab, die dort das Management-VLAN entfernen würden – zusätzlich zu den geschützten Ports der Rolle.
 
-**Neuer Job:** Erst unter **System → Allgemein → Switches → Alle entfernen** die Switches der alten Produktion aus CNI nehmen, dann wie oben suchen und zuweisen (siehe [Erste Schritte](04-erste-schritte.md#switches-entfernen-und-neuer-job)).
+**Neuer Job:** Erst unter **System → Switches → Alle entfernen** die Switches der alten Produktion aus CNI nehmen, dann wie oben suchen und zuweisen (siehe [Erste Schritte](04-erste-schritte.md#switches-entfernen-und-neuer-job)).
 
 ## Offline planen mit der Android-App
 

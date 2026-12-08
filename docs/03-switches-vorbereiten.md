@@ -63,7 +63,7 @@ Der 1810 hat **keine Kommandozeile** und SNMP nur lesend. In seiner Weboberfläc
 
 CNI zeigt den 1810 dann ganz normal an. Wenn du VLANs oder Ports änderst, bekommst du statt Befehlen eine **nummerierte Schrittliste mit Menüpfad** für die Weboberfläche (siehe [VLANs und Ports](06-vlans-und-ports.md#hp-1810-schrittliste-statt-befehle)).
 
-## Alle anderen Switches („Standard“)
+## Alle anderen Switches („Universal“)
 
 Jeder verwaltete Switch, der SNMP spricht, lässt sich mit CNI **überwachen** – auch ohne eigenen Treiber: Ports, Traffic, Fehler, Clients, VLANs, Nachbarn auf der Karte, Monitor und Meldungen. CNI liest dafür nur Standard-Tabellen, die praktisch jeder Hersteller anbietet; fehlt eine, nimmt es eine ältere Ersatz-Tabelle.
 
