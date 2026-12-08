@@ -23,7 +23,7 @@
 | 5 | [Netz und Clients](05-netz-und-clients.md) | Switch-Übersicht, Karte, wo steckt welches Gerät |
 | 6 | [VLANs und Ports](06-vlans-und-ports.md) | Matrix, VLAN-Einstellungen, Änderungen prüfen und anwenden, Backups |
 | 7 | [IGMP, PTP und Switch-Funktionen](07-igmp-ptp-funktionen.md) | Multicast, PTP beim Netgear, Loop-Schutz, EEE, Dante-QoS … |
-| 8 | [Projekte und Vorplanung](08-projekte.md) | Im Büro planen, vor Ort Switches zuweisen und aufspielen |
+| 8 | [Projekte und Vorplanung](08-projekte.md) | Bestehende Installation übernehmen, im Büro planen, vor Ort Switches zuweisen und aufspielen |
 | 9 | [Standard-Configs und Zurücksetzen](09-standard-configs.md) | Switches nach der Produktion wieder auf euren Standard bringen |
 | 10 | [DHCP und Meldungen](10-dhcp-und-meldungen.md) | DHCP-Server am Pi, Fehlermeldungen, Push aufs Handy |
 | 11 | [Fehlersuche](11-fehlersuche.md) | Wenn etwas nicht geht – erst hier nachsehen |

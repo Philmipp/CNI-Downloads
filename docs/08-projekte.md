@@ -6,6 +6,22 @@ Mit einem Projekt planst du die Netzwerk-Belegung einer Produktion vorher – im
 
 Voraussetzung vor Ort: Jeder Switch hat seine Grundkonfiguration (Management-IP, SSH, SNMP – siehe [Switches vorbereiten](03-switches-vorbereiten.md)). Alles andere kommt aus dem Projekt.
 
+## Bestehende Installation übernehmen (Ist-Zustand)
+
+Kommst du in eine Installation, die schon läuft, musst du nichts nachbauen: CNI macht aus der laufenden Konfiguration der Switches ein Projekt.
+
+- **Ganzes Netz:** **Projekt → Neu** → **Ist-Zustand übernehmen**. Jeder verbundene Switch wird zu einer Rolle – mit Modell, VLANs, Port-Belegung, Portnamen, Querier, IP-Adressen in den VLANs, geschützten Ports und Raum. Die VLANs aller Switches kommen ins Projekt.
+- **Einzelne Switches in ein bestehendes Projekt:** bei den Switch-Rollen **+ Aus Switches übernehmen**, Switches anhaken, **Übernehmen**. Eine Rolle mit gleichem Namen wird ersetzt (steht dabei). Fehlende VLANs kommen dazu, vorhandene bleiben, wie sie im Projekt heißen.
+- **Eine Rolle neu einlesen:** unten in der Rolle Switch wählen → **Vom Switch übernehmen**.
+
+![Rollen aus laufenden Switches übernehmen](bilder/projekt-aus-switches.png)
+
+Die Rollen heißen wie die Switches in CNI und sind ihnen damit **schon zugewiesen**. Am Switch ändert sich beim Übernehmen nichts. Danach zeigt **Projekt anwenden → Vorschau**, dass die Switches dem Projekt entsprechen – „Nichts anzuwenden“.
+
+CNI sagt dir nach dem Übernehmen, wo das Anwenden trotzdem etwas ändern würde: Projekt-VLANs gelten für **alle** Switches. Heißt ein VLAN auf zwei Switches unterschiedlich oder fehlt es auf einem, würde CNI es beim Anwenden umbenennen bzw. dort (ohne Ports) anlegen. Passt das nicht, das VLAN im Projekt umbenennen.
+
+Ab da arbeitest du wie mit jedem Projekt: Ports in den Rollen ändern, anwenden, exportieren und beim nächsten Mal wiederverwenden.
+
 ## Ein Projekt planen
 
 **Projekt** → **Neu** (optional mit Standard-VLANs sACN 10, Dante 20, Mgmt 99). Oben wählst du das Projekt; daneben **Import**, **Export** (als `.cni.json`-Datei), **Kopie**, **Löschen**.
@@ -27,7 +43,7 @@ Pro Rolle:
 - **Q an/aus** unter dem VLAN-Namen – diese Rolle ist in dem VLAN der IGMP-Querier.
 - **VLAN-Name** antippen – IP-Adresse des Switches in diesem VLAN (nicht verwalten / keine / DHCP / statisch).
 - **Portnummer** antippen – Portname, an/aus, geschützt.
-- **Vom Switch übernehmen** – liest einen laufenden Switch als Vorlage ein.
+- **Vom Switch übernehmen** – liest einen laufenden Switch in diese Rolle ein (siehe oben).
 - **Standard-Belegung laden** – übernimmt die Belegung aus einer eurer Standard-Configs.
 - **Rolle kopieren** – praktisch für gleiche Bühnen-Switches.
 
