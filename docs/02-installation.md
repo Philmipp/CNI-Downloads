@@ -23,6 +23,8 @@ Deinstallieren: Windows-Einstellungen → Apps → CNI.
 | Datenordner öffnen | Projekte, Backups, Standard-Configs |
 | Im Browser öffnen | Dieselbe Oberfläche im Browser |
 | Neu laden | Oberfläche neu laden |
+| Mit anderem CNI verbinden … | Das Fenster zeigt ein anderes CNI, z. B. den Raspberry Pi (siehe unten) |
+| Zurück zum CNI auf diesem Rechner | wieder das eigene CNI zeigen |
 | Demo-Modus starten | Demo in eigenem Fenster |
 | Nach Updates suchen | siehe unten |
 
@@ -33,6 +35,15 @@ Deinstallieren: Windows-Einstellungen → Apps → CNI.
 - Beim ersten Einschalten fragt Windows nach der Firewall: **Zugriff zulassen**. Show-Netze ohne Internet stuft Windows oft als „Öffentliches Netzwerk“ ein – dann auch dort den Haken setzen.
 - Beim Umschalten startet CNI seinen Server kurz neu (ein paar Sekunden, die Verlaufskurven beginnen neu). Die Einstellung bleibt gespeichert.
 - CNI muss am Laptop laufen, solange andere zugreifen. Fürs Dauerlaufen ist der Raspberry Pi die bessere Wahl.
+
+**Mit dem Windows-Programm einen Raspberry Pi bedienen:** Das Fenster kann statt des CNI auf dem Laptop ein anderes zeigen – zum Beispiel den Pi im Netz. Dann spricht der Pi mit den Switches, und der Laptop muss nur den Pi erreichen (etwa über dessen WLAN). So arbeitest du in der Vorbereitung und vor Ort im selben Programm.
+
+- **System → Allgemein → Anderes CNI bedienen** (oder Menü **CNI → Mit anderem CNI verbinden …**): Adresse eintippen, z. B. `10.99.0.2`, oder **Im Netz suchen** – das findet CNI im Netz des Laptops auf Port 8080. **Verbinden**.
+- Der Fenstertitel zeigt, womit du verbunden bist. Hat das andere CNI ein Passwort, fragt das Fenster danach.
+- **Zurück:** Menü **CNI → Zurück zum CNI auf diesem Rechner**, oder dort unter **System → Allgemein**.
+- Beim nächsten Start verbindet sich das Programm wieder mit dem zuletzt gewählten CNI. Antwortet es nicht, zeigt das Fenster das CNI auf dem Laptop und sagt das.
+- Solange du verbunden bist, gelten Updates, Freigabe und Einstellungen des anderen CNI. Das Windows-Programm selbst aktualisierst du, wenn du zurück bist.
+- Projekte liegen jeweils dort, wo du sie angelegt hast: auf dem Laptop oder auf dem Pi. Mit **Export** und **Import** im Reiter Projekt bringst du sie hinüber.
 
 Unterschiede zum Pi: kein DHCP-Server, und IP-Adressen von Geräten in den Show-VLANs sieht CNI nur, wenn der Laptop selbst in diesen VLANs hängt.
 
