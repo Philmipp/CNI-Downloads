@@ -65,6 +65,7 @@ Typischer Ablauf beim neuen Job: **Alle entfernen** → Projekt für den neuen J
 Unter **System → Allgemein → Anzeige**:
 
 - **Darstellung:** System / Hell / Dunkel.
+- **Navigation:** Automatisch / Unten / Oben. „Automatisch“ setzt die Bereiche (Netz, VLANs, Clients, Projekt, System) am Handy als Leiste mit Zeichen nach unten und am großen Bildschirm als Reiter nach oben.
 - **Durchsatz messen:** alle 1, 2 oder 5 Sekunden. Kürzer = feinere Kurven, etwas mehr Last am Switch. 1 s ist für unsere Switches kein Problem.
 
 ## Am Handy

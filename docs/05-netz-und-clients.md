@@ -2,38 +2,39 @@
 
 [← Handbuch](README.md)
 
-## Netz → Switche
+## Netz → Übersicht
 
-Eine Karte pro Switch, nach Räumen gruppiert.
+Jeder Switch ist eine dunkle Frontplatte mit seinem Namen auf einem Beschriftungsband, nach Räumen gruppiert. Die Frontplatten sehen in heller und dunkler Darstellung gleich aus – so haben die Farben der Netze überall denselben Ton.
 
 ![Switch-Übersicht](bilder/netz-switche.png)
 
 | Was du siehst | Bedeutung |
 |---|---|
-| Punkt vor dem Namen | grün = erreichbar, rot = nicht erreichbar |
+| Kopfzeile (Name, IP, Pfeil) | **antippen** öffnet die VLANs und Ports dieses Switches |
+| Punkt neben der IP | grün = erreichbar, rot = nicht erreichbar |
 | Kennzeichen neben der IP | Switch-Typ, wenn es kein Aruba ist (Netgear, TP-Link, „HP 1810 · nur Web“) |
 | Ports 11/28 | 11 von 28 Ports haben Link |
 | Clients | Geräte an den Ports (ohne Uplinks) |
 | max. % | Auslastung des am stärksten belasteten Ports |
 | „PTP an“ (Netgear) | Zustand der PTP-Transparent-Clock, siehe [Kapitel 7](07-igmp-ptp-funktionen.md#ptp-beim-netgear) |
 | Kurve | Durchsatz des ganzen Switches, Eingang und Ausgang; oben rechts zwischen **Bit/s** und **Byte/s** umschalten |
-| Kacheln | ein Feld pro Port |
+| Ports | ein Feld pro Port, angeordnet wie am Gerät: zwei Reihen, ungerade oben, gerade unten; SFP-Schächte rund und etwas abgesetzt, Trunks dahinter. Switches mit mehr als 30 Ports umbrechen stattdessen. |
 
-**Port-Kacheln:**
+**Ports:**
 
-- Dunkle Nummer = Link, helle Nummer = kein Link.
-- Punkt unten rechts = Auslastung: grün unter 30 %, orange unter 70 %, rot ab 70 %.
-- Rahmen = Uplink (Verbindung zu einem anderen Switch).
+- **Netz | Auslastung** (oben rechts) stellt um, was die Farbe der Ports bedeutet. CNI merkt sich die Wahl.
+- **Netz:** Jeder Port hat die Farbe seines Netzes, wie auf der Karte und in der VLAN-Matrix. Weiß = mehrere Netze auf dem Port (Uplink), blass = kein Link. Unter den Switches steht, welche Farbe welches Netz ist.
+- **Auslastung:** grün unter 30 %, orange unter 70 %, rot ab 70 %. Nur ein Rand ohne Fläche = kein Link.
+- Heller Rahmen um den Port = Uplink (Verbindung zu einem anderen Switch).
 - Kleines Schloss = Port ist gesperrt (siehe [Ports sperren](06-vlans-und-ports.md#ports-sperren)).
 - Rot schraffiert = Port ist abgeschaltet.
 - **Antippen** öffnet die Port-Details (siehe [VLANs und Ports](06-vlans-und-ports.md#port-details)).
-- **Auslastung | Netz** (oben rechts): Bei „Netz“ hat jede Kachel die Farbe ihres Netzes, wie auf der Karte. Weiß mit dunklem Rand = mehrere Netze auf dem Port (Uplink), blass = kein Link. Der Punkt zeigt weiter die Auslastung; unter den Switches steht, welche Farbe welches Netz ist.
 
-Meldet ein Switch Probleme, steht das direkt in seiner Karte (z. B. „1 Port(s) mit Fehlern“, „SSH: …“).
+Meldet ein Switch Probleme, steht das direkt auf seiner Frontplatte (z. B. „1 Port(s) mit Fehlern“, „SSH: …“).
 
 ## Show-Monitor (Vollbild)
 
-Für die Show: **Netz → Switche → Monitor** (oben rechts). Alles auf einen Blick, groß und dunkel, ohne Menüs – zum Beispiel auf einem zweiten Bildschirm an FOH.
+Für die Show: **Netz → Übersicht → Monitor** (oben rechts). Alles auf einen Blick, groß und dunkel, ohne Menüs – zum Beispiel auf einem zweiten Bildschirm an FOH.
 
 ![Show-Monitor](bilder/monitor.png)
 

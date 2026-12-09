@@ -39,6 +39,8 @@ Pro Rolle:
 - **Raum** – der Switch landet beim Zuweisen in diesem Raum.
 - **Geschützte Ports** – z. B. Uplinks und der Port zum CNI-Rechner; dort bleibt das Management-VLAN immer.
 
+Über den Einstellungen der Rolle steht sie als **Frontplatte**: jeder Port in der Farbe seines geplanten Netzes (weiß = mehrere Netze, leer = nicht verwaltet). Port antippen öffnet seine Einstellungen. Hat schon ein Switch diese Rolle, steht rechts in der Kopfzeile **zum Switch ›** – antippen öffnet diesen Switch unter **Switche → Ports**.
+
 Die Ports der Rolle gibt es in zwei Ansichten – der Umschalter steht darüber:
 
 **Anschlüsse** – eine Zeile pro Port: was dort angeschlossen wird und in welchem Netz der Port ist. Hier planst du, welches Gerät wohin kommt (Bild oben).
@@ -79,7 +81,7 @@ Jedes Netz hat eine Farbe – und überall dieselbe: in der VLAN-Matrix, der Cli
 **Farbe wählen** – an zwei Stellen, mit demselben Ergebnis:
 
 - im Projekt unter **VLANs**: das **Farbfeld** vor dem Netz antippen,
-- oder unter **VLANs → Ports**: den Namen des Netzes antippen, dann **Farbe**.
+- oder unter **Switche → Ports**: den Namen des Netzes antippen, dann **Farbe**.
 
 **+** mischt eine beliebige eigene Farbe, **automatisch** gibt die Wahl wieder an CNI zurück. Am Switch ändert eine Farbe nichts; sie wird auch nicht vorgemerkt.
 
@@ -109,9 +111,9 @@ Jedes Netz hat eine Farbe – und überall dieselbe: in der VLAN-Matrix, der Cli
 
 ### Aktive Rolle live anpassen
 
-Hat ein Switch eine Rolle bekommen, ist die Rolle „aktiv“: Bei den Switch-Rollen steht ein grüner Punkt davor, und über der Rollen-Tabelle steht **Aktiv auf Switch „…“**. Ab dann gilt:
+Hat ein Switch eine Rolle bekommen, ist die Rolle „aktiv“: Bei den Switch-Rollen steht ein grüner Punkt davor, und über der Rolle steht klein **Aktiv auf …** mit Modell und IP des Switches (sein Name ist ja der der Rolle). Ab dann gilt:
 
-- **Was du an der Rolle änderst, wird für den Switch vorgemerkt – genau wie eine Änderung im Reiter VLANs.** Zelle umschalten, mit der Maus ziehen, Schnelleingabe, Portname, Port an/aus, Querier, IP: Alles landet unter **Änderungen** (Zähler oben, Knopf „n Änderungen prüfen“ in der grünen Leiste). Dort prüfen und anwenden.
+- **Was du an der Rolle änderst, wird für den Switch vorgemerkt – genau wie eine Änderung unter Switche.** Zelle umschalten, mit der Maus ziehen, Schnelleingabe, Portname, Port an/aus, Querier, IP: Alles landet unter **Änderungen** (Zähler oben, Knopf „n Änderungen prüfen“ in der grünen Leiste). Dort prüfen und anwenden.
 - Vorgemerkt wird nur, **was du gerade geändert hast**. Weicht der Switch sonst vom Projekt ab, bleibt das unberührt – dafür gibt es weiter „Projekt anwenden“.
 - Stellst du eine Zelle zurück auf den Stand des Switches, verschwindet die Vormerkung wieder.
 - **VLAN-Einstellungen des Projekts** (Name, IGMP, QoS, Jumbo) gelten für alle Rollen – eine Änderung dort wird für **alle** zugewiesenen Switches vorgemerkt, die das VLAN haben.

@@ -2,7 +2,7 @@
 
 [← Handbuch](README.md)
 
-## IGMP (VLANs → IGMP)
+## IGMP (Switche → IGMP)
 
 sACN, Dante-Multicast und Video-Streams sind Multicast. Ohne **IGMP-Snooping** schickt ein Switch Multicast an alle Ports im VLAN – das kann langsame Geräte überlasten. Mit Snooping bekommt nur, wer sich angemeldet hat.
 
@@ -31,7 +31,7 @@ Der Netgear M4250 kann PTP als **End-to-End Transparent Clock** (PTPv2): Er rech
 
 **Anzeigen:** Auf der Switch-Karte unter **Netz** steht „PTP an“, „PTP an · n Ports aus“ oder „PTP aus“.
 
-**Einstellen:** **VLANs → Ports**, den Netgear wählen, Karte **PTP · Transparent Clock**:
+**Einstellen:** **Switche → Ports**, den Netgear wählen, Karte **PTP · Transparent Clock**:
 
 ![PTP-Karte beim Netgear](bilder/ptp.png)
 
@@ -42,7 +42,7 @@ Der Netgear M4250 kann PTP als **End-to-End Transparent Clock** (PTPv2): Er rech
 
 ## Switch-Funktionen (Aruba)
 
-**VLANs → Ports**, Aruba-Switch wählen, Karte **Switch-Funktionen → Bearbeiten**. „unverändert“ lässt die Einstellung am Switch, wie sie ist.
+**Switche → Ports**, Aruba-Switch wählen, Karte **Switch-Funktionen → Bearbeiten**. „unverändert“ lässt die Einstellung am Switch, wie sie ist.
 
 | Funktion | Was sie macht | Wann sinnvoll |
 |---|---|---|

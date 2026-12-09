@@ -56,12 +56,14 @@ Der Rechner mit CNI muss die Switches also im Management-VLAN erreichen können 
 
 | Reiter | Unterseiten | Was du dort machst |
 |---|---|---|
-| **Netz** | Switche · Karte · **Monitor** | Status aller Switches, Verbindungen, Auslastung, Geschwindigkeit, Netz je Port, Räume; Show-Monitor im Vollbild |
-| **VLANs** | Ports · IGMP | Port-/VLAN-Matrix, VLAN-Einstellungen, Switch-Funktionen, PTP, Multicast |
+| **Netz** | Übersicht · Karte · **Monitor** | Status aller Switches, Verbindungen, Auslastung, Geschwindigkeit, Netz je Port, Räume; Show-Monitor im Vollbild |
+| **Switche** | Ports · IGMP | Alles, was du an den laufenden Switches einstellst: Port-/VLAN-Matrix, VLAN-Einstellungen, Switch-Funktionen, PTP, Multicast, Config sichern, Switch neu starten |
 | **Clients** | – | Alle Geräte im Netz mit Switch, Port, VLAN, IP, Hersteller |
 | **Projekt** | – | Vorplanung, Switches suchen und Rollen zuweisen, Portbelegung als PDF, Etiketten |
 | **Änderungen** | – | Erscheint, sobald etwas vorgemerkt ist: Befehle prüfen und anwenden |
 | **System** | Allgemein · Switches · DHCP · Standard · Backups · Pi | Darstellung, Updates, Meldungen · Zugangsdaten und Switch-Liste · DHCP-Server · Standard-Configs · Backups · Adresse, WLAN und Uhr des Raspberry Pi (nur dort) |
+
+Am Handy sitzen diese Bereiche als Leiste mit Zeichen unten, am großen Bildschirm als Reiter oben (umstellbar unter **System → Allgemein → Navigation**).
 
 Oben rechts siehst du immer, wie viele Switches erreichbar sind, und eine Sprechblase mit der Zahl der aktiven Meldungen. Unten erscheint eine Leiste, sobald Änderungen vorgemerkt sind.
 

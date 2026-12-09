@@ -56,7 +56,7 @@ HP 1810: „bitte in der Weboberfläche umsetzen“ ist kein Fehler – der 1810
 
 ## IGMP: „kein Querier“
 
-In dem VLAN ist kein Switch als Querier eingestellt (oder er hat keine IP im VLAN). Einen zentralen Switch als Querier setzen: VLANs → IGMP → „Querier“ antippen, ggf. VLAN-Einstellungen → IP-Adresse. Pro VLAN nur **einen** Querier.
+In dem VLAN ist kein Switch als Querier eingestellt (oder er hat keine IP im VLAN). Einen zentralen Switch als Querier setzen: Switche → IGMP → „Querier“ antippen, ggf. VLAN-Einstellungen → IP-Adresse. Pro VLAN nur **einen** Querier.
 
 ## Oberfläche und Programm
 

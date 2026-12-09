@@ -8,16 +8,16 @@ Hier richtest du die Switches ein. Alles läuft in drei Schritten:
 2. **Prüfen** – unten in der Leiste auf **Prüfen** tippen: CNI zeigt pro Switch die genauen Befehle.
 3. **Anwenden** – alle Switches gleichzeitig, mit Backup vorher.
 
-## Die Matrix (VLANs → Ports)
+## Die Matrix (Switche → Ports)
 
-Oben den Switch wählen. Zeilen = VLANs, Spalten = Ports.
+Oben den Switch wählen – oder unter **Netz → Übersicht** die Kopfzeile eines Switches antippen. Zeilen = VLANs, Spalten = Ports. Die Matrix liegt auf der Frontplatte des Switches; jede Zeile hat die Farbe ihres Netzes.
 
 ![Port-VLAN-Matrix](bilder/vlans-ports.png)
 
 | Zelle | Bedeutung |
 |---|---|
-| dunkel **U** | Port ist in diesem VLAN **untagged** (das Gerät am Port ist in diesem VLAN) |
-| hell **T** | Port ist in diesem VLAN **tagged** (z. B. Uplink zum nächsten Switch) |
+| volle Fläche **U** in der Farbe des Netzes | Port ist in diesem VLAN **untagged** (das Gerät am Port ist in diesem VLAN) |
+| nur Rand **T** in der Farbe des Netzes | Port ist in diesem VLAN **tagged** (z. B. Uplink zum nächsten Switch) |
 | leer | Port ist nicht in diesem VLAN |
 | oranger Rahmen | vorgemerkte Änderung |
 | Schloss unter der Portnummer | **gesperrter** Port – CNI ändert dort nichts (Zellen schraffiert) |
@@ -96,6 +96,23 @@ CNI erkennt selbst, über welchen Port jeder Switch den CNI-Rechner sieht, und s
 
 - lässt CNI das Management-VLAN nie entfernen,
 - lässt CNI den Port nicht abschalten.
+
+## Den ganzen Switch steuern
+
+Unter der Matrix (**Switche → Ports**, ganz unten) steht die Karte **Switch …** mit dem, was den ganzen Switch betrifft:
+
+| Knopf | Was passiert |
+|---|---|
+| **Neu einlesen** | CNI liest Ports, VLANs und Einstellungen sofort neu vom Switch. |
+| **Config sichern** | Legt die laufende Config als Backup ab (zu finden unter **System → Backups**). |
+| **Config ansehen** | Zeigt die laufende Config, wie CNI sie zuletzt gelesen hat. |
+| **Weboberfläche** | Öffnet die eigene Weboberfläche des Switches. |
+| **Neu starten** | Startet den Switch neu – erst nach einer Rückfrage. Alles, was an ihm hängt, ist ein bis zwei Minuten getrennt; auch Switches, die nur über ihn erreichbar sind. |
+
+- **Neu starten** und die Config gibt es bei Aruba, Netgear M4250 und TP-Link. HP 1810 und Switches mit dem Universal-Treiber startest du in ihrer Weboberfläche neu.
+- Fragt der Switch beim Neustart, ob er die laufende Einstellung vorher speichern soll, antwortet CNI mit Ja. CNI speichert nach jedem Anwenden ohnehin.
+- Der Neustart steht danach im Verlauf unter **System → Backups**.
+- Auf die Standard-Config zurücksetzen: siehe [Standard-Configs](09-standard-configs.md).
 
 ## Ports sperren
 

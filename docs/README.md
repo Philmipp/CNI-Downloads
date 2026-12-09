@@ -10,7 +10,7 @@
 2. **Ausprobieren ohne Switches:** Startmenü → **CNI Demo**. Acht simulierte Switches, du kannst nichts kaputt machen.
 3. **Switches vorbereiten:** Management-IP, SSH und SNMP – einmal pro Gerät → [Switches vorbereiten](03-switches-vorbereiten.md)
 4. **Verbinden:** CNI starten → **System → Switches** → Zugangsdaten eintragen, Switch per IP hinzufügen, **Verbindung testen** → [Erste Schritte](04-erste-schritte.md)
-5. **Arbeiten:** **VLANs → Ports** – Zellen in der Matrix antippen, unten auf **Prüfen**, Befehle ansehen, **Anwenden** → [VLANs und Ports](06-vlans-und-ports.md)
+5. **Arbeiten:** **Switche → Ports** – Zellen in der Matrix antippen, unten auf **Prüfen**, Befehle ansehen, **Anwenden** → [VLANs und Ports](06-vlans-und-ports.md)
 
 ## Inhalt
 
