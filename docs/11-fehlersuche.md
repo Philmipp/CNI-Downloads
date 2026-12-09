@@ -31,7 +31,7 @@ Auf der Switch-Karte steht dann „SSH: …“ und der Verbindungstest zeigt SSH
 | „kein SSH-Passwort hinterlegt“ | Passwort bei den Zugangsdaten (Standard oder beim Switch) eintragen |
 | „Switch antwortet auf Port 22, aber nicht per SSH“ | SSH am Switch aus, alle SSH-Sitzungen belegt oder ein anderer Dienst auf dem Port – kurz warten, sonst am Switch prüfen |
 | „Switch hat die SSH-Verbindung getrennt“ | Zu viele offene Sitzungen (andere Programme, PuTTY) oder SSH per ACL gesperrt – Sitzungen schließen, noch einmal testen |
-| „SSH-Verfahren passen nicht zusammen“, Fehler mit „key“ oder „algorithm“ | Alte Firmware: in der `config.yaml` bei `defaults:` `ssh_legacy_rsa: true` setzen, CNI neu starten |
+| „SSH-Verfahren passen nicht zusammen“, Fehler mit „kex“, „key“ oder „algorithm“ | Ältere Firmware (z. B. manche 2530) kennt nur alte Verfahren. CNI kann sie – erst einmal CNI aktualisieren. Kommt die Meldung danach noch: in der `config.yaml` bei `defaults:` `ssh_legacy_rsa: true` setzen, CNI neu starten |
 | TP-Link: Anmeldung geht, aber Befehle schlagen fehl | Switch wird von einem Omada-Controller verwaltet – auf Standalone umstellen |
 
 ## Falscher Switch-Typ
