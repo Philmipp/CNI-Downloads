@@ -36,6 +36,14 @@ Ein Port kann nur in **einem** VLAN untagged sein. Setzt du ihn in einem anderen
 
 **Verwerfen** (rechts) löscht alle vorgemerkten Änderungen dieses Switches.
 
+## Anschlüsse (Switche → Ports → Anschlüsse)
+
+Über der Matrix schaltest du zwischen **Matrix** und **Anschlüsse** um. **Anschlüsse** zeigt die Frontplatte des gewählten Switches groß – wie in **Netz → Übersicht**, nur als Nahaufnahme: jeder Port mit Nummer und Portname, darunter Durchsatz, Ports und Clients. Rechts wählst du wie in der Übersicht, ob die Ports die Farbe ihres **Netzes** oder ihrer **Auslastung** zeigen. CNI merkt sich die Wahl.
+
+![Frontplatte eines Switches](bilder/switch-frontplatte.png)
+
+Port antippen öffnet die Port-Details. Zum Umstellen vieler Ports auf einmal zurück zur **Matrix**. Am Handy lässt sich die Frontplatte seitlich schieben.
+
 ## VLAN-Einstellungen
 
 VLAN-Name in der Matrix antippen.
@@ -59,11 +67,12 @@ IGMP, IP, QoS und Jumbo gehen nur bei Aruba-Switches. Bei den anderen steht dort
 
 ## Port-Details
 
-Portnummer antippen (in der Matrix oder in der Übersicht).
+Portnummer antippen (in der Matrix, unter **Anschlüsse** oder in der Übersicht).
 
 ![Port-Details](bilder/port-details.png)
 
 - Link-Status und Geschwindigkeit, Durchsatz live, Multicast/Broadcast, Fehlerzähler, PVID.
+- **Angeschlossen:** welches Gerät am Port steckt – Name, IP, MAC und VLAN, wie unter **Clients**. Den Namen kennt CNI aus seinem DHCP, per LLDP oder aus den bekannten Geräten; sonst steht der Hersteller da. An Uplinks steht stattdessen der Nachbar-Switch (LLDP).
 - **LLDP:** welcher Switch bzw. welches Gerät am anderen Ende hängt.
 - **MAC-Adressen** am Port.
 - Ändern: **Portname**, **Untagged VLAN**, **Tagged VLANs**, **Port eingeschaltet**.
@@ -99,13 +108,14 @@ CNI erkennt selbst, über welchen Port jeder Switch den CNI-Rechner sieht, und s
 
 ## Den ganzen Switch steuern
 
-Unter der Matrix (**Switche → Ports**, ganz unten) steht die Karte **Switch …** mit dem, was den ganzen Switch betrifft:
+Unter der Matrix bzw. unter **Anschlüsse** (**Switche → Ports**, ganz unten) steht die Karte **Switch …** mit dem, was den ganzen Switch betrifft:
 
 | Knopf | Was passiert |
 |---|---|
 | **Neu einlesen** | CNI liest Ports, VLANs und Einstellungen sofort neu vom Switch. |
 | **Config sichern** | Legt die laufende Config als Backup ab (zu finden unter **System → Backups**). |
 | **Config ansehen** | Zeigt die laufende Config, wie CNI sie zuletzt gelesen hat. |
+| **Identifizieren** | Die Locator-LED vorn am Switch blinkt 5 Minuten – so findest du ihn im Rack. **Blinkt – aus** schaltet sie vorher ab. Ändert keine Einstellung. Nur Aruba; dort blinkt die eine Locator-LED, nicht alle Port-LEDs. |
 | **Weboberfläche** | Öffnet die eigene Weboberfläche des Switches. |
 | **Neu starten** | Startet den Switch neu – erst nach einer Rückfrage. Alles, was an ihm hängt, ist ein bis zwei Minuten getrennt; auch Switches, die nur über ihn erreichbar sind. |
 

@@ -78,6 +78,9 @@ Alle Geräte im Netz: CNI führt die MAC-Tabellen aller Switches zusammen.
 - **Nur direkt angeschlossene:** blendet Einträge auf Uplinks aus – so steht jedes Gerät nur einmal da, an seinem echten Port.
 - **Sortieren** nach Port, IP, Name oder VLAN.
 - Der **Hersteller** kommt aus der MAC-Adresse.
+- **Gerät antippen:** Die Karte öffnet sich und zeigt, wo es steckt – sein Switch ist hervorgehoben, der Port blinkt orange, oben steht Gerät, Switch, Port und Raum (mit Knopf zu den Port-Details). ✕ nimmt die Markierung wieder weg.
+
+![Gerät auf der Karte](bilder/client-auf-karte.png)
 
 **Woher kommen die IP-Adressen?** Aus den ARP-Tabellen der Switches, aus dem DHCP-Server des Pi und aus dem Mithören von ARP am Port des CNI-Rechners. Damit IPs aus den Show-VLANs erscheinen, muss der Port zum CNI-Rechner in diesen VLANs **tagged** sein (eine eigene IP im VLAN braucht der Rechner nicht). Am Windows-Laptop klappt das nur, wenn der Laptop selbst in diesen VLANs hängt.
 
