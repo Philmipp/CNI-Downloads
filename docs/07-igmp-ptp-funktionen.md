@@ -23,7 +23,7 @@ Hat ein Switch viele Netze, stehen die ohne IGMP zusammengefasst in einer Zeile 
 - Je nach Firmware braucht der Querier eine **IP-Adresse in dem VLAN** (VLAN-Einstellungen → IP-Adresse).
 - Die IGMP-Daten liest CNI per SSH, also nur alle zwei Minuten. **Jetzt neu einlesen** holt sie sofort.
 
-IGMP stellt CNI bisher nur bei **Aruba**-Switches ein. Bei Netgear, TP-Link und HP 1810 in der Weboberfläche des Switches.
+IGMP stellt CNI bisher nur bei **Aruba**-Switchen ein. Bei Netgear, TP-Link und HP 1810 in der Weboberfläche des Switches.
 
 ## PTP beim Netgear
 
@@ -52,6 +52,6 @@ Der Netgear M4250 kann PTP als **End-to-End Transparent Clock** (PTPv2): Er rech
 | **Dante-QoS** | Bevorzugt Dante-Clock und -Audio nach DSCP | Wenn Dante und anderer Verkehr im selben Netz laufen |
 | **DHCP-Snooping** | Lässt DHCP-Antworten nur von vertrauenswürdigen Ports zu | Gegen fremde DHCP-Server (z. B. ein mitgebrachter Router). Vertrauenswürdig sind standardmäßig Uplinks und der CNI-Port |
 
-Für alle Switches eines Projekts auf einmal: **Projekt → Funktionen (alle Switches)**.
+Für alle Switche eines Projekts auf einmal: **Projekt → Funktionen (alle Switche)**.
 
 Weiter: [8. Projekte und Vorplanung →](08-projekte.md)

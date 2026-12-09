@@ -8,11 +8,11 @@ Erst hier nachsehen. Wenn nichts davon hilft: Screenshot, Versionsnummer (System
 
 | Meldung / Symptom | Ursache | Lösung |
 |---|---|---|
-| Verbindungstest: SNMP „keine Antwort – Community oder IP prüfen“ | IP falsch, Switch nicht im Management-VLAN, SNMP aus oder andere Community | Switch vom CNI-Rechner aus anpingen. Am Switch SNMP und Community prüfen, in CNI dieselbe Community eintragen (System → Switches) |
+| Verbindungstest: SNMP „keine Antwort – Community oder IP prüfen“ | IP falsch, Switch nicht im Management-VLAN, SNMP aus oder andere Community | Switch vom CNI-Rechner aus anpingen. Am Switch SNMP und Community prüfen, in CNI dieselbe Community eintragen (System → Switche) |
 | Punkt rot, „nicht erreichbar“ | Switch aus, Kabel/Uplink weg oder Management-VLAN fehlt auf dem Weg | Uplinks prüfen: Ist das Management-VLAN auf allen Uplinks bis zum CNI-Rechner tagged? |
 | Mal grün, mal rot; „keine Interface-Daten“ oder „No SNMP response“, obwohl der Verbindungstest SNMP grün zeigt | Die Verbindung wackelt: Einzelne kurze Anfragen kommen durch, größere Abfragen nicht | Kabel und Stecker auf dem Weg zum CNI-Rechner prüfen – vor allem den Port, an dem der Rechner bzw. der Uplink steckt (Wackelkontakt) |
-| **Switches suchen** findet nichts | Rechner nicht im Management-VLAN oder Community passt nicht | Feste IP im Management-Netz am Laptop/Pi prüfen; Standard-Community unter System → Switches |
-| Switches mit anderen Adressen (z. B. `10.10.2.x`) werden nicht gefunden | Ihr Netz ist nicht im Suchbereich, oder CNI hat dort keine eigene Adresse | **Projekt → Suchbereich → Ändern**: Netz eintragen, auf dem Pi eine freie eigene IP dazu (siehe [Projekte](08-projekte.md#suchbereich-switches-in-anderen-ip-netzen)) |
+| **Switche suchen** findet nichts | Rechner nicht im Management-VLAN oder Community passt nicht | Feste IP im Management-Netz am Laptop/Pi prüfen; Standard-Community unter System → Switche |
+| Switche mit anderen Adressen (z. B. `10.10.2.x`) werden nicht gefunden | Ihr Netz ist nicht im Suchbereich, oder CNI hat dort keine eigene Adresse | **Projekt → Suchbereich → Ändern**: Netz eintragen, auf dem Pi eine freie eigene IP dazu (siehe [Projekte](08-projekte.md#suchbereich-switche-in-anderen-ip-netzen)) |
 | Suchbereich: „Die Adresse benutzt schon ein anderes Gerät“ | Die eingetragene eigene IP ist belegt | Eine andere freie Adresse im selben Netz wählen |
 | Windows: Laptop hat IP, findet aber nichts | Windows-Firewall oder falsche Netzwerkkarte | CNI in der Firewall erlauben; die richtige Netzwerkkarte (LAN statt WLAN) mit IP im Management-Netz |
 
@@ -26,17 +26,17 @@ Auf der Switch-Karte steht dann „SSH: …“ und der Verbindungstest zeigt SSH
 
 | Meldung | Lösung |
 |---|---|
-| „Benutzer oder Passwort falsch“ | Benutzer/Passwort unter System → Switches prüfen; Mietgeräte mit anderen Daten: beim Switch **Bearbeiten** → eigene Zugangsdaten |
+| „Benutzer oder Passwort falsch“ | Benutzer/Passwort unter System → Switche prüfen; Mietgeräte mit anderen Daten: beim Switch **Bearbeiten** → eigene Zugangsdaten |
 | „keine Verbindung auf Port 22“ | SSH am Switch einschalten (Aruba: `ip ssh`), Port prüfen |
 | „kein SSH-Passwort hinterlegt“ | Passwort bei den Zugangsdaten (Standard oder beim Switch) eintragen |
 | „Switch antwortet auf Port 22, aber nicht per SSH“ | SSH am Switch aus, alle SSH-Sitzungen belegt oder ein anderer Dienst auf dem Port – kurz warten, sonst am Switch prüfen |
-| „Switch hat die Anmeldung abgebrochen“ | Aruba trennt bei falschem Passwort oft einfach die Verbindung. Zugangsdaten prüfen (fremde Switches: beim Switch **Bearbeiten** → eigene Zugangsdaten). Sonst: alle SSH-Sitzungen belegt (PuTTY, andere Programme) oder Zugang nur für bestimmte Rechner erlaubt (`ip authorized-managers`) |
+| „Switch hat die Anmeldung abgebrochen“ | Aruba trennt bei falschem Passwort oft einfach die Verbindung. Zugangsdaten prüfen (fremde Switche: beim Switch **Bearbeiten** → eigene Zugangsdaten). Sonst: alle SSH-Sitzungen belegt (PuTTY, andere Programme) oder Zugang nur für bestimmte Rechner erlaubt (`ip authorized-managers`) |
 | „SSH-Verfahren passen nicht zusammen“, Fehler mit „kex“, „key“ oder „algorithm“ | Ältere Firmware (z. B. manche 2530) kennt nur alte Verfahren. CNI kann sie – erst einmal CNI aktualisieren. Kommt die Meldung danach noch: in der `config.yaml` bei `defaults:` `ssh_legacy_rsa: true` setzen, CNI neu starten |
 | TP-Link: Anmeldung geht, aber Befehle schlagen fehl | Switch wird von einem Omada-Controller verwaltet – auf Standalone umstellen |
 
 ## Falscher Switch-Typ
 
-Steht auf der Karte das falsche Kennzeichen (z. B. „Universal · SNMP“ bei einem Netgear): **System → Switches → Bearbeiten → Gerätetyp** von Hand wählen.
+Steht auf der Karte das falsche Kennzeichen (z. B. „Universal · SNMP“ bei einem Netgear): **System → Switche → Bearbeiten → Gerätetyp** von Hand wählen.
 
 ## Änderungen lassen sich nicht anwenden
 
@@ -68,7 +68,7 @@ In dem VLAN ist kein Switch als Querier eingestellt (oder er hat keine IP im VLA
 |---|---|
 | Windows: SmartScreen blockiert | **Weitere Informationen → Trotzdem ausführen** |
 | Windows: „CNI konnte nicht starten“ oder „CNI läuft schon“, aber kein Fenster zu sehen | Es läuft noch ein CNI im Hintergrund. Im **Task-Manager** (Strg+Umschalt+Esc) alle **CNI** beenden und CNI einmal neu starten. Ab dieser Version öffnet ein zweiter Start das laufende CNI im Browser |
-| Ein Switch steht doppelt da, einmal mit einer Adresse auf **.255** | Der Switch hat auf die Broadcast-Adresse geantwortet. Den Eintrag mit .255 unter System → Switches **entfernen** (die Suche zeigt so etwas nicht mehr an) |
+| Ein Switch steht doppelt da, einmal mit einer Adresse auf **.255** | Der Switch hat auf die Broadcast-Adresse geantwortet. Den Eintrag mit .255 unter System → Switche **entfernen** (die Suche zeigt so etwas nicht mehr an) |
 | Windows: sieht nach dem Update alt aus oder Knöpfe reagieren nicht | Menü **CNI → Neu laden**; hilft das nicht, CNI schließen und neu starten |
 | Android-App findet CNI nicht | Handy im selben Netz? Pi: Port 8080. Windows: ab Werk nur lokal erreichbar – **System → Freigabe im Netzwerk** einschalten und die Firewall-Frage von Windows zulassen, siehe [Installation](02-installation.md#windows) |
 | Pi: Update findet nichts | Der Pi braucht dafür kurz Internet |
@@ -76,7 +76,7 @@ In dem VLAN ist kein Switch als Querier eingestellt (oder er hat keine IP im VLA
 | Zelle lässt sich nicht umschalten, Meldung „gesperrt“ | Der Port ist gesperrt – Portnummer antippen → **Entsperren** |
 | Unter Änderungen: „Port … ist gesperrt und bleibt, wie er ist“ | Gewollt: An gesperrten Ports ändert CNI nichts, auch nicht per Projekt |
 | Werte bei IGMP sind alt | IGMP liest CNI per SSH nur alle zwei Minuten – **Jetzt neu einlesen** |
-| Switch aus alter Produktion taucht noch auf | System → Switches → **Entfernen** bzw. **Alle entfernen** |
+| Switch aus alter Produktion taucht noch auf | System → Switche → **Entfernen** bzw. **Alle entfernen** |
 | Entfernter Switch steht als „Nachbar“ da | Er hängt noch im Netz und CNI sieht ihn per LLDP. Verschwindet, wenn er abgesteckt ist. |
 
 ## Vor dem ersten echten Einsatz

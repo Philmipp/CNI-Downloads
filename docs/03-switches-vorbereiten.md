@@ -1,4 +1,4 @@
-# 3. Switches vorbereiten
+# 3. Switche vorbereiten
 
 [← Handbuch](README.md)
 
@@ -6,9 +6,9 @@ Damit CNI einen Switch sehen und einrichten kann, braucht der Switch **einmal** 
 
 ## Die Grundidee
 
-- Alle Switches haben eine IP in **einem gemeinsamen Management-VLAN** (in den Beispielen VLAN 99, Netz `10.99.0.0/24`).
+- Alle Switche haben eine IP in **einem gemeinsamen Management-VLAN** (in den Beispielen VLAN 99, Netz `10.99.0.0/24`).
 - Der Rechner mit CNI (Laptop oder Pi) hängt ebenfalls in diesem VLAN.
-- Zwischen den Switches ist das Management-VLAN auf den Uplinks **tagged**.
+- Zwischen den Switchen ist das Management-VLAN auf den Uplinks **tagged**.
 - Der Port, an dem der CNI-Rechner hängt, und die Uplinks sind **geschützte Ports**: Dort lässt CNI das Management-VLAN nie entfernen.
 
 ## Aruba 2530
@@ -63,17 +63,17 @@ Der 1810 hat **keine Kommandozeile** und SNMP nur lesend. In seiner Weboberfläc
 
 CNI zeigt den 1810 dann ganz normal an. Wenn du VLANs oder Ports änderst, bekommst du statt Befehlen eine **nummerierte Schrittliste mit Menüpfad** für die Weboberfläche (siehe [VLANs und Ports](06-vlans-und-ports.md#hp-1810-schrittliste-statt-befehle)).
 
-## Alle anderen Switches („Universal“)
+## Alle anderen Switche („Universal“)
 
 Jeder verwaltete Switch, der SNMP spricht, lässt sich mit CNI **überwachen** – auch ohne eigenen Treiber: Ports, Traffic, Fehler, Clients, VLANs, Nachbarn auf der Karte, Monitor und Meldungen. CNI liest dafür nur Standard-Tabellen, die praktisch jeder Hersteller anbietet; fehlt eine, nimmt es eine ältere Ersatz-Tabelle.
 
-Im Switch: Management-IP setzen, **SNMP** einschalten, LLDP an lassen. Entweder eine v2c-Community oder einen **SNMPv3-Benutzer** anlegen – v3 trägst du in CNI unter **System → Switches → Bearbeiten → SNMP erweitert** ein.
+Im Switch: Management-IP setzen, **SNMP** einschalten, LLDP an lassen. Entweder eine v2c-Community oder einen **SNMPv3-Benutzer** anlegen – v3 trägst du in CNI unter **System → Switche → Bearbeiten → SNMP erweitert** ein.
 
-**Ändern per SNMP:** Damit CNI dort VLANs anlegt/löscht, Ports tagged/untagged setzt, die PVID, Portnamen und Port an/aus, braucht es einen **Schreibzugang**: eine Schreib-Community (v2c) oder einen v3-Benutzer mit Schreibrecht. Danach unter **System → Switches** auf **Schreibtest** drücken. Der Test schreibt das Kontakt-Feld unverändert zurück und legt kurz ein leeres Test-VLAN (4090 abwärts) an und löscht es wieder – im Betrieb ändert sich nichts.
+**Ändern per SNMP:** Damit CNI dort VLANs anlegt/löscht, Ports tagged/untagged setzt, die PVID, Portnamen und Port an/aus, braucht es einen **Schreibzugang**: eine Schreib-Community (v2c) oder einen v3-Benutzer mit Schreibrecht. Danach unter **System → Switche** auf **Schreibtest** drücken. Der Test schreibt das Kontakt-Feld unverändert zurück und legt kurz ein leeres Test-VLAN (4090 abwärts) an und löscht es wieder – im Betrieb ändert sich nichts.
 
 - Test bestanden → CNI setzt Änderungen selbst (unter „Änderungen“ steht dann „Per SNMP setzen“).
 - Kein Schreibzugang oder Test nicht bestanden → CNI zeigt die Änderungen als **Schrittliste für die Weboberfläche**, wie beim HP 1810.
-- **Speichern:** Für „dauerhaft speichern“ gibt es per SNMP keinen Standardbefehl. Die meisten Switches übernehmen SNMP-Änderungen sofort; sonst in der Weboberfläche speichern.
+- **Speichern:** Für „dauerhaft speichern“ gibt es per SNMP keinen Standardbefehl. Die meisten Switche übernehmen SNMP-Änderungen sofort; sonst in der Weboberfläche speichern.
 - IGMP, IP-Adressen, QoS, Jumbo-Frames, PTP und Switch-Funktionen sind nicht standardisiert – die macht CNI hier nicht.
 
 Tipp: Die Schreib-Community ist ein Passwort. Lieber SNMPv3 mit Verschlüsselung (SHA + AES) nehmen und den Zugriff am Switch aufs Management-VLAN beschränken.

@@ -18,12 +18,12 @@ Jeder Switch ist eine dunkle Frontplatte mit seinem Namen auf einem Beschriftung
 | max. % | Auslastung des am stärksten belasteten Ports |
 | „PTP an“ (Netgear) | Zustand der PTP-Transparent-Clock, siehe [Kapitel 7](07-igmp-ptp-funktionen.md#ptp-beim-netgear) |
 | Kurve | Durchsatz des ganzen Switches, Eingang und Ausgang; oben rechts zwischen **Bit/s** und **Byte/s** umschalten |
-| Ports | ein Feld pro Port, angeordnet wie am Gerät: zwei Reihen, ungerade oben, gerade unten; SFP-Schächte rund und etwas abgesetzt, Trunks dahinter. Switches mit mehr als 30 Ports umbrechen stattdessen. |
+| Ports | ein Feld pro Port, angeordnet wie am Gerät: zwei Reihen, ungerade oben, gerade unten; SFP-Schächte rund und etwas abgesetzt, Trunks dahinter. Switche mit mehr als 30 Ports umbrechen stattdessen. |
 
 **Ports:**
 
 - **Netz | Auslastung** (oben rechts) stellt um, was die Farbe der Ports bedeutet. CNI merkt sich die Wahl.
-- **Netz:** Jeder Port hat die Farbe seines Netzes, wie auf der Karte und in der VLAN-Matrix. Weiß = mehrere Netze auf dem Port (Uplink), blass = kein Link. Unter den Switches steht, welche Farbe welches Netz ist.
+- **Netz:** Jeder Port hat die Farbe seines Netzes, wie auf der Karte und in der VLAN-Matrix. Weiß = mehrere Netze auf dem Port (Uplink), blass = kein Link. Unter den Switchen steht, welche Farbe welches Netz ist.
 - **Auslastung:** grün unter 30 %, orange unter 70 %, rot ab 70 %. Nur ein Rand ohne Fläche = kein Link.
 - Heller Rahmen um den Port = Uplink (Verbindung zu einem anderen Switch).
 - Kleines Schloss = Port ist gesperrt (siehe [Ports sperren](06-vlans-und-ports.md#ports-sperren)).
@@ -38,7 +38,7 @@ Für die Show: **Netz → Übersicht → Monitor** (oben rechts). Alles auf eine
 
 ![Show-Monitor](bilder/monitor.png)
 
-- **Oben:** Gesamtzustand in einem Wort („Alles in Ordnung“, „1 Hinweis“, „2 Störungen“), erreichbare Switches, Clients, Gesamtdurchsatz und die Uhrzeit. Der farbige Rand links wird gelb bzw. rot, wenn etwas ist.
+- **Oben:** Gesamtzustand in einem Wort („Alles in Ordnung“, „1 Hinweis“, „2 Störungen“), erreichbare Switche, Clients, Gesamtdurchsatz und die Uhrzeit. Der farbige Rand links wird gelb bzw. rot, wenn etwas ist.
 - **Darunter:** alle aktiven Meldungen mit Text und seit wann.
 - **Eine Kachel pro Switch**, nach Raum und Name sortiert (farbiger Rand = Raum): Durchsatz, höchste Auslastung, Verlauf, Ports als Kästchen (Farbe = Auslastung, Rahmen = Uplink, rot umrandet = Fehler, dunkel = kein Link), PTP beim Netgear. Hat ein Switch ein Problem, ist seine Kachel gelb bzw. rot umrandet und nennt es.
 - **Kachel antippen** springt zu Ports & VLANs dieses Switches.
@@ -48,7 +48,7 @@ Für die Show: **Netz → Übersicht → Monitor** (oben rechts). Alles auf eine
 
 ## Netz → Karte
 
-Alle Switches mit ihren Verbindungen, die CNI per LLDP erkennt.
+Alle Switche mit ihren Verbindungen, die CNI per LLDP erkennt.
 
 ![Karte mit Verbindungen](bilder/netz-karte.png)
 
@@ -59,17 +59,17 @@ Alle Switches mit ihren Verbindungen, die CNI per LLDP erkennt.
 
 - **Linien:** Stärke = Geschwindigkeit, Farbe = Auslastung, gestrichelt = getrennt, doppelt = Trunk (mehrere Kabel gebündelt).
 - **Wo steckt das Kabel?** Jede Linie beginnt direkt unter (oder über) dem Port, an dem das Kabel steckt. Das kleine Kästchen am Linienende nennt den Port, z. B. `25` oder `Trk1`. Die Beschriftung in der Mitte zeigt beide Ports und den Wert, z. B. `25⇄9 0.3 %` – wird es eng, steht dort nur der Wert.
-- **Linien führen um die Switches herum,** nie durch sie hindurch, und jede bekommt nach Möglichkeit ihre eigene Spur. Kreuzen sich zwei Linien, laufen sie möglichst gerade durch – Knicke an Kreuzungen vermeidet CNI, damit nichts wie eine Abzweigung aussieht.
+- **Linien führen um die Switche herum,** nie durch sie hindurch, und jede bekommt nach Möglichkeit ihre eigene Spur. Kreuzen sich zwei Linien, laufen sie möglichst gerade durch – Knicke an Kreuzungen vermeidet CNI, damit nichts wie eine Abzweigung aussieht.
 - **Hervorheben:** Mit der Maus auf eine Linie, ihre Beschriftung oder einen verbundenen Port zeigen – dann treten diese Linie und die beiden Ports hervor, alles andere wird blass. Antippen bzw. Klicken zeigt Ports, Geschwindigkeit und Datenrate als Meldung.
 - **Ports:** Mit der Maus auf einen Port zeigen – CNI zeigt Geschwindigkeit, Auslastung, Portname und **was dranhängt**: das angeschlossene Gerät mit IP und VLAN bzw. bei Uplinks den Switch und Port gegenüber. **Klick auf den Port** öffnet die Port-Einstellungen wie in der Switch-Übersicht (Name, VLANs, an/aus, sperren, Live-Traffic). Klick daneben auf die Kachel zeigt wie bisher die Übersicht des Switches.
-- **Am Handy** stehen die Switches untereinander; die Linien laufen dann in einer Gasse am rechten Rand.
+- **Am Handy** stehen die Switche untereinander; die Linien laufen dann in einer Gasse am rechten Rand.
 - **Finden:** Gerät, IP, MAC, Switch oder Raum eintippen – CNI zeigt, an welchem Switch und Port es hängt.
-- **Räume bearbeiten:** Räume anlegen (z. B. FOH-Platz, Bühne links) und Switches zuordnen. Name tippen, **Enter** – das Feld bleibt aktiv, du kannst gleich den nächsten Raum tippen. Die Räume gelten auch für die Übersicht.
-- **Nachbar** (gestrichelter Rahmen): Switches, die CNI nicht verwaltet, aber per LLDP gefunden hat. CNI liest sie nur mit – so siehst du auch Geräte dahinter.
+- **Räume bearbeiten:** Räume anlegen (z. B. FOH-Platz, Bühne links) und Switche zuordnen. Name tippen, **Enter** – das Feld bleibt aktiv, du kannst gleich den nächsten Raum tippen. Die Räume gelten auch für die Übersicht.
+- **Nachbar** (gestrichelter Rahmen): Switche, die CNI nicht verwaltet, aber per LLDP gefunden hat. CNI liest sie nur mit – so siehst du auch Geräte dahinter.
 
 ## Clients
 
-Alle Geräte im Netz: CNI führt die MAC-Tabellen aller Switches zusammen.
+Alle Geräte im Netz: CNI führt die MAC-Tabellen aller Switche zusammen.
 
 ![Clientliste](bilder/clients.png)
 
@@ -82,7 +82,7 @@ Alle Geräte im Netz: CNI führt die MAC-Tabellen aller Switches zusammen.
 
 ![Gerät auf der Karte](bilder/client-auf-karte.png)
 
-**Woher kommen die IP-Adressen?** Aus den ARP-Tabellen der Switches, aus dem DHCP-Server des Pi und aus dem Mithören von ARP am Port des CNI-Rechners. Damit IPs aus den Show-VLANs erscheinen, muss der Port zum CNI-Rechner in diesen VLANs **tagged** sein (eine eigene IP im VLAN braucht der Rechner nicht). Am Windows-Laptop klappt das nur, wenn der Laptop selbst in diesen VLANs hängt.
+**Woher kommen die IP-Adressen?** Aus den ARP-Tabellen der Switche, aus dem DHCP-Server des Pi und aus dem Mithören von ARP am Port des CNI-Rechners. Damit IPs aus den Show-VLANs erscheinen, muss der Port zum CNI-Rechner in diesen VLANs **tagged** sein (eine eigene IP im VLAN braucht der Rechner nicht). Am Windows-Laptop klappt das nur, wenn der Laptop selbst in diesen VLANs hängt.
 
 Hängt ein Gerät hinter einem Switch, den CNI nicht verwaltet, steht dort der Nachbar-Switch mit seinem Port bzw. „→ hinter …“.
 

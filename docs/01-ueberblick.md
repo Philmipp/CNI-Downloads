@@ -4,25 +4,25 @@
 
 ## Woher CNI kommt
 
-CNI ist aus der Praxis entstanden. Ein Veranstaltungstechniker, der für Produktionen Licht-, Ton- und Netzwerksysteme aufbaut, wollte die Switches seines Netzwerkrings nicht mehr einzeln einstellen. Für jeden Job dieselben Netze – Dante, Lichtnetz, Video, Intercom … – auf gut einem Dutzend Switches zu verteilen, Port für Port in der Weboberfläche oder auf der Konsole, kostet Zeit und geht leicht schief.
+CNI ist aus der Praxis entstanden. Ein Veranstaltungstechniker, der für Produktionen Licht-, Ton- und Netzwerksysteme aufbaut, wollte die Switche seines Netzwerkrings nicht mehr einzeln einstellen. Für jeden Job dieselben Netze – Dante, Lichtnetz, Video, Intercom … – auf gut einem Dutzend Switchen zu verteilen, Port für Port in der Weboberfläche oder auf der Konsole, kostet Zeit und geht leicht schief.
 
-Die erste Idee war ein Raspberry Pi im Management-VLAN, der alle Switches gleichzeitig einstellt. Daraus ist Schritt für Schritt ein Werkzeug geworden, das die Switches auch überwacht, die Vorbereitung im Büro abnimmt und die Portbelegung zum Aufhängen druckt. Dazu kamen ein Windows-Programm und eine Android-App. Angefangen hat es mit Aruba 2530; weil inzwischen auch Switches anderer Hersteller dazugehören, heißt es bewusst neutral: **Central Network Interface**.
+Die erste Idee war ein Raspberry Pi im Management-VLAN, der alle Switche gleichzeitig einstellt. Daraus ist Schritt für Schritt ein Werkzeug geworden, das die Switche auch überwacht, die Vorbereitung im Büro abnimmt und die Portbelegung zum Aufhängen druckt. Dazu kamen ein Windows-Programm und eine Android-App. Angefangen hat es mit Aruba 2530; weil inzwischen auch Switche anderer Hersteller dazugehören, heißt es bewusst neutral: **Central Network Interface**.
 
 Programmiert wurde CNI mit Hilfe einer KI (Claude von Anthropic): Der Techniker beschreibt, was er bei der Arbeit braucht, und probiert es aus; die KI schreibt Programm, Tests und dieses Handbuch. Was davon schon im echten Einsatz lief und was nicht, steht unten unter [Stand](#stand-was-erprobt-ist).
 
 ## Wofür CNI gedacht ist
 
-- **Für Netze von Produktionen und Veranstaltungen:** eine Handvoll bis ein paar Dutzend Switches, die für jeden Job anders eingestellt werden, mit getrennten Netzen (VLANs) für Ton, Licht, Video, Intercom und Büro.
+- **Für Netze von Produktionen und Veranstaltungen:** eine Handvoll bis ein paar Dutzend Switche, die für jeden Job anders eingestellt werden, mit getrennten Netzen (VLANs) für Ton, Licht, Video, Intercom und Büro.
 - **Für Leute, die Veranstaltungstechnik machen** und das Netz mit aufbauen – nicht für Netzwerk-Administratoren. Deshalb einfache Worte, überall eine Vorschau und ein Schutz davor, sich selbst auszusperren.
 - **Für den ganzen Ablauf eines Jobs:**
   1. **Vorher** im Büro oder am Handy planen: welche Netze, welcher Switch wohin, welches Gerät an welchen Port.
-  2. **Beim Aufbau** die Switches suchen, zuweisen und alles auf einmal aufspielen; die Portbelegung ans Rack hängen.
+  2. **Beim Aufbau** die Switche suchen, zuweisen und alles auf einmal aufspielen; die Portbelegung ans Rack hängen.
   3. **Während der Show** sehen, ob alles läuft, und Fehler gemeldet bekommen.
-  4. **Danach** die Switches wieder auf euren Standard zurücksetzen.
+  4. **Danach** die Switche wieder auf euren Standard zurücksetzen.
 
 **Wofür nicht:**
 
-- CNI ist kein Router, keine Firewall und kein WLAN-Controller. Es stellt Switches ein und schaut ihnen zu.
+- CNI ist kein Router, keine Firewall und kein WLAN-Controller. Es stellt Switche ein und schaut ihnen zu.
 - Es ersetzt kein Netzwerk-Management für feste Firmen- oder Hausnetze.
 - Es stellt an einem Switch nur ein, was in diesem Handbuch steht. Alles andere bleibt, wie es ist.
 - Es gehört ins Show-Netz, nicht ins Internet: Die Oberfläche ist für Leute gedacht, die vor Ort im selben Netz sind.
@@ -33,14 +33,14 @@ Programmiert wurde CNI mit Hilfe einer KI (Claude von Anthropic): Der Techniker 
 **Sehen, was im Netz los ist**
 
 - **Überwachen:** Status, Laufzeit und Auslastung jedes Ports, Durchsatz-Verlauf, Fehlerzähler, Geschwindigkeit der Links (100M, 1G, 10G …).
-- **Karte:** die Verbindungen zwischen den Switches, von Port zu Port, mit Auslastung.
+- **Karte:** die Verbindungen zwischen den Switchen, von Port zu Port, mit Auslastung.
 - **Finden:** welches Gerät an welchem Switch und Port steckt, in welchem VLAN, mit welcher IP und welchem Namen.
 - **Melden:** Switch weg, Uplink getrennt, Port-Fehler, kein IGMP-Querier – oben in der Leiste und auf Wunsch als Push aufs Handy.
-- **Show-Monitor:** alle Switches, Meldungen und Durchsatz im Vollbild – für einen Bildschirm an FOH während der Show.
+- **Show-Monitor:** alle Switche, Meldungen und Durchsatz im Vollbild – für einen Bildschirm an FOH während der Show.
 
-**Switches einstellen**
+**Switche einstellen**
 
-- **VLANs und Ports:** VLANs anlegen, Ports untagged/tagged zuweisen, Portnamen, Ports an/aus – auf allen Switches in einer Oberfläche, mit Vorschau der Befehle.
+- **VLANs und Ports:** VLANs anlegen, Ports untagged/tagged zuweisen, Portnamen, Ports an/aus – auf allen Switchen in einer Oberfläche, mit Vorschau der Befehle.
 - **Multicast und Timing:** IGMP-Snooping und Querier (Aruba), PTP-Transparent-Clock (Netgear).
 - **Switch-Funktionen (Aruba):** Loop-Schutz, Port-Spiegelung für Wireshark, EEE aus, Dante-QoS, DHCP-Snooping.
 - **Ganzen Switch steuern:** Config sichern und ansehen, neu einlesen, neu starten.
@@ -49,13 +49,13 @@ Programmiert wurde CNI mit Hilfe einer KI (Claude von Anthropic): Der Techniker 
 
 **Planen und dokumentieren**
 
-- **Vorplanen:** Projekt mit VLANs und Switch-Rollen im Büro oder offline auf dem Handy planen – auch, welches Gerät an welchen Port kommt –, vor Ort Switches zuweisen und alles auf einmal aufspielen.
+- **Vorplanen:** Projekt mit VLANs und Switch-Rollen im Büro oder offline auf dem Handy planen – auch, welches Gerät an welchen Port kommt –, vor Ort Switche zuweisen und alles auf einmal aufspielen.
 - **Portbelegung ausdrucken:** aus dem Projekt ein PDF mit einem Blatt pro Switch – welcher Port in welchem Netz ist und was dort angeschlossen wird. Dazu eine Geräteliste von A bis Z: „Du hast das DM7? Dann an den Port, an dem DM7 steht.“ Zum Aufhängen am Rack ([Kapitel 8](08-projekte.md#portbelegung-als-pdf)).
 - **Etiketten:** aus dem Projekt ein PDF für A4-Etikettenbogen oder eine Liste für den Etikettendrucker – Gerät, Switch, Port und Netz.
 
 **Aufräumen und absichern**
 
-- **Zurücksetzen:** Switches nach der Produktion auf eure Standard-Config bringen – IPs und Hostname bleiben erhalten.
+- **Zurücksetzen:** Switche nach der Produktion auf eure Standard-Config bringen – IPs und Hostname bleiben erhalten.
 - **Backups:** Vor jeder Änderung sichert CNI die laufende Config des Switches.
 - **CNI sichern:** Projekte, Standard-Configs, Einstellungen und Switch-Liste in einer Datei – für den Ersatz-Pi (ohne Passwörter).
 - **Raspberry Pi einstellen:** Adresse des Netzwerk-Ports, eigenes WLAN, Uhrzeit und Neustart in der Oberfläche statt auf der Kommandozeile ([Kapitel 10](10-dhcp-und-meldungen.md#einstellungen-des-raspberry-pi)).
@@ -65,12 +65,12 @@ Programmiert wurde CNI mit Hilfe einer KI (Claude von Anthropic): Der Techniker 
 | | Wofür | Besonderheiten |
 |---|---|---|
 | **Raspberry Pi** | Dauerhaft im Rack / Netzwerkkoffer | Läuft rund um die Uhr, eigenes WLAN fürs Handy, kann DHCP-Server sein, Bedienung im Browser, in der App oder aus dem Windows-Programm |
-| **Windows-Programm** | Am FOH- oder Netzwerk-Laptop | Eigenes Fenster, Updates mit einem Klick, Demo-Modus. Arbeitet selbst mit den Switches – oder bedient einen Pi im Netz ([Kapitel 2](02-installation.md)) |
+| **Windows-Programm** | Am FOH- oder Netzwerk-Laptop | Eigenes Fenster, Updates mit einem Klick, Demo-Modus. Arbeitet selbst mit den Switchen – oder bedient einen Pi im Netz ([Kapitel 2](02-installation.md)) |
 | **Android-App** | Fernbedienung, Offline-Planung, Push-Meldungen | CNI selbst läuft auf Pi oder Laptop; die App verbindet sich damit |
 
 Alle drei haben dieselbe Oberfläche und dieselbe Versionsnummer.
 
-## Welche Switches
+## Welche Switche
 
 CNI erkennt den Switch-Typ automatisch. Je nach Typ kann es unterschiedlich viel:
 
@@ -82,44 +82,44 @@ CNI erkennt den Switch-Typ automatisch. Je nach Typ kann es unterschiedlich viel
 | **HP 1810G-24 / 1810-8G** | ja | **Schrittliste** für die Weboberfläche | – (der 1810 hat keine Kommandozeile) |
 | **Jeder andere Switch mit SNMP** (Gerätetyp „Universal“) | ja (Ports, Traffic, Fehler, Clients, VLANs, LLDP-Karte, Meldungen) | **per SNMP**, wenn der Schreibtest klappt – sonst Schrittliste | – (IGMP, QoS, PTP … sind nicht standardisiert) |
 
-Andere Switches, die CNI per LLDP als Nachbarn findet, zeigt es als „Nachbar“ mit an (nur lesend).
+Andere Switche, die CNI per LLDP als Nachbarn findet, zeigt es als „Nachbar“ mit an (nur lesend).
 
-## Wie CNI mit den Switches spricht
+## Wie CNI mit den Switchen spricht
 
 - **SNMP (lesend):** Alle paar Sekunden Ports, VLANs, MAC-Tabellen, LLDP-Nachbarn; jede Sekunde die Bytezähler für die Auslastung.
 - **SSH (schreibend):** Nur wenn du Änderungen anwendest oder einen Switch neu startest – plus alle zwei Minuten ein Blick in die laufende Config (IGMP, Switch-Funktionen, PTP).
 - **TFTP:** Nur beim Zurücksetzen auf eine Standard-Config.
 
-Der Rechner mit CNI muss die Switches also im Management-VLAN erreichen können (siehe [Switches vorbereiten](03-switches-vorbereiten.md)).
+Der Rechner mit CNI muss die Switche also im Management-VLAN erreichen können (siehe [Switche vorbereiten](03-switches-vorbereiten.md)).
 
 ## Aufbau der Oberfläche
 
 | Bereich | Unterseiten | Was du dort machst |
 |---|---|---|
-| **Netz** | Übersicht · Karte · **Monitor** | Status aller Switches als Frontplatten, Verbindungen, Auslastung, Geschwindigkeit, Netz je Port, Räume; Show-Monitor im Vollbild |
-| **Switche** | Ports · IGMP | Alles, was du an den laufenden Switches einstellst: Port-/VLAN-Matrix, VLAN-Einstellungen, Switch-Funktionen, PTP, Multicast, Config sichern, Switch neu starten |
+| **Netz** | Übersicht · Karte · **Monitor** | Status aller Switche als Frontplatten, Verbindungen, Auslastung, Geschwindigkeit, Netz je Port, Räume; Show-Monitor im Vollbild |
+| **Switche** | Ports · IGMP | Alles, was du an den laufenden Switchen einstellst: Port-/VLAN-Matrix, VLAN-Einstellungen, Switch-Funktionen, PTP, Multicast, Config sichern, Switch neu starten |
 | **Clients** | – | Alle Geräte im Netz mit Switch, Port, VLAN, IP, Hersteller |
-| **Projekt** | – | Vorplanung, Switches suchen und Rollen zuweisen, Portbelegung als PDF, Etiketten |
+| **Projekt** | – | Vorplanung, Switche suchen und Rollen zuweisen, Portbelegung als PDF, Etiketten |
 | **Änderungen** | – | Erscheint, sobald etwas vorgemerkt ist: Befehle prüfen und anwenden |
-| **System** | Allgemein · Switches · DHCP · Standard · Backups · Pi | Darstellung, Updates, Meldungen · Zugangsdaten und Switch-Liste · DHCP-Server · Standard-Configs · Backups · Adresse, WLAN und Uhr des Raspberry Pi (nur dort) |
+| **System** | Allgemein · Switche · DHCP · Standard · Backups · Pi | Darstellung, Updates, Meldungen · Zugangsdaten und Switch-Liste · DHCP-Server · Standard-Configs · Backups · Adresse, WLAN und Uhr des Raspberry Pi (nur dort) |
 
 Am Handy sitzen diese Bereiche als Leiste mit Zeichen unten, am großen Bildschirm als Reiter oben (umstellbar unter **System → Allgemein → Navigation**).
 
 Jeder Switch erscheint als dunkle **Frontplatte** mit seinem Namen auf einem Beschriftungsband – in der Übersicht, auf der Karte, über der VLAN-Matrix und im Projekt. Farbe bedeutet in CNI immer ein Netz oder einen Zustand.
 
-Oben rechts siehst du immer, wie viele Switches erreichbar sind, und eine Sprechblase mit der Zahl der aktiven Meldungen. Unten erscheint eine Leiste, sobald Änderungen vorgemerkt sind.
+Oben rechts siehst du immer, wie viele Switche erreichbar sind, und eine Sprechblase mit der Zahl der aktiven Meldungen. Unten erscheint eine Leiste, sobald Änderungen vorgemerkt sind.
 
 Hell/Dunkel stellst du unter **System → Allgemein → Anzeige** ein („System“ folgt Windows bzw. Android).
 
 ## Stand: was erprobt ist
 
-CNI wird laufend weitergebaut. Jede Änderung läuft durch automatische Tests und durch die Demo mit acht simulierten Switches. Das ersetzt aber nicht den Einsatz an echten Geräten, deshalb hier offen, was wo gelaufen ist:
+CNI wird laufend weitergebaut. Jede Änderung läuft durch automatische Tests und durch die Demo mit acht simulierten Switchen. Das ersetzt aber nicht den Einsatz an echten Geräten, deshalb hier offen, was wo gelaufen ist:
 
 | | Stand |
 |---|---|
 | **Aruba 2530:** anzeigen, VLANs und Ports umstellen | im echten Einsatz erprobt |
 | **Netgear M4250, TP-Link, HP 1810, „Universal“ (Schreiben per SNMP)** | nach den Handbüchern der Hersteller gebaut, mit Tests und in der Demo geprüft – an echten Geräten dieser Typen noch nicht |
-| **Zurücksetzen auf die Standard-Config, Switch neu starten** | mit Tests und in der Demo geprüft, an echten Switches noch nicht bestätigt |
+| **Zurücksetzen auf die Standard-Config, Switch neu starten** | mit Tests und in der Demo geprüft, an echten Switchen noch nicht bestätigt |
 | **Einstellungen des Raspberry Pi** (Adresse, WLAN, Uhr), **Windows-Programm mit einem Pi verbinden** | mit Tests geprüft, im echten Einsatz noch nicht bestätigt |
 
 Was das für dich heißt:

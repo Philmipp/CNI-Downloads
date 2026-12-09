@@ -36,7 +36,7 @@ Eine falsche Adresse oder ein vertipptes WLAN-Passwort – und der Pi wäre nich
 ### Uhrzeit und Ausschalten
 
 - **Uhrzeit:** Ohne Internet weiß der Pi nach dem Einschalten die Zeit nicht – dann stimmen die Zeiten bei Backups und Meldungen nicht. **Uhrzeit von diesem Gerät übernehmen** stellt seine Uhr nach deinem Handy oder Laptop.
-- **Neu starten** und **Herunterfahren:** Den Pi herunterfahren, bevor du den Strom trennst – sonst kann die Speicherkarte Schaden nehmen. Die Switches laufen weiter, nur CNI ist so lange weg.
+- **Neu starten** und **Herunterfahren:** Den Pi herunterfahren, bevor du den Strom trennst – sonst kann die Speicherkarte Schaden nehmen. Die Switche laufen weiter, nur CNI ist so lange weg.
 
 Gut zu wissen:
 

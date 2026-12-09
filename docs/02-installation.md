@@ -31,12 +31,12 @@ Deinstallieren: Windows-Einstellungen → Apps → CNI.
 **Freigabe im Netzwerk (Handy-App, Browser, Kollegen):** Das Windows-Programm hat denselben Webserver wie der Pi – ab Werk ist er aber nur auf dem Laptop selbst erreichbar. Einschalten unter **System → Allgemein → Freigabe im Netzwerk → An**:
 
 - CNI zeigt die Adressen, unter denen es erreichbar ist (z. B. `http://192.168.1.23:8080/`). Im Browser öffnen oder in der Android-App **Server suchen**.
-- **Passwort** für andere Geräte vergeben (Benutzer `admin`) – sonst kann jeder im selben Netz Switches umstellen. Das Fenster am Laptop selbst braucht nie ein Passwort.
+- **Passwort** für andere Geräte vergeben (Benutzer `admin`) – sonst kann jeder im selben Netz Switche umstellen. Das Fenster am Laptop selbst braucht nie ein Passwort.
 - Beim ersten Einschalten fragt Windows nach der Firewall: **Zugriff zulassen**. Show-Netze ohne Internet stuft Windows oft als „Öffentliches Netzwerk“ ein – dann auch dort den Haken setzen.
 - Beim Umschalten startet CNI seinen Server kurz neu (ein paar Sekunden, die Verlaufskurven beginnen neu). Die Einstellung bleibt gespeichert.
 - CNI muss am Laptop laufen, solange andere zugreifen. Fürs Dauerlaufen ist der Raspberry Pi die bessere Wahl.
 
-**Mit dem Windows-Programm einen Raspberry Pi bedienen:** Das Fenster kann statt des CNI auf dem Laptop ein anderes zeigen – zum Beispiel den Pi im Netz. Dann spricht der Pi mit den Switches, und der Laptop muss nur den Pi erreichen (etwa über dessen WLAN). So arbeitest du in der Vorbereitung und vor Ort im selben Programm.
+**Mit dem Windows-Programm einen Raspberry Pi bedienen:** Das Fenster kann statt des CNI auf dem Laptop ein anderes zeigen – zum Beispiel den Pi im Netz. Dann spricht der Pi mit den Switchen, und der Laptop muss nur den Pi erreichen (etwa über dessen WLAN). So arbeitest du in der Vorbereitung und vor Ort im selben Programm.
 
 - **System → Allgemein → Anderes CNI bedienen** (oder Menü **CNI → Mit anderem CNI verbinden …**): Adresse eintippen, z. B. `10.99.0.2`, oder **Im Netz suchen** – das findet CNI im Netz des Laptops auf Port 8080. **Verbinden**.
 - Der Fenstertitel zeigt, womit du verbunden bist. Hat das andere CNI ein Passwort, fragt das Fenster danach.
@@ -75,7 +75,7 @@ Danach:
 
 **Passwort für die Oberfläche setzen** (empfohlen, sobald der Pi in einem Show-VLAN oder über sein eigenes WLAN erreichbar ist): in CNI unter **System → Allgemein → Zugang zur Oberfläche** (siehe [Passwort für die Oberfläche](10-dhcp-und-meldungen.md#passwort-für-die-oberfläche)). Benutzername ist `admin`.
 
-Wie der Pi ins Management-VLAN kommt, steht in [Switches vorbereiten](03-switches-vorbereiten.md#cni-rechner-ins-management-vlan).
+Wie der Pi ins Management-VLAN kommt, steht in [Switche vorbereiten](03-switches-vorbereiten.md#cni-rechner-ins-management-vlan).
 
 ## Updates
 
@@ -84,9 +84,9 @@ Alle Plattformen haben dieselbe Versionsnummer, z. B. **1.43**. Deine aktuelle V
 | | So geht's |
 |---|---|
 | **Windows** | CNI schaut beim Start nach (ohne Internet passiert nichts). Gibt es eine neue Version: Hinweis oben, dann **System → Allgemein → Programm → Jetzt aktualisieren**. CNI lädt den Installer, prüft ihn, schließt sich, aktualisiert und startet neu. Von Hand: Menü **CNI → Nach Updates suchen**. |
-| **Raspberry Pi** | Schaut beim Start und alle 6 Stunden nach. **System → Allgemein → Programm → Jetzt aktualisieren** – dauert etwa eine Minute, die Oberfläche lädt sich danach selbst neu. Die Switches laufen dabei ungestört weiter. Ohne Internet am Einsatzort: Pi kurz ins Internet bringen, aktualisieren, zurück. |
+| **Raspberry Pi** | Schaut beim Start und alle 6 Stunden nach. **System → Allgemein → Programm → Jetzt aktualisieren** – dauert etwa eine Minute, die Oberfläche lädt sich danach selbst neu. Die Switche laufen dabei ungestört weiter. Ohne Internet am Einsatzort: Pi kurz ins Internet bringen, aktualisieren, zurück. |
 | **Android** | Die Startseite der App zeigt „Neue App-Version verfügbar → Herunterladen“. Einfach drüber installieren. |
 
 Einstellungen, Projekte, Backups und vorgemerkte Änderungen bleiben bei jedem Update erhalten.
 
-Weiter: [3. Switches vorbereiten →](03-switches-vorbereiten.md)
+Weiter: [3. Switche vorbereiten →](03-switches-vorbereiten.md)

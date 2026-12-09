@@ -2,23 +2,23 @@
 
 [← Handbuch](README.md)
 
-Mit einem Projekt planst du die Netzwerk-Belegung einer Produktion vorher – im Büro, im Hotel oder offline auf dem Handy. Vor Ort sucht CNI die Switches, du gibst jedem eine Rolle, und CNI spielt alles auf einmal auf.
+Mit einem Projekt planst du die Netzwerk-Belegung einer Produktion vorher – im Büro, im Hotel oder offline auf dem Handy. Vor Ort sucht CNI die Switche, du gibst jedem eine Rolle, und CNI spielt alles auf einmal auf.
 
-Voraussetzung vor Ort: Jeder Switch hat seine Grundkonfiguration (Management-IP, SSH, SNMP – siehe [Switches vorbereiten](03-switches-vorbereiten.md)). Alles andere kommt aus dem Projekt.
+Voraussetzung vor Ort: Jeder Switch hat seine Grundkonfiguration (Management-IP, SSH, SNMP – siehe [Switche vorbereiten](03-switches-vorbereiten.md)). Alles andere kommt aus dem Projekt.
 
 ## Bestehende Installation übernehmen (Ist-Zustand)
 
-Kommst du in eine Installation, die schon läuft, musst du nichts nachbauen: CNI macht aus der laufenden Konfiguration der Switches ein Projekt.
+Kommst du in eine Installation, die schon läuft, musst du nichts nachbauen: CNI macht aus der laufenden Konfiguration der Switche ein Projekt.
 
-- **Ganzes Netz:** **Projekt → Neu** → **Ist-Zustand übernehmen**. Jeder verbundene Switch wird zu einer Rolle – mit Modell, VLANs, Port-Belegung, Portnamen, Querier, IP-Adressen in den VLANs, geschützten Ports und Raum. Die VLANs aller Switches kommen ins Projekt.
-- **Einzelne Switches in ein bestehendes Projekt:** bei den Switch-Rollen **+ Aus Switches übernehmen**, Switches anhaken, **Übernehmen**. Eine Rolle mit gleichem Namen wird ersetzt (steht dabei). Fehlende VLANs kommen dazu, vorhandene bleiben, wie sie im Projekt heißen.
+- **Ganzes Netz:** **Projekt → Neu** → **Ist-Zustand übernehmen**. Jeder verbundene Switch wird zu einer Rolle – mit Modell, VLANs, Port-Belegung, Portnamen, Querier, IP-Adressen in den VLANs, geschützten Ports und Raum. Die VLANs aller Switche kommen ins Projekt.
+- **Einzelne Switche in ein bestehendes Projekt:** bei den Switch-Rollen **+ Aus Switchen übernehmen**, Switche anhaken, **Übernehmen**. Eine Rolle mit gleichem Namen wird ersetzt (steht dabei). Fehlende VLANs kommen dazu, vorhandene bleiben, wie sie im Projekt heißen.
 - **Eine Rolle neu einlesen:** unten in der Rolle Switch wählen → **Vom Switch übernehmen**.
 
-![Rollen aus laufenden Switches übernehmen](bilder/projekt-aus-switches.png)
+![Rollen aus laufenden Switchen übernehmen](bilder/projekt-aus-switches.png)
 
-Die Rollen heißen wie die Switches in CNI und sind ihnen damit **schon zugewiesen**. Am Switch ändert sich beim Übernehmen nichts. Danach zeigt **Projekt anwenden → Vorschau**, dass die Switches dem Projekt entsprechen – „Nichts anzuwenden“.
+Die Rollen heißen wie die Switche in CNI und sind ihnen damit **schon zugewiesen**. Am Switch ändert sich beim Übernehmen nichts. Danach zeigt **Projekt anwenden → Vorschau**, dass die Switche dem Projekt entsprechen – „Nichts anzuwenden“.
 
-CNI sagt dir nach dem Übernehmen, wo das Anwenden trotzdem etwas ändern würde: Projekt-VLANs gelten für **alle** Switches. Heißt ein VLAN auf zwei Switches unterschiedlich oder fehlt es auf einem, würde CNI es beim Anwenden umbenennen bzw. dort (ohne Ports) anlegen. Passt das nicht, das VLAN im Projekt umbenennen.
+CNI sagt dir nach dem Übernehmen, wo das Anwenden trotzdem etwas ändern würde: Projekt-VLANs gelten für **alle** Switche. Heißt ein VLAN auf zwei Switchen unterschiedlich oder fehlt es auf einem, würde CNI es beim Anwenden umbenennen bzw. dort (ohne Ports) anlegen. Passt das nicht, das VLAN im Projekt umbenennen.
 
 Ab da arbeitest du wie mit jedem Projekt: Ports in den Rollen ändern, anwenden, exportieren und beim nächsten Mal wiederverwenden.
 
@@ -27,7 +27,7 @@ Ab da arbeitest du wie mit jedem Projekt: Ports in den Rollen ändern, anwenden,
 **Projekt** → **Neu** (optional mit Standard-VLANs sACN 10, Dante 20, Mgmt 99). Oben wählst du das Projekt; daneben **Import**, **Export** (als `.cni.json`-Datei), **Kopie**, **Löschen**.
 
 1. **Grunddaten:** Projektname, Management-VLAN, Räume (z. B. FOH-Platz, Bühne, Video-Regie). Das Häkchen „VLANs, die nicht im Projekt sind, am Switch löschen“ räumt fremde VLANs ab – nur setzen, wenn du das wirklich willst.
-2. **VLANs:** ID, Name, IGMP an/aus. Über ⚙ QoS-Priorität und Jumbo-Frames (gilt für alle Switches). **Standard-VLANs ergänzen** holt die Netze aus eurer Standard-Config dazu. Das **Farbfeld** vor jedem Netz ist seine Farbe in der Planung und auf der Portbelegung – antippen, um eine eigene zu wählen (siehe [Farben der Netze](#farben-der-netze)). Bei mehr als acht Netzen ist die Liste eingeklappt; ein Tipp auf „VLANs (32)“ öffnet sie.
+2. **VLANs:** ID, Name, IGMP an/aus. Über ⚙ QoS-Priorität und Jumbo-Frames (gilt für alle Switche). **Standard-VLANs ergänzen** holt die Netze aus eurer Standard-Config dazu. Das **Farbfeld** vor jedem Netz ist seine Farbe in der Planung und auf der Portbelegung – antippen, um eine eigene zu wählen (siehe [Farben der Netze](#farben-der-netze)). Bei mehr als acht Netzen ist die Liste eingeklappt; ein Tipp auf „VLANs (32)“ öffnet sie.
 3. **Switch-Rollen:** eine Rolle pro Switch-Position, z. B. FOH, Bühne-L, Video. Die Rollen stehen nach Räumen gruppiert und darin alphabetisch, Rollen ohne Raum zuletzt.
 
 ![Switch-Rollen im Projekt](bilder/projekt-rollen.png)
@@ -66,9 +66,9 @@ In beiden Ansichten:
 - **Portnummer** antippen – Portname, an/aus, geschützt und **sperren**: Ein in der Rolle gesperrter Port (Schloss) lässt sich in der Liste, in der Matrix, per Schnelleingabe, „Standard-Belegung laden“ oder „Vom Switch übernehmen“ nicht mehr versehentlich ändern; seine geplante Belegung wird beim Anwenden trotzdem aufgespielt. Soll CNI einen Port am echten Switch gar nicht anfassen, sperrst du ihn dort (siehe [Ports sperren](06-vlans-und-ports.md#ports-sperren)).
 - **Vom Switch übernehmen** – liest einen laufenden Switch in diese Rolle ein (siehe oben).
 - **Standard-Belegung laden** – übernimmt die Belegung aus einer eurer Standard-Configs.
-- **Rolle kopieren** – praktisch für gleiche Bühnen-Switches.
+- **Rolle kopieren** – praktisch für gleiche Bühnen-Switche.
 
-4. **Funktionen (alle Switches):** Loop-Schutz, EEE, Dante-QoS, DHCP-Snooping für alle Aruba-Switches im Projekt. „nicht verwalten“ lässt die Einstellung an den Switches in Ruhe.
+4. **Funktionen (alle Switche):** Loop-Schutz, EEE, Dante-QoS, DHCP-Snooping für alle Aruba-Switche im Projekt. „nicht verwalten“ lässt die Einstellung an den Switchen in Ruhe.
 
 Oben zeigt CNI, ob das Projekt stimmig ist (z. B. fehlendes Management-VLAN, doppelte Rollennamen, Port gibt es beim Modell nicht).
 
@@ -85,27 +85,27 @@ Jedes Netz hat eine Farbe – und überall dieselbe: in der VLAN-Matrix, der Cli
 
 **+** mischt eine beliebige eigene Farbe, **automatisch** gibt die Wahl wieder an CNI zurück. Am Switch ändert eine Farbe nichts; sie wird auch nicht vorgemerkt.
 
-**So bleiben Projekt und Switches gleich:**
+**So bleiben Projekt und Switche gleich:**
 
-- Läuft das Projekt auf den Switches (eine Rolle ist zugewiesen), gilt jede Farbe sofort an beiden Stellen – egal, wo du sie wählst.
+- Läuft das Projekt auf den Switchen (eine Rolle ist zugewiesen), gilt jede Farbe sofort an beiden Stellen – egal, wo du sie wählst.
 - Planst du ein Projekt vorab (im Büro oder offline in der App), stehen die Farben erst nur im Projekt. Sobald du eine Rolle **zuweist** oder das Projekt **anwendest**, bringt es seine Farben mit. Für Netze, denen das Projekt keine Farbe gibt, übernimmt es die Farbe, die in CNI schon eingestellt ist.
-- Ein Projekt aus den laufenden Switches (**Ist-Zustand übernehmen**) hat die Farben gleich dabei. Beim Export reisen sie mit der Datei.
+- Ein Projekt aus den laufenden Switchen (**Ist-Zustand übernehmen**) hat die Farben gleich dabei. Beim Export reisen sie mit der Datei.
 
 **Automatische Farben:**
 
-- Die Netze, die an den meisten Switches an einem Port anliegen, bekommen die acht kräftigen Farben. Weitere Netze bekommen dieselben Farben gestreift, hohl oder halb gefüllt. So lassen sich auch dreißig Netze unterscheiden – sogar schwarz-weiß gedruckt. Das Management-VLAN ist dunkelgrau, VLAN 1 hellgrau.
+- Die Netze, die an den meisten Switchen an einem Port anliegen, bekommen die acht kräftigen Farben. Weitere Netze bekommen dieselben Farben gestreift, hohl oder halb gefüllt. So lassen sich auch dreißig Netze unterscheiden – sogar schwarz-weiß gedruckt. Das Management-VLAN ist dunkelgrau, VLAN 1 hellgrau.
 - Wählst du für ein Netz selbst eine Farbe, behalten die anderen ihre. Nur ein Netz, das dann fast genauso aussähe, weicht aus.
-- Automatische Farben können sich ändern, wenn Ports anders belegt werden oder Netze dazukommen – und im Projekt anders ausfallen als an den Switches, solange Plan und Wirklichkeit verschieden sind. Soll eine Farbe sicher bleiben: selbst wählen.
+- Automatische Farben können sich ändern, wenn Ports anders belegt werden oder Netze dazukommen – und im Projekt anders ausfallen als an den Switchen, solange Plan und Wirklichkeit verschieden sind. Soll eine Farbe sicher bleiben: selbst wählen.
 
-## Vor Ort: Switches zuweisen
+## Vor Ort: Switche zuweisen
 
 1. CNI-Rechner ins Management-VLAN (siehe [Kapitel 3](03-switches-vorbereiten.md#cni-rechner-ins-management-vlan)), Projekt wählen.
-2. Prüfen, ob der **Suchbereich** passt (Zeile über „Switches suchen“, siehe unten).
-3. **Switches suchen** – zeigt alle Switches mit SNMP im Suchbereich: IP, Name, Typ, Modell, Seriennummer, MAC.
+2. Prüfen, ob der **Suchbereich** passt (Zeile über „Switche suchen“, siehe unten).
+3. **Switche suchen** – zeigt alle Switche mit SNMP im Suchbereich: IP, Name, Typ, Modell, Seriennummer, MAC.
 4. Bei jeder IP die passende **Rolle** wählen → **Zuweisen**. Die Zuordnung bleibt gespeichert.
 5. **Projekt anwenden → Vorschau**: Unter **Änderungen** stehen pro Switch die genauen Befehle. Stimmt ein Switch schon, steht dort „entspricht bereits dem Projekt“. Prüfen, anwenden, fertig.
 
-![Switches suchen und Rollen zuweisen](bilder/projekt-zuweisen.png)
+![Switche suchen und Rollen zuweisen](bilder/projekt-zuweisen.png)
 
 „neu“ heißt: Der Switch ist noch keiner Rolle zugewiesen.
 
@@ -116,30 +116,30 @@ Hat ein Switch eine Rolle bekommen, ist die Rolle „aktiv“: Bei den Switch-Ro
 - **Was du an der Rolle änderst, wird für den Switch vorgemerkt – genau wie eine Änderung unter Switche.** Zelle umschalten, mit der Maus ziehen, Schnelleingabe, Portname, Port an/aus, Querier, IP: Alles landet unter **Änderungen** (Zähler oben, Knopf „n Änderungen prüfen“ in der grünen Leiste). Dort prüfen und anwenden.
 - Vorgemerkt wird nur, **was du gerade geändert hast**. Weicht der Switch sonst vom Projekt ab, bleibt das unberührt – dafür gibt es weiter „Projekt anwenden“.
 - Stellst du eine Zelle zurück auf den Stand des Switches, verschwindet die Vormerkung wieder.
-- **VLAN-Einstellungen des Projekts** (Name, IGMP, QoS, Jumbo) gelten für alle Rollen – eine Änderung dort wird für **alle** zugewiesenen Switches vorgemerkt, die das VLAN haben.
+- **VLAN-Einstellungen des Projekts** (Name, IGMP, QoS, Jumbo) gelten für alle Rollen – eine Änderung dort wird für **alle** zugewiesenen Switche vorgemerkt, die das VLAN haben.
 - Am Switch **gesperrte Ports** werden nicht angefasst; CNI sagt Bescheid.
 - Soll eine Änderung erst einmal nur im Projekt stehen: Haken **live vormerken** in der grünen Leiste herausnehmen.
 
 So bleiben Projekt und Switch beieinander: Du arbeitest während der Produktion einfach im Projekt weiter, und das Projekt stimmt am Ende für den nächsten Aufbau.
 
-### Suchbereich: Switches in anderen IP-Netzen
+### Suchbereich: Switche in anderen IP-Netzen
 
-Ab Werk sucht CNI in den eigenen Netzen des Rechners (z. B. `10.10.1.0/24`). Haben Switches andere Adressen – etwa Mietgeräte mit `10.10.2.x` oder `192.168.1.x` –, trägst du ihre Netze dazu ein: **Suchbereich → Ändern**.
+Ab Werk sucht CNI in den eigenen Netzen des Rechners (z. B. `10.10.1.0/24`). Haben Switche andere Adressen – etwa Mietgeräte mit `10.10.2.x` oder `192.168.1.x` –, trägst du ihre Netze dazu ein: **Suchbereich → Ändern**.
 
 ![Suchbereich einstellen](bilder/projekt-suchbereich.png)
 
-- **Eigene Netze durchsuchen** – an lassen, wenn die eigenen Switches im selben Netz wie CNI liegen.
+- **Eigene Netze durchsuchen** – an lassen, wenn die eigenen Switche im selben Netz wie CNI liegen.
 - **Weitere Netze oder Bereiche** – pro Zeile ein Netz (`10.10.2.0/24`), ein Bereich von–bis (`10.10.2.10-60`) oder eine einzelne IP. Zusammen höchstens 4096 Adressen.
-- **Eigene IP** (nur Raspberry Pi) – CNI erreicht Switches in einem anderen IP-Netz nur mit einer eigenen Adresse in diesem Netz, außer ein Router verbindet die Netze. Trag eine **freie** Adresse mit Netzmaske ein, z. B. `10.10.2.250/24`. CNI prüft, ob sie frei ist, setzt sie selbst an der Netzwerkschnittstelle (dort, wo es die Switches erreicht) und behält sie, solange der Bereich eingetragen ist – auch nach einem Neustart. Löschst du den Bereich, nimmt CNI die Adresse wieder weg.
+- **Eigene IP** (nur Raspberry Pi) – CNI erreicht Switche in einem anderen IP-Netz nur mit einer eigenen Adresse in diesem Netz, außer ein Router verbindet die Netze. Trag eine **freie** Adresse mit Netzmaske ein, z. B. `10.10.2.250/24`. CNI prüft, ob sie frei ist, setzt sie selbst an der Netzwerkschnittstelle (dort, wo es die Switche erreicht) und behält sie, solange der Bereich eingetragen ist – auch nach einem Neustart. Löschst du den Bereich, nimmt CNI die Adresse wieder weg.
 - Unter jeder Zeile steht, wie CNI das Netz erreicht: „erreichbar über eth0“ passt; bei „kein eigenes Netz“ fehlt die eigene IP.
 - **Windows:** Die eigene IP trägst du selbst ein (braucht Admin-Rechte): Systemsteuerung → Netzwerk- und Freigabecenter → Adaptereinstellungen ändern → LAN-Adapter → Eigenschaften → Internetprotokoll, Version 4 → Eigenschaften → **Erweitert** → IP-Adressen → **Hinzufügen**. Das geht nur, wenn die erste Adresse fest eingestellt ist (nicht per DHCP).
-- Die Suche fragt mit der **Standard-Community**. Haben die fremden Switches eine andere, die Standard-Community vorübergehend umstellen oder die Switches danach per IP mit eigenen Zugangsdaten hinzufügen.
+- Die Suche fragt mit der **Standard-Community**. Haben die fremden Switche eine andere, die Standard-Community vorübergehend umstellen oder die Switche danach per IP mit eigenen Zugangsdaten hinzufügen.
 
-Nach **Speichern und suchen** stehen die gefundenen Switches in der Liste und lassen sich wie gewohnt einer Rolle zuweisen.
+Nach **Speichern und suchen** stehen die gefundenen Switche in der Liste und lassen sich wie gewohnt einer Rolle zuweisen.
 
 **Schutz:** CNI erkennt selbst, über welchen Port jeder Switch den CNI-Rechner sieht, und lehnt Änderungen ab, die dort das Management-VLAN entfernen würden – zusätzlich zu den geschützten Ports der Rolle.
 
-**Neuer Job:** Erst unter **System → Switches → Alle entfernen** die Switches der alten Produktion aus CNI nehmen, dann wie oben suchen und zuweisen (siehe [Erste Schritte](04-erste-schritte.md#switches-entfernen-und-neuer-job)).
+**Neuer Job:** Erst unter **System → Switche → Alle entfernen** die Switche der alten Produktion aus CNI nehmen, dann wie oben suchen und zuweisen (siehe [Erste Schritte](04-erste-schritte.md#switche-entfernen-und-neuer-job)).
 
 ## Portbelegung als PDF
 
@@ -149,15 +149,15 @@ Nach **Speichern und suchen** stehen die gefundenen Switches in der Liste und la
 
 Im Fenster wählst du den Umfang:
 
-- **Ganzes Projekt** – alle Switches, vorneweg eine Übersicht.
-- **Ein Raum** – nur die Switches dieses Raums.
+- **Ganzes Projekt** – alle Switche, vorneweg eine Übersicht.
+- **Ein Raum** – nur die Switche dieses Raums.
 - **Ein Switch** – ein einzelnes Blatt.
 
 Und mit drei Häkchen, was darauf steht (CNI merkt sich die Wahl):
 
 - **Freie Ports ohne Namen zusammenfassen** – „9–22 frei“ in einer Zeile statt vierzehn.
 - **Liste der Netze auf jedem Blatt** – ohne Haken stehen alle Netze einmal auf einer eigenen Seite, und auf den Blättern bleibt mehr Platz für die Ports.
-- **Geräteliste von A bis Z vorneweg** – jedes Gerät mit Switch, Port und Netz (ab zwei Switches).
+- **Geräteliste von A bis Z vorneweg** – jedes Gerät mit Switch, Port und Netz (ab zwei Switchen).
 
 **So ist ein Blatt aufgebaut:**
 
@@ -171,11 +171,11 @@ Gut zu wissen:
 - **Jedes Netz hat auf allen Blättern dieselbe Farbe** – die selbst gewählte oder die automatische (siehe [Farben der Netze](#farben-der-netze)). Name oder Nummer stehen immer dabei; die Blätter funktionieren also auch schwarz-weiß gedruckt.
 - **Geräte so benennen, wie es auf dem Blatt stehen soll** („Pult FOH“, „DM7 Monitor“). Was dort steht, kommt direkt aus der Liste **Anschlüsse** der Rolle.
 - **Uplinks mit vielen Netzen** bleiben lesbar: Statt dreißig Nummern steht dort „alle 31 anderen“, „alle außer 101, 111“ oder Bereiche wie „11–17, 21–27“.
-- **Ist CNI gerade mit den Switches verbunden,** stehen in der Übersicht zusätzlich die **Verbindungen** zwischen den Switches – so, wie die Switches sie selbst melden – und bei jedem Uplink-Port, wohin er führt („zu Buehne-L, Port 9“).
+- **Ist CNI gerade mit den Switchen verbunden,** stehen in der Übersicht zusätzlich die **Verbindungen** zwischen den Switchen – so, wie die Switche sie selbst melden – und bei jedem Uplink-Port, wohin er führt („zu Buehne-L, Port 9“).
 - Hat ein Switch sehr viele benannte Ports, bekommt er ein zweites Blatt, statt dass die Schrift winzig wird.
 - Geht auch **offline in der Android-App** – das PDF entsteht auf dem Gerät selbst.
 
-![Übersicht mit Switches, Netzen und Verbindungen](bilder/portbelegung-uebersicht.png)
+![Übersicht mit Switchen, Netzen und Verbindungen](bilder/portbelegung-uebersicht.png)
 
 Die **Geräteliste** ist für alle, die nur wissen wollen, wohin ihr Gerät gehört – alphabetisch, mit Switch, Port und Netz:
 

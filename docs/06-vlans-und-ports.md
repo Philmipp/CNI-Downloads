@@ -2,11 +2,11 @@
 
 [← Handbuch](README.md)
 
-Hier richtest du die laufenden Switches ein – in der Oberfläche ist das der Bereich **Switche**. Alles läuft in drei Schritten:
+Hier richtest du die laufenden Switche ein – in der Oberfläche ist das der Bereich **Switche**. Alles läuft in drei Schritten:
 
 1. **Vormerken** – in der Matrix, in den VLAN-Einstellungen oder in den Port-Details.
 2. **Prüfen** – unten in der Leiste auf **Prüfen** tippen: CNI zeigt pro Switch die genauen Befehle.
-3. **Anwenden** – alle Switches gleichzeitig, mit Backup vorher.
+3. **Anwenden** – alle Switche gleichzeitig, mit Backup vorher.
 
 ## Die Matrix (Switche → Ports)
 
@@ -51,7 +51,7 @@ VLAN-Name in der Matrix antippen.
 ![VLAN-Einstellungen](bilder/vlan-einstellungen.png)
 
 - **Name** des VLANs.
-- **Farbe** des Netzes: eine der festen Farben, **+** für eine eigene oder **automatisch**. Sie gilt sofort und in allen Ansichten (Matrix, Clients, IGMP, Karte, Projekt, Portbelegung) und für alle Switches – am Switch selbst ändert sie nichts (siehe [Farben der Netze](08-projekte.md#farben-der-netze)).
+- **Farbe** des Netzes: eine der festen Farben, **+** für eine eigene oder **automatisch**. Sie gilt sofort und in allen Ansichten (Matrix, Clients, IGMP, Karte, Projekt, Portbelegung) und für alle Switche – am Switch selbst ändert sie nichts (siehe [Farben der Netze](08-projekte.md#farben-der-netze)).
 - **Ports per Eingabe setzen:** untagged, tagged oder entfernen, mit Bereichen wie `1-8,12`. Schneller als die Matrix bei vielen Ports.
 - **Auf allen Uplinks taggen:** legt das VLAN auf alle erkannten Uplinks.
 - **IGMP-Snooping** und **IGMP-Querier** (siehe [Kapitel 7](07-igmp-ptp-funktionen.md)).
@@ -59,11 +59,11 @@ VLAN-Name in der Matrix antippen.
 - **QoS-Priorität** (0–7) und **Jumbo-Frames** für das ganze VLAN.
 - **VLAN löschen** (nicht bei VLAN 1 und dem Management-VLAN).
 
-IGMP, IP, QoS und Jumbo gehen nur bei Aruba-Switches. Bei den anderen steht dort ein Hinweis.
+IGMP, IP, QoS und Jumbo gehen nur bei Aruba-Switchen. Bei den anderen steht dort ein Hinweis.
 
-## Neues VLAN auf mehreren Switches
+## Neues VLAN auf mehreren Switchen
 
-**+ VLAN** (oben rechts): VLAN-ID und Name eingeben, Switches auswählen, optional **Auf allen Uplinks taggen** und **IGMP-Snooping einschalten**. Die Ports weist du danach in der Matrix zu.
+**+ VLAN** (oben rechts): VLAN-ID und Name eingeben, Switche auswählen, optional **Auf allen Uplinks taggen** und **IGMP-Snooping einschalten**. Die Ports weist du danach in der Matrix zu.
 
 ## Port-Details
 
@@ -79,7 +79,7 @@ Portnummer antippen (in der Matrix, unter **Anschlüsse** oder in der Übersicht
 
 ## Änderungen prüfen und anwenden
 
-Sobald etwas vorgemerkt ist, erscheint unten die Leiste „… Switches mit offenen Änderungen“ und oben der Reiter **Änderungen**. **Prüfen** öffnet ihn.
+Sobald etwas vorgemerkt ist, erscheint unten die Leiste „… Switche mit offenen Änderungen“ und oben der Reiter **Änderungen**. **Prüfen** öffnet ihn.
 
 ![Änderungen mit Befehlsvorschau](bilder/aenderungen.png)
 
@@ -117,9 +117,9 @@ Unter der Matrix bzw. unter **Anschlüsse** (**Switche → Ports**, ganz unten) 
 | **Config ansehen** | Zeigt die laufende Config, wie CNI sie zuletzt gelesen hat. |
 | **Identifizieren** | Die Locator-LED vorn am Switch blinkt 5 Minuten – so findest du ihn im Rack. **Blinkt – aus** schaltet sie vorher ab. Ändert keine Einstellung. Nur Aruba; dort blinkt die eine Locator-LED, nicht alle Port-LEDs. |
 | **Weboberfläche** | Öffnet die eigene Weboberfläche des Switches. |
-| **Neu starten** | Startet den Switch neu – erst nach einer Rückfrage. Alles, was an ihm hängt, ist ein bis zwei Minuten getrennt; auch Switches, die nur über ihn erreichbar sind. |
+| **Neu starten** | Startet den Switch neu – erst nach einer Rückfrage. Alles, was an ihm hängt, ist ein bis zwei Minuten getrennt; auch Switche, die nur über ihn erreichbar sind. |
 
-- **Neu starten** und die Config gibt es bei Aruba, Netgear M4250 und TP-Link. HP 1810 und Switches mit dem Universal-Treiber startest du in ihrer Weboberfläche neu.
+- **Neu starten** und die Config gibt es bei Aruba, Netgear M4250 und TP-Link. HP 1810 und Switche mit dem Universal-Treiber startest du in ihrer Weboberfläche neu.
 - Fragt der Switch beim Neustart, ob er die laufende Einstellung vorher speichern soll, antwortet CNI mit Ja. CNI speichert nach jedem Anwenden ohnehin.
 - Der Neustart steht danach im Verlauf unter **System → Backups**.
 - Auf die Standard-Config zurücksetzen: siehe [Standard-Configs](09-standard-configs.md).
@@ -150,7 +150,7 @@ Nicht verwechseln mit **geschützten** Ports (Schild): Dort bleibt nur das Manag
 - **Backup jetzt** – sichert die laufende Config sofort.
 - **running-config anzeigen** – die aktuelle Config des Switches.
 - **Gespeicherte Backups** – automatisch vor jeder Änderung und von Hand; antippen zeigt den Inhalt.
-- **Verlauf** – wann auf welche Switches wie viele Befehle gingen und ob es geklappt hat.
+- **Verlauf** – wann auf welche Switche wie viele Befehle gingen und ob es geklappt hat.
 
 Ein Backup zurückspielen (Aruba): die Backup-Datei unter **System → Standard** als Vorlage hochladen und den Switch darauf zurücksetzen (siehe [Kapitel 9](09-standard-configs.md)).
 
@@ -160,15 +160,15 @@ Oben unter **System → Backups** sicherst du nicht einen Switch, sondern **CNI 
 
 ![CNI sichern](bilder/system-sichern.png)
 
-- **Sicherung speichern** – eine Datei mit Projekten, Standard-Configs, Einstellungen (Meldungen, Suchbereich, Farben der Netze), der Switch-Liste, Räumen, gesperrten Ports und DHCP-Bereichen. Mit Haken auch die gesicherten Configs der Switches.
+- **Sicherung speichern** – eine Datei mit Projekten, Standard-Configs, Einstellungen (Meldungen, Suchbereich, Farben der Netze), der Switch-Liste, Räumen, gesperrten Ports und DHCP-Bereichen. Mit Haken auch die gesicherten Configs der Switche.
 - **Wiederherstellen …** – Datei wählen. CNI zeigt, von wann und von welchem Gerät sie ist und was drinsteckt, und fragt nach. Danach startet CNI neu; die Seite lädt sich von selbst.
 
 Gut zu wissen:
 
-- **Passwörter sind nicht in der Datei** – weder die der Switches noch das der Oberfläche, auch nicht der SSH-Schlüssel von CNI. Am neuen Gerät trägst du das Switch-Passwort einmal unter **System → Switches** ein. Passwörter, die dort schon stehen, bleiben beim Wiederherstellen erhalten.
+- **Passwörter sind nicht in der Datei** – weder die der Switche noch das der Oberfläche, auch nicht der SSH-Schlüssel von CNI. Am neuen Gerät trägst du das Switch-Passwort einmal unter **System → Switche** ein. Passwörter, die dort schon stehen, bleiben beim Wiederherstellen erhalten.
 - Standard-Configs und Switch-Configs stehen so in der Datei, wie sie sind. Behandle sie deshalb wie eine Switch-Config und gib sie nicht weiter.
 - Wiederherstellen **ersetzt** Projekte, Standard-Configs, Einstellungen, Räume und Switch-Liste – es mischt nicht. Den Stand davor legt CNI im Datenordner ab (`vor-wiederherstellung.cnibackup.json`); falls es die falsche Datei war, stellst du den wieder her.
-- An den Switches ändert sich nichts.
-- Nehmen eure Switches nur einen bestimmten SSH-Schlüssel an, muss der am neuen Gerät wieder hinterlegt werden (siehe [Kapitel 9](09-standard-configs.md)).
+- An den Switchen ändert sich nichts.
+- Nehmen eure Switche nur einen bestimmten SSH-Schlüssel an, muss der am neuen Gerät wieder hinterlegt werden (siehe [Kapitel 9](09-standard-configs.md)).
 
 Weiter: [7. IGMP, PTP und Switch-Funktionen →](07-igmp-ptp-funktionen.md)
