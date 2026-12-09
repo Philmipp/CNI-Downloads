@@ -24,13 +24,17 @@ Hier stellst du bei Bedarf auch den **Gerätetyp** fest ein. Normal steht er auf
 
 ## Switches hinzufügen
 
-Zwei Wege:
+Drei Wege:
 
 **Per IP** – **System → Switches → Switch hinzufügen**: IP und Namen eintragen, **Verbindung testen**, dann **Hinzufügen**.
 
 ![Switch per IP hinzufügen](bilder/system-switch-hinzufuegen.png)
 
-**Per Suche** – **Projekt → Switches suchen** findet alle Switches mit SNMP im Suchbereich (ab Werk das eigene Netz; weitere Netze stellst du dort unter **Suchbereich → Ändern** ein). Jedem gefundenen Switch gibst du eine Rolle aus dem Projekt (siehe [Projekte](08-projekte.md)).
+**Per Suche, ohne Projekt** – **System → Switches → Gefundene Switches → Switches suchen** zeigt alle Switches mit SNMP im Suchbereich. **Hinzufügen** nimmt einen Switch mit seinem Namen am Switch auf (ist der Name in CNI schon vergeben, heißt er nach seiner IP). Braucht er andere Zugangsdaten als den Standard, übernimmt **Eigene Zugangsdaten …** IP und Namen ins Formular **Switch hinzufügen** darunter.
+
+![Gefundene Switches direkt hinzufügen](bilder/system-gefundene-switches.png)
+
+**Per Suche im Projekt** – **Projekt → Switches suchen** findet alle Switches mit SNMP im Suchbereich (ab Werk das eigene Netz; weitere Netze stellst du dort unter **Suchbereich → Ändern** ein). Jedem gefundenen Switch gibst du eine Rolle aus dem Projekt (siehe [Projekte](08-projekte.md)).
 
 ## Verbindung testen
 
