@@ -78,7 +78,7 @@ Alle Geräte im Netz: CNI führt die MAC-Tabellen aller Switches zusammen.
 - **Nur direkt angeschlossene:** blendet Einträge auf Uplinks aus – so steht jedes Gerät nur einmal da, an seinem echten Port.
 - **Sortieren** nach Port, IP, Name oder VLAN.
 - Der **Hersteller** kommt aus der MAC-Adresse.
-- **Gerät antippen:** Die Karte öffnet sich und zeigt, wo es steckt – sein Switch ist hervorgehoben, der Port blinkt orange, oben steht Gerät, Switch, Port und Raum (mit Knopf zu den Port-Details). ✕ nimmt die Markierung wieder weg.
+- **Gerät antippen:** Die Karte öffnet sich und zeigt, wo es steckt – sein Switch ist hervorgehoben, der Port blinkt orange, oben steht Gerät, Switch, Port und Raum (mit Knopf zu den Port-Details). Nach 5 Sekunden verschwindet die Markierung wieder – die Karte bleibt dabei an derselben Stelle. ✕ nimmt sie sofort weg.
 
 ![Gerät auf der Karte](bilder/client-auf-karte.png)
 
