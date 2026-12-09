@@ -4,9 +4,20 @@
 
 ![Übersicht aller Switches](bilder/netz-switche.png)
 
+## Woher CNI kommt und wofür es da ist
+
+CNI kommt aus der Veranstaltungstechnik. Ein Techniker, der für Produktionen Licht-, Ton- und Netzwerksysteme aufbaut, wollte die Switches seines Netzwerkrings nicht mehr für jeden Job einzeln einstellen. Aus einem Raspberry Pi, der alle Switches auf einmal einstellt, ist ein Werkzeug für den ganzen Ablauf geworden:
+
+1. **Vorher planen** – im Büro oder am Handy: Netze, Switches, welches Gerät an welchen Port.
+2. **Beim Aufbau aufspielen** – Switches suchen, zuweisen, alles auf einmal einstellen, Portbelegung ans Rack hängen.
+3. **Während der Show zuschauen** – Auslastung, Verbindungen, Meldungen.
+4. **Danach zurücksetzen** – die Switches wieder auf euren Standard bringen.
+
+Gedacht ist es für Leute, die Veranstaltungstechnik machen, nicht für Netzwerk-Administratoren. Programmiert wurde es mit Hilfe einer KI. Mehr dazu, wofür CNI nicht gedacht ist und was davon schon im echten Einsatz lief, steht im [Überblick](01-ueberblick.md).
+
 ## Schnellstart
 
-1. **Installieren:** [CNI-Setup.exe](https://github.com/Philmipp/CNI-Downloads/releases/download/windows/CNI-Setup.exe) herunterladen und ausführen → [Installation](02-installation.md)
+1. **Installieren:** unter Windows [CNI-Setup.exe](https://github.com/Philmipp/CNI-Downloads/releases/download/windows/CNI-Setup.exe) herunterladen und ausführen – oder CNI auf einen Raspberry Pi setzen → [Installation](02-installation.md)
 2. **Ausprobieren ohne Switches:** Startmenü → **CNI Demo**. Acht simulierte Switches, du kannst nichts kaputt machen.
 3. **Switches vorbereiten:** Management-IP, SSH und SNMP – einmal pro Gerät → [Switches vorbereiten](03-switches-vorbereiten.md)
 4. **Verbinden:** CNI starten → **System → Switches** → Zugangsdaten eintragen, Switch per IP hinzufügen, **Verbindung testen** → [Erste Schritte](04-erste-schritte.md)
@@ -16,12 +27,12 @@
 
 | | Kapitel | Worum es geht |
 |---|---|---|
-| 1 | [Überblick](01-ueberblick.md) | Was CNI kann, welche Switches, wie die Oberfläche aufgebaut ist |
-| 2 | [Installation und Updates](02-installation.md) | Windows, Android-App, Raspberry Pi, Updates |
+| 1 | [Überblick](01-ueberblick.md) | Woher CNI kommt, wofür es gedacht ist, was es kann, welche Switches, Aufbau der Oberfläche, was schon erprobt ist |
+| 2 | [Installation und Updates](02-installation.md) | Windows, Android-App, Raspberry Pi, mit dem Windows-Programm einen Pi bedienen, Updates |
 | 3 | [Switches vorbereiten](03-switches-vorbereiten.md) | Grundkonfiguration für Aruba, Netgear, TP-Link, HP 1810 |
-| 4 | [Erste Schritte](04-erste-schritte.md) | Demo, Zugangsdaten, Switches hinzufügen und entfernen (neuer Job), Verbindungstest |
-| 5 | [Netz und Clients](05-netz-und-clients.md) | Switch-Übersicht, Show-Monitor im Vollbild, Karte, wo steckt welches Gerät |
-| 6 | [VLANs und Ports](06-vlans-und-ports.md) | Matrix, VLAN-Einstellungen, Ports sperren, Änderungen prüfen und anwenden, Backups, CNI sichern und wiederherstellen |
+| 4 | [Erste Schritte](04-erste-schritte.md) | Demo, Zugangsdaten, Switches hinzufügen und entfernen (neuer Job), Verbindungstest, Anzeige einstellen |
+| 5 | [Netz und Clients](05-netz-und-clients.md) | Übersicht mit den Frontplatten der Switches, Show-Monitor im Vollbild, Karte, wo steckt welches Gerät |
+| 6 | [VLANs und Ports](06-vlans-und-ports.md) | Der Bereich „Switche“: Matrix, VLAN-Einstellungen, Änderungen prüfen und anwenden, Backups, Switch neu starten, Ports sperren, CNI sichern und wiederherstellen |
 | 7 | [IGMP, PTP und Switch-Funktionen](07-igmp-ptp-funktionen.md) | Multicast, PTP beim Netgear, Loop-Schutz, EEE, Dante-QoS … |
 | 8 | [Projekte und Vorplanung](08-projekte.md) | Bestehende Installation übernehmen, im Büro planen (welches Gerät an welchen Port, Farben der Netze), vor Ort Switches zuweisen und aufspielen, Portbelegung als PDF zum Aufhängen, Etiketten |
 | 9 | [Standard-Configs und Zurücksetzen](09-standard-configs.md) | Switches nach der Produktion wieder auf euren Standard bringen |
@@ -31,7 +42,7 @@
 
 ## Die drei wichtigsten Regeln
 
-- **Nichts passiert ohne „Anwenden“.** Alles, was du in CNI änderst, wird erst vorgemerkt. Unter **Änderungen** siehst du die exakten Befehle pro Switch, erst dann spielst du sie auf.
+- **Nichts passiert ohne „Anwenden“.** Alles, was du in CNI änderst, wird erst vorgemerkt. Unter **Änderungen** siehst du die exakten Befehle pro Switch, erst dann spielst du sie auf. (Einen Switch neu starten oder zurücksetzen geht nur nach einer eigenen Rückfrage.)
 - **Vor jeder Änderung macht CNI ein Backup** der laufenden Config des Switches (System → Backups).
 - **Den Port, über den CNI den Switch erreicht, schützt CNI selbst.** Änderungen, die dort das Management-VLAN entfernen würden, lehnt CNI ab – du sperrst dich also nicht aus Versehen aus.
 

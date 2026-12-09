@@ -81,6 +81,6 @@ Neue Switch-Typen und große Änderungen erst an einem Switch ausprobieren:
 2. Ein VLAN an einem freien Port.
 3. Die Befehlsvorschau unter **Änderungen** lesen, bevor du anwendest.
 
-Die Unterstützung für Netgear, TP-Link und HP 1810 ist neu und folgt den Handbüchern der Hersteller; an echten Geräten dieser Typen ist sie noch nicht erprobt. Wenn dort etwas nicht klappt: Meldung und Befehlsvorschau weitergeben.
+Im echten Einsatz erprobt ist CNI bisher am Aruba 2530 (anzeigen, VLANs und Ports umstellen). Die Unterstützung für Netgear, TP-Link und HP 1810 folgt den Handbüchern der Hersteller; an echten Geräten dieser Typen ist sie noch nicht erprobt. Die ganze Liste steht im [Überblick](01-ueberblick.md#stand-was-erprobt-ist). Wenn etwas nicht klappt: Meldung und Befehlsvorschau weitergeben.
 
 Weiter: [12. Begriffe →](12-begriffe.md)

@@ -2,7 +2,7 @@
 
 [← Handbuch](README.md)
 
-Hier richtest du die Switches ein. Alles läuft in drei Schritten:
+Hier richtest du die laufenden Switches ein – in der Oberfläche ist das der Bereich **Switche**. Alles läuft in drei Schritten:
 
 1. **Vormerken** – in der Matrix, in den VLAN-Einstellungen oder in den Port-Details.
 2. **Prüfen** – unten in der Leiste auf **Prüfen** tippen: CNI zeigt pro Switch die genauen Befehle.
