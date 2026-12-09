@@ -67,6 +67,8 @@ In dem VLAN ist kein Switch als Querier eingestellt (oder er hat keine IP im VLA
 | Problem | Lösung |
 |---|---|
 | Windows: SmartScreen blockiert | **Weitere Informationen → Trotzdem ausführen** |
+| Windows: „CNI konnte nicht starten“ oder „CNI läuft schon“, aber kein Fenster zu sehen | Es läuft noch ein CNI im Hintergrund. Im **Task-Manager** (Strg+Umschalt+Esc) alle **CNI** beenden und CNI einmal neu starten. Ab dieser Version öffnet ein zweiter Start das laufende CNI im Browser |
+| Ein Switch steht doppelt da, einmal mit einer Adresse auf **.255** | Der Switch hat auf die Broadcast-Adresse geantwortet. Den Eintrag mit .255 unter System → Switches **entfernen** (die Suche zeigt so etwas nicht mehr an) |
 | Windows: sieht nach dem Update alt aus oder Knöpfe reagieren nicht | Menü **CNI → Neu laden**; hilft das nicht, CNI schließen und neu starten |
 | Android-App findet CNI nicht | Handy im selben Netz? Pi: Port 8080. Windows: ab Werk nur lokal erreichbar – **System → Freigabe im Netzwerk** einschalten und die Firewall-Frage von Windows zulassen, siehe [Installation](02-installation.md#windows) |
 | Pi: Update findet nichts | Der Pi braucht dafür kurz Internet |
