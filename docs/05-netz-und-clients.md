@@ -17,7 +17,7 @@ Jeder Switch ist eine dunkle Frontplatte mit seinem Namen auf einem Beschriftung
 | Clients | Geräte an den Ports (ohne Uplinks) |
 | max. % | Auslastung des am stärksten belasteten Ports |
 | „PTP an“ (Netgear) | Zustand der PTP-Transparent-Clock, siehe [Kapitel 7](07-igmp-ptp-funktionen.md#ptp-beim-netgear) |
-| Kurve | Durchsatz des ganzen Switches, Eingang und Ausgang; oben rechts zwischen **Bit/s** und **Byte/s** umschalten |
+| Kurve | Durchsatz des ganzen Switches, Eingang und Ausgang. Ob CNI in **bit/s** oder **Byte/s** anzeigt, stellst du einmal unter **System → Allgemein → Anzeige** ein – das gilt für alle Kurven und Zahlen |
 | Ports | ein Feld pro Port, angeordnet wie am Gerät: zwei Reihen, ungerade oben, gerade unten; SFP-Schächte rund und etwas abgesetzt, Trunks dahinter. Switche mit mehr als 30 Ports umbrechen stattdessen. |
 
 **Ports:**
