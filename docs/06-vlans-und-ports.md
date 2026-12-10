@@ -124,6 +124,17 @@ Unter der Matrix bzw. unter **Anschlüsse** (**Switche → Ports**, ganz unten) 
 - Der Neustart steht danach im Verlauf unter **System → Backups**.
 - Auf die Standard-Config zurücksetzen: siehe [Standard-Configs](09-standard-configs.md).
 
+## Einen neuen Switch einrichten wie einen vorhandenen
+
+Ein neuer Switch ohne VLANs hängt am Netz und soll so werden wie einer, den es schon gibt: unter **Switche → Ports** den neuen Switch wählen, unten **Einrichten wie …**, die Vorlage aussuchen, **Vorschau**.
+
+- **Übernommen wird:** alle Netze der Vorlage (Name, IGMP, QoS) und je Port, welches Netz untagged und welche tagged anliegen. Auf Wunsch auch die Portnamen.
+- **Bleibt, wie es ist:** Adresse und Name des neuen Switches, Trunks, und ob ein Port an- oder ausgeschaltet ist. Der neue Switch wird in keinem Netz IGMP-Querier – sonst gäbe es zwei.
+- **Uplinks des neuen Switches** (erkannt, als geschützt eingetragen oder der Weg zu CNI) behalten ihr untagged-Netz und bekommen alle Netze tagged dazu. So kommt jedes Netz bei ihm an, und er bleibt erreichbar.
+- Hat die Vorlage mehr oder weniger Ports, sagt CNI, welche entfallen bzw. unverändert bleiben.
+
+Geändert wird dabei noch nichts: Die Änderung ist nur vorgemerkt, und du siehst unter **Änderungen** die genauen Befehle. Lies dort vor dem Anwenden nach, dass der Port zum übrigen Netz sein Management-Netz behält – vor allem, wenn CNI keinen Uplink erkannt hat (dann steht dort eine Warnung).
+
 ## Ports sperren
 
 Damit an wichtigen Ports nichts aus Versehen passiert – Pult, Stagebox, Uplink zur Fremdfirma: Portnummer antippen → **Sperren**.

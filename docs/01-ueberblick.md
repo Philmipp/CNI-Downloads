@@ -108,6 +108,8 @@ Am Handy sitzen diese Bereiche als Leiste mit Zeichen unten, am großen Bildschi
 
 Jeder Switch erscheint als dunkle **Frontplatte** mit seinem Namen auf einem Beschriftungsband – in der Übersicht, auf der Karte, über der VLAN-Matrix und im Projekt. Farbe bedeutet in CNI immer ein Netz oder einen Zustand.
 
+Die **Lupe** oben rechts (oder die Taste **/**) sucht überall: Gerät, IP, MAC, Switch oder Portname eintippen – CNI springt zur Stelle (Gerät → Karte, der Port blinkt · Switch → seine Ports · Portname → das Fenster des Ports).
+
 Oben rechts siehst du immer, wie viele Switche erreichbar sind, und eine Sprechblase mit der Zahl der offenen Meldungen (quittierte zählen nicht mit). Unten erscheint eine Leiste, sobald Änderungen vorgemerkt sind.
 
 Hell/Dunkel stellst du unter **System → Allgemein → Anzeige** ein („System“ folgt Windows bzw. Android).

@@ -85,6 +85,7 @@ CNI prüft laufend und meldet:
 
 - Switch nicht erreichbar,
 - Uplink, Trunk oder geschützter Port getrennt,
+- Port verliert immer wieder den Link – drei Mal in zehn Minuten an einem Uplink, vier Mal an einem anderen Port. Das ist fast immer ein **Wackelkontakt**: Kabel, Stecker, Gegenstelle prüfen,
 - steigende Fehler auf einem Port,
 - Port stark ausgelastet (Schwelle einstellbar, Standard 90 %),
 - IGMP ohne Querier,

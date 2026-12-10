@@ -26,11 +26,33 @@ Jeder Switch ist eine dunkle Frontplatte mit seinem Namen auf einem Beschriftung
 - **Netz:** Jeder Port hat die Farbe seines Netzes, wie auf der Karte und in der VLAN-Matrix. Weiß = mehrere Netze auf dem Port (Uplink), blass = kein Link. Unter den Switchen steht, welche Farbe welches Netz ist.
 - **Auslastung:** grün unter 30 %, orange unter 70 %, rot ab 70 %. Nur ein Rand ohne Fläche = kein Link.
 - Heller Rahmen um den Port = Uplink (Verbindung zu einem anderen Switch).
+- **Roter Rahmen** = auf dem Port steigen die Fehler (Kabel, Stecker oder Gegenstelle prüfen) – in der Übersicht, auf der Karte und im Monitor.
 - Kleines Schloss = Port ist gesperrt (siehe [Ports sperren](06-vlans-und-ports.md#ports-sperren)).
 - Rot schraffiert = Port ist abgeschaltet.
 - **Antippen** öffnet die Port-Details (siehe [VLANs und Ports](06-vlans-und-ports.md#port-details)).
 
 Meldet ein Switch Probleme, steht das direkt auf seiner Frontplatte (z. B. „1 Port(s) mit Fehlern“, „SSH: …“).
+
+**Kompakt** (oben rechts) zeigt nur die Frontplatten – ohne Kurven und Zahlen. So passen viele Switche auf einen Bildschirm; was nicht stimmt (nicht erreichbar, Fehler), steht trotzdem da. CNI merkt sich die Wahl.
+
+### Systemcheck vor der Show
+
+**Systemcheck** (oben rechts) liest alle Switche einmal frisch und geht durch, was vor der Show stimmen muss:
+
+![Systemcheck](bilder/systemcheck.png)
+
+| Prüfung | Was CNI ansieht |
+|---|---|
+| Switche erreichbar | Antworten alle? Klappt die Anmeldung per SSH? |
+| Verbindungen zwischen den Switchen | Stehen alle? Läuft eine langsamer als 1 Gbit/s? |
+| Gleiche Netze an beiden Enden | Fehlt auf einer Verbindung ein Netz, das der Switch dahinter benutzt? Liegt das Management-VLAN überall an? Führt nur eine Seite zusätzliche Netze, ist das ein Hinweis, kein Fehler – bei kleinen Switchen am Rand ist das üblich |
+| IGMP | In jedem Netz mit IGMP ein Querier? Überall gleich eingestellt? |
+| Fehler auf Ports | Steigen irgendwo die Fehlerzähler? |
+| Geschwindigkeit der Ports | Ports mit nur 10 Mbit/s (meist ein defektes Kabel); Ports mit 100 Mbit/s als Hinweis |
+| Meldungen | offene und quittierte |
+| Vorgemerkte Änderungen | noch nicht angewendet? |
+
+Grüner Haken = in Ordnung, **i** = Hinweis, **!** = ansehen, **✕** = Fehler. Jede genannte Stelle kannst du antippen – CNI springt zum Switch bzw. Port. Der Check liest nur; am Netz ändert er nichts. Was er nicht weiß: ob die Netze so gewollt sind – das weiß nur dein Projekt.
 
 ## Show-Monitor (Vollbild)
 
@@ -88,6 +110,7 @@ Alle Geräte im Netz: CNI führt die MAC-Tabellen aller Switche zusammen.
 ![Clientliste](bilder/clients.png)
 
 - **Suche:** Name, IP, MAC, Hersteller, Port oder Raum.
+- **Namen vergeben:** den **Stift** hinter dem Namen antippen (am Rechner erscheint er, wenn die Maus auf der Zeile steht) und einen Namen eintippen. Er gilt sofort überall – Clientliste, Karte, Port-Details, Suche – und für alle, die dieses CNI benutzen. So bekommen auch Geräte mit fester IP einen Namen, die sich nie selbst vorstellen. **Eigenen Namen entfernen** nimmt ihn wieder weg.
 - Der **Farbpunkt** vor dem VLAN ist die Farbe des Netzes – so siehst du auf einen Blick, wer im selben Netz hängt.
 - **Nur direkt angeschlossene:** blendet Einträge auf Uplinks aus – so steht jedes Gerät nur einmal da, an seinem echten Port.
 - **Sortieren** nach Port, IP, Name oder VLAN.
@@ -102,7 +125,7 @@ Ein Switch kennt nur IPs aus VLANs, in denen er selbst eine Adresse hat – meis
 
 **Woher kommen die Namen?** In dieser Reihenfolge:
 
-1. deine eigene Geräteliste (`known_devices` in der `config.yaml`) und der DHCP-Server des Pi,
+1. Namen, die du in der Clientliste vergeben hast (Stift), dann die Geräteliste in der `config.yaml` (`known_devices`) und der DHCP-Server des Pi,
 2. LLDP (Geräte, die sich dem Switch vorstellen),
 3. **mitgehört am Pi:** Viele Geräte nennen ihren Namen von selbst im Netz. Der Pi liest das in allen VLANs mit, die sein Port tagged führt – er sendet dabei nichts. Hinter dem Namen steht klein, woher er stammt:
    - **Art-Net** – Kurzname eines Art-Net-Geräts (aus seiner Antwort auf die Suche eines Pults, sofern sie als Broadcast kommt),
