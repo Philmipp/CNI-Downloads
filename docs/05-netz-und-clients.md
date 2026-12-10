@@ -64,8 +64,21 @@ Alle Switche mit ihren Verbindungen, die CNI per LLDP erkennt.
 - **Ports:** Mit der Maus auf einen Port zeigen – CNI zeigt Geschwindigkeit, Auslastung, Portname und **was dranhängt**: das angeschlossene Gerät mit IP und VLAN bzw. bei Uplinks den Switch und Port gegenüber. **Klick auf den Port** öffnet die Port-Einstellungen wie in der Switch-Übersicht (Name, VLANs, an/aus, sperren, Live-Traffic). Klick daneben auf die Kachel zeigt wie bisher die Übersicht des Switches.
 - **Am Handy** stehen die Switche untereinander; die Linien laufen dann in einer Gasse am rechten Rand.
 - **Finden:** Gerät, IP, MAC, Switch oder Raum eintippen – CNI zeigt, an welchem Switch und Port es hängt.
-- **Räume bearbeiten:** Räume anlegen (z. B. FOH-Platz, Bühne links) und Switche zuordnen. Name tippen, **Enter** – das Feld bleibt aktiv, du kannst gleich den nächsten Raum tippen. Die Räume gelten auch für die Übersicht.
+- **Räume bearbeiten:** Räume anlegen (z. B. FOH-Platz, Bühne links) und Switche zuordnen – siehe unten. Die Räume gelten auch für die Übersicht.
 - **Nachbar** (gestrichelter Rahmen): Switche, die CNI nicht verwaltet, aber per LLDP gefunden hat. CNI liest sie nur mit – so siehst du auch Geräte dahinter.
+
+### Räume bearbeiten und Switche sortieren
+
+**Räume bearbeiten** (rechts neben dem Suchfeld) schaltet die Karte zum Einrichten um. **Fertig** beendet es.
+
+![Räume bearbeiten: zwei Switche ausgewählt](bilder/karte-raeume.png)
+
+- **Raum anlegen:** Name tippen, **Enter** – das Feld bleibt aktiv, du kannst gleich den nächsten tippen. Farbe, Name und Reihenfolge der Räume änderst du in derselben Karte.
+- **Switch ziehen** (mit der Maus): innerhalb eines Raums = **sortieren**, in einen anderen Raum = **zuordnen**. Ein oranger Strich zeigt, wo er landet. Auf **+ Neuer Raum** gezogen, fragt CNI nach dem Namen und legt den Raum an.
+- **Mehrere auf einmal:** mit **Umschalt (Shift)** oder Strg anklicken – oder mit der Maus auf freier Fläche einen **Rahmen aufziehen**. Zieht man einen der ausgewählten, kommen alle mit. Oder in der Leiste über der Karte einen Raum wählen bzw. **+ Neuer Raum**. **Esc** oder ein Klick ins Leere hebt die Auswahl auf.
+- **Am Handy** wird nicht gezogen: Switche antippen (mehrere nacheinander), dann in der Leiste den Raum wählen oder einen neuen anlegen.
+- Die Reihenfolge, die du ziehst, merkt sich CNI – auf der Karte und in der Übersicht. Was du nie gezogen hast, steht wie bisher nach der Verkabelung.
+- Am Switch ändert das alles nichts; es ordnet nur die Anzeige.
 
 ## Clients
 
