@@ -52,7 +52,7 @@ Alle Switche mit ihren Verbindungen, die CNI per LLDP erkennt.
 
 ![Karte mit Verbindungen](bilder/netz-karte.png)
 
-- **Auslastung | Geschwindigkeit | Netz** (oben rechts): Die Ports zeigen die Auslastung (Farbe), die ausgehandelte Geschwindigkeit (10M, 100M, 1G, 2,5G, 10G …) oder ihr Netz. „Geschwindigkeit“ ist praktisch, um Kabel zu finden, die nur mit 100 Mbit laufen.
+- **Auslastung | Geschwindigkeit | Netz** (oben rechts): Die Ports zeigen die Auslastung (Farbe), die ausgehandelte Geschwindigkeit (10M, 100M, 1G, 2,5G, 10G …) oder ihr Netz. „Geschwindigkeit“ ist praktisch, um Kabel zu finden, die nur mit 100 Mbit laufen: Jede Stufe hat ihre Farbe – rot 10M, bernstein 100M, grün 1G, türkis 2,5–5G, violett ab 10G – und die Zahl steht im Port.
 - **Netz:** Jeder Port hat die Farbe seines Netzes – dieselbe wie in der VLAN-Matrix, der Clientliste und auf der Portbelegung (siehe [Farben der Netze](08-projekte.md#farben-der-netze)). Weiß mit dunklem Rand heißt: mehrere Netze auf dem Port (Uplink). Blasse Ports sind gerade getrennt. Darüber steht, welche Farbe welches Netz ist.
 
 ![Karte in der Ansicht „Netz“](bilder/netz-karte-netze.png)
@@ -64,6 +64,7 @@ Alle Switche mit ihren Verbindungen, die CNI per LLDP erkennt.
 - **Ports:** Mit der Maus auf einen Port zeigen – CNI zeigt Geschwindigkeit, Auslastung, Portname und **was dranhängt**: das angeschlossene Gerät mit IP und VLAN bzw. bei Uplinks den Switch und Port gegenüber. **Klick auf den Port** öffnet die Port-Einstellungen wie in der Switch-Übersicht (Name, VLANs, an/aus, sperren, Live-Traffic). Klick daneben auf die Kachel zeigt wie bisher die Übersicht des Switches.
 - **Am Handy** stehen die Switche untereinander; die Linien laufen dann in einer Gasse am rechten Rand.
 - **Finden:** Gerät, IP, MAC, Switch oder Raum eintippen – CNI zeigt, an welchem Switch und Port es hängt.
+- **Räume:** Jeder Raum ist ein farbiges Band über seine Switche, mit dem Namen am Anfang. Die Switche aller Räume stehen dicht nebeneinander; passt ein Raum nicht mehr in die Zeile, geht sein Band in der nächsten weiter (dort steht „↳ Raumname“). So entstehen keine leeren Flächen, wenn ein Raum viele Switche hat und andere nur einen.
 - **Räume bearbeiten:** Räume anlegen (z. B. FOH-Platz, Bühne links) und Switche zuordnen – siehe unten. Die Räume gelten auch für die Übersicht.
 - **Nachbar** (gestrichelter Rahmen): Switche, die CNI nicht verwaltet, aber per LLDP gefunden hat. CNI liest sie nur mit – so siehst du auch Geräte dahinter.
 
