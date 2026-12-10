@@ -100,14 +100,15 @@ Der Rechner mit CNI muss die Switche also im Management-VLAN erreichen können (
 | **Switche** | Ports · IGMP | Alles, was du an den laufenden Switchen einstellst: Port-/VLAN-Matrix, VLAN-Einstellungen, Switch-Funktionen, PTP, Multicast, Config sichern, Switch neu starten |
 | **Clients** | – | Alle Geräte im Netz mit Switch, Port, VLAN, IP, Hersteller |
 | **Projekt** | – | Vorplanung, Switche suchen und Rollen zuweisen, Portbelegung als PDF, Etiketten |
-| **Änderungen** | – | Erscheint, sobald etwas vorgemerkt ist: Befehle prüfen und anwenden |
 | **System** | Allgemein · Switche · DHCP · Standard · Backups · Pi | Darstellung, Updates, Meldungen · Zugangsdaten und Switch-Liste · DHCP-Server · Standard-Configs · Backups · Adresse, WLAN und Uhr des Raspberry Pi (nur dort) |
+
+Dazu kommt die Seite **Änderungen**: Sobald etwas vorgemerkt ist, erscheint unten eine Leiste mit **Prüfen** – dort prüfst du die Befehle und wendest sie an. Einen Reiter hat sie nicht.
 
 Am Handy sitzen diese Bereiche als Leiste mit Zeichen unten, am großen Bildschirm als Reiter oben (umstellbar unter **System → Allgemein → Navigation**).
 
 Jeder Switch erscheint als dunkle **Frontplatte** mit seinem Namen auf einem Beschriftungsband – in der Übersicht, auf der Karte, über der VLAN-Matrix und im Projekt. Farbe bedeutet in CNI immer ein Netz oder einen Zustand.
 
-Oben rechts siehst du immer, wie viele Switche erreichbar sind, und eine Sprechblase mit der Zahl der aktiven Meldungen. Unten erscheint eine Leiste, sobald Änderungen vorgemerkt sind.
+Oben rechts siehst du immer, wie viele Switche erreichbar sind, und eine Sprechblase mit der Zahl der offenen Meldungen (quittierte zählen nicht mit). Unten erscheint eine Leiste, sobald Änderungen vorgemerkt sind.
 
 Hell/Dunkel stellst du unter **System → Allgemein → Anzeige** ein („System“ folgt Windows bzw. Android).
 

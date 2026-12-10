@@ -74,7 +74,7 @@ Oben zeigt CNI, ob das Projekt stimmig ist (z. B. fehlendes Management-VLAN, dop
 
 ### Farben der Netze
 
-Jedes Netz hat eine Farbe – und überall dieselbe: in der VLAN-Matrix, der Clientliste, bei IGMP, auf der Karte (Ansicht „Netz“), in der Planung und auf der Portbelegung (PDF). CNI vergibt sie von selbst. Du kannst jedem Netz aber eine eigene geben, zum Beispiel passend zu euren Kabelfarben.
+Jedes Netz hat eine Farbe – und überall dieselbe: in der VLAN-Matrix, der Clientliste, bei IGMP, auf der Karte (Ansicht „Netz“), in der Planung und auf der Portbelegung (PDF). CNI vergibt sie von selbst – bei vielen Netzen zusätzlich mit einem Muster (gestreift, hohl, halb), damit sich alle unterscheiden. Du kannst jedem Netz aber eine eigene Farbe und ein eigenes Muster geben, zum Beispiel passend zu euren Kabelfarben.
 
 ![Farbe eines Netzes wählen](bilder/projekt-farben.png)
 
@@ -83,7 +83,9 @@ Jedes Netz hat eine Farbe – und überall dieselbe: in der VLAN-Matrix, der Cli
 - im Projekt unter **VLANs**: das **Farbfeld** vor dem Netz antippen,
 - oder unter **Switche → Ports**: den Namen des Netzes antippen, dann **Farbe**.
 
-**+** mischt eine beliebige eigene Farbe, **automatisch** gibt die Wahl wieder an CNI zurück. Am Switch ändert eine Farbe nichts; sie wird auch nicht vorgemerkt.
+**+** mischt eine beliebige eigene Farbe, **automatisch** gibt die Wahl wieder an CNI zurück. Darunter wählst du das **Muster**: voll, gestreift, hohl oder halb – dieselben Muster, die CNI bei den automatischen Farben benutzt. So kannst du zum Beispiel Primary und Secondary dieselbe Farbe geben, einmal voll und einmal gestreift. Tippst du bei einer automatischen Farbe ein Muster an, hält CNI diese Farbe mit dem Muster fest. Das Muster siehst du überall dort, wo auch die automatischen Muster zu sehen sind: am Farbpunkt, auf den Frontplatten, auf der Karte und auf der Portbelegung (dort trägt es auch im Schwarz-Weiß-Druck).
+
+Am Switch ändern Farbe und Muster nichts; sie werden auch nicht vorgemerkt.
 
 **So bleiben Projekt und Switche gleich:**
 

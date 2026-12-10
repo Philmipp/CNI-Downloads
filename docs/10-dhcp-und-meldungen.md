@@ -90,7 +90,13 @@ CNI prüft laufend und meldet:
 - Aufspielen fehlgeschlagen,
 - optional: SSH-Anmeldung schlägt fehl.
 
-Aktive Meldungen zählt die Sprechblase oben rechts; antippen zeigt die Liste. Behebt sich ein Problem (Kabel wieder drin), verschwindet die Meldung von selbst.
+Offene Meldungen zählt die Sprechblase oben rechts; antippen zeigt die Liste. Behebt sich ein Problem (Kabel wieder drin), verschwindet die Meldung von selbst.
+
+**Quittieren:** Hast du dich um eine Meldung gekümmert, der Fehler besteht aber noch (der Switch ist absichtlich aus, das Kabel wird später getauscht), tippe in der Liste auf **Quittieren** – oder auf **Alle quittieren**. Die Meldung zählt dann nicht mehr mit und verschwindet aus dem Show-Monitor. Sie steht weiter unter **Quittiert**, bis der Fehler behoben ist; **Wieder zeigen** holt sie zurück. Gibt es nur noch quittierte Meldungen, bleibt die Sprechblase grau und ohne Zahl stehen.
+
+- Quittiert ist für alle, die auf dieses CNI schauen – am Laptop, am Handy und auf dem Monitor. Die Benachrichtigung in der Android-App verschwindet dabei mit.
+- Tritt derselbe Fehler später **neu** auf, ist das eine neue Meldung.
+- Nach einem Neustart von CNI ist das Quittieren vergessen: Besteht der Fehler dann noch, meldet CNI ihn wieder.
 
 **Einstellen:** **System → Allgemein → Benachrichtigungen** – welche Meldungen du willst, Auslastungs-Schwelle, **Testmeldung senden**.
 

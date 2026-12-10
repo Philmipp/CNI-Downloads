@@ -39,7 +39,7 @@ Für die Show: **Netz → Übersicht → Monitor** (oben rechts). Alles auf eine
 ![Show-Monitor](bilder/monitor.png)
 
 - **Oben:** Gesamtzustand in einem Wort („Alles in Ordnung“, „1 Hinweis“, „2 Störungen“), erreichbare Switche, Clients, Gesamtdurchsatz und die Uhrzeit. Der farbige Rand links wird gelb bzw. rot, wenn etwas ist.
-- **Darunter:** alle aktiven Meldungen mit Text und seit wann.
+- **Darunter:** alle offenen Meldungen mit Text und seit wann. Quittierte Meldungen stehen hier nicht mehr (siehe [Meldungen](10-dhcp-und-meldungen.md#meldungen)).
 - **Eine Kachel pro Switch**, nach Raum und Name sortiert (farbiger Rand = Raum): Durchsatz, höchste Auslastung, Verlauf, Ports als Kästchen (Farbe = Auslastung, Rahmen = Uplink, rot umrandet = Fehler, dunkel = kein Link), PTP beim Netgear. Hat ein Switch ein Problem, ist seine Kachel gelb bzw. rot umrandet und nennt es.
 - **Kachel antippen** springt zu Ports & VLANs dieses Switches.
 - **Vollbild** an/aus mit dem Knopf oder der Taste **F**, **Esc** beendet erst das Vollbild, dann den Monitor. **Hell** schaltet für Tageslicht um.
@@ -95,7 +95,20 @@ Alle Geräte im Netz: CNI führt die MAC-Tabellen aller Switche zusammen.
 
 ![Gerät auf der Karte](bilder/client-auf-karte.png)
 
-**Woher kommen die IP-Adressen?** Aus den ARP-Tabellen der Switche, aus dem DHCP-Server des Pi und aus dem Mithören von ARP am Port des CNI-Rechners. Damit IPs aus den Show-VLANs erscheinen, muss der Port zum CNI-Rechner in diesen VLANs **tagged** sein (eine eigene IP im VLAN braucht der Rechner nicht). Am Windows-Laptop klappt das nur, wenn der Laptop selbst in diesen VLANs hängt.
+**Woher kommen die IP-Adressen?** Aus den ARP-Tabellen der Switche, aus dem DHCP-Server des Pi und aus dem Mithören am Port des CNI-Rechners. Damit IPs aus den Show-VLANs erscheinen, muss der Port zum CNI-Rechner in diesen VLANs **tagged** sein (eine eigene IP im VLAN braucht der Rechner nicht). Am Windows-Laptop klappt das nur, wenn der Laptop selbst in diesen VLANs hängt.
+
+Ein Switch kennt nur IPs aus VLANs, in denen er selbst eine Adresse hat – meist nur das Management-VLAN. Eine „ARP-Liste aller VLANs“ gibt es auf einem Switch wie dem Aruba 2530 deshalb nicht; alle VLANs sieht nur ein Rechner, der sie tagged bekommt (der Pi am Trunk).
+
+**Woher kommen die Namen?** In dieser Reihenfolge:
+
+1. deine eigene Geräteliste (`known_devices` in der `config.yaml`) und der DHCP-Server des Pi,
+2. LLDP (Geräte, die sich dem Switch vorstellen),
+3. **mitgehört am Pi:** Viele Geräte nennen ihren Namen von selbst im Netz. Der Pi liest das in allen VLANs mit, die sein Port tagged führt – er sendet dabei nichts. Hinter dem Namen steht klein, woher er stammt:
+   - **Art-Net** – Kurzname eines Art-Net-Geräts (aus seiner Antwort auf die Suche eines Pults, sofern sie als Broadcast kommt),
+   - **mDNS** – „Name.local“: Dante-Geräte, Apple, Drucker, viele Pulte,
+   - **DHCP** – der Rechnername aus der DHCP-Anfrage, auch wenn ein anderer DHCP-Server antwortet.
+
+Ein Gerät erscheint so erst mit Namen, wenn es sich das nächste Mal meldet – nach dem Start von CNI kann das ein paar Minuten dauern. Geräte mit fester IP, die sich nie vorstellen, bleiben ohne Namen: Die trägst du in die eigene Liste ein. Am Windows-Laptop gibt es das Mithören nicht.
 
 Hängt ein Gerät hinter einem Switch, den CNI nicht verwaltet, steht dort der Nachbar-Switch mit seinem Port bzw. „→ hinter …“.
 

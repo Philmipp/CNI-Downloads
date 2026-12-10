@@ -54,7 +54,7 @@ HP 1810: „bitte in der Weboberfläche umsetzen“ ist kein Fehler – der 1810
 
 ## Clients ohne IP-Adresse
 
-- Der Port zum CNI-Rechner muss in den Show-VLANs **tagged** sein, damit CNI dort ARP mithören kann.
+- Der Port zum CNI-Rechner (Pi) muss in den Show-VLANs **tagged** sein, damit CNI dort mithören kann – IPs und Namen (siehe [Clients](05-netz-und-clients.md#clients)).
 - Am Windows-Laptop sieht CNI IPs nur in VLANs, in denen der Laptop selbst hängt.
 - Geräte, die nichts senden, tauchen erst auf, wenn sie sich melden.
 

@@ -51,7 +51,7 @@ VLAN-Name in der Matrix antippen.
 ![VLAN-Einstellungen](bilder/vlan-einstellungen.png)
 
 - **Name** des VLANs.
-- **Farbe** des Netzes: eine der festen Farben, **+** für eine eigene oder **automatisch**. Sie gilt sofort und in allen Ansichten (Matrix, Clients, IGMP, Karte, Projekt, Portbelegung) und für alle Switche – am Switch selbst ändert sie nichts (siehe [Farben der Netze](08-projekte.md#farben-der-netze)).
+- **Farbe** des Netzes: eine der festen Farben, **+** für eine eigene oder **automatisch**; darunter das **Muster** (voll, gestreift, hohl, halb). Sie gilt sofort und in allen Ansichten (Matrix, Clients, IGMP, Karte, Projekt, Portbelegung) und für alle Switche – am Switch selbst ändert sie nichts (siehe [Farben der Netze](08-projekte.md#farben-der-netze)).
 - **Ports per Eingabe setzen:** untagged, tagged oder entfernen, mit Bereichen wie `1-8,12`. Schneller als die Matrix bei vielen Ports.
 - **Auf allen Uplinks taggen:** legt das VLAN auf alle erkannten Uplinks.
 - **IGMP-Snooping** und **IGMP-Querier** (siehe [Kapitel 7](07-igmp-ptp-funktionen.md)).
@@ -79,7 +79,7 @@ Portnummer antippen (in der Matrix, unter **Anschlüsse** oder in der Übersicht
 
 ## Änderungen prüfen und anwenden
 
-Sobald etwas vorgemerkt ist, erscheint unten die Leiste „… Switche mit offenen Änderungen“ und oben der Reiter **Änderungen**. **Prüfen** öffnet ihn.
+Sobald etwas vorgemerkt ist, erscheint unten die Leiste „… Switche mit offenen Änderungen“. **Prüfen** öffnet die Seite **Änderungen**. Einen eigenen Reiter hat sie nicht – die Leiste ist auf jeder Seite da, solange etwas offen ist. **Zurück** bringt dich wieder dorthin, wo du warst.
 
 ![Änderungen mit Befehlsvorschau](bilder/aenderungen.png)
 
