@@ -93,6 +93,8 @@ CNI prüft laufend und meldet:
 
 Offene Meldungen zählt die Sprechblase oben rechts; antippen zeigt die Liste. Behebt sich ein Problem (Kabel wieder drin), verschwindet die Meldung von selbst.
 
+**Zur Fehlerstelle:** Meldung antippen – CNI springt dorthin, wo du etwas tun kannst: zum Switch unter **Switche → Ports** (bei einer Meldung zu einem Port öffnet sich gleich dessen Fenster), bei „nicht erreichbar“ und SSH nach **System → Switche**, bei IGMP zur IGMP-Seite.
+
 **Quittieren:** Hast du dich um eine Meldung gekümmert, der Fehler besteht aber noch (der Switch ist absichtlich aus, das Kabel wird später getauscht), tippe in der Liste auf **Quittieren** – oder auf **Alle quittieren**. Die Meldung zählt dann nicht mehr mit und verschwindet aus dem Show-Monitor. Sie steht weiter unter **Quittiert**, bis der Fehler behoben ist; **Wieder zeigen** holt sie zurück. Gibt es nur noch quittierte Meldungen, bleibt die Sprechblase grau und ohne Zahl stehen.
 
 - Quittiert ist für alle, die auf dieses CNI schauen – am Laptop, am Handy und auf dem Monitor. Die Benachrichtigung in der Android-App verschwindet dabei mit.
