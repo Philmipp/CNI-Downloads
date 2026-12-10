@@ -11,6 +11,7 @@ Läuft CNI auf einem Raspberry Pi, stellst du unter **System → Pi** ein, was s
 **Netzwerk-Port** – der Anschluss ins Management-VLAN:
 
 - **Automatisch (DHCP)** oder **Feste Adresse** mit Netzmaske, z. B. `10.10.1.250/23`. Gateway und DNS-Server nur eintragen, wenn der Pi über diesen Anschluss ins Internet soll – im Management-VLAN braucht er beides nicht.
+- **Beides** – feste Adresse und zusätzlich DHCP: Der Pi hat an diesem Anschluss immer seine feste Adresse (für das Show-Netz) und holt sich eine zweite per DHCP, sobald im Netz ein DHCP-Server antwortet. Praktisch für Updates: Kabel an ein Netz mit Internet stecken, aktualisieren, zurückstecken – ohne etwas umzustellen. Gateway und DNS-Server kommen dann vom DHCP-Server. Solange kein DHCP-Server da ist, steht am Anschluss „verbunden · sucht DHCP“; das ist in Ordnung.
 - Steckt kein Kabel, zeigt CNI, was gespeichert ist. Es gilt, sobald eines steckt.
 
 **Eigenes WLAN** – damit erreichst du CNI vom Handy oder Laptop ohne Kabel:
