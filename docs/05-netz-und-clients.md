@@ -119,12 +119,17 @@ Die Aufnahme schreibt über Stunden oder Tage mit, **welche Ports Link haben** u
 
 ![Auswertung einer Aufnahme](bilder/aufnahme.png)
 
-- **Kennzahlen:** Dauer, Ports mit Link, Link-Abbrüche und die höchste Auslastung.
+- **Kennzahlen:** Dauer, Ports mit Link, Link-Abbrüche, die höchste Auslastung und die Datenmenge, die Geräte ins Netz geschickt haben.
+- **Gesamtdurchsatz:** eine Zeile für das ganze **Netzwerk** und eine je **Switch** – mit Datenmenge, Mittel und Spitze; Zeile antippen zeigt den Verlauf als Diagramm. **↓** ist, was an den Ports ankommt, **↑**, was sie abgeben.
+  - *Netzwerk* zählt nur Ports, an denen Geräte hängen. Verbindungen zwischen Switchen zählen nicht mit, sonst wäre alles doppelt. Gibt das Netz mehr ab, als ankommt, ist das Verkehr an viele zugleich (Multicast, Broadcast).
+  - *Switch* zählt alle seine Ports – also auch, was er nur weiterreicht. Gebündelte Ports (Trk1) zählen dabei nicht zusätzlich zu ihren einzelnen Ports.
+  - Welche Ports zu anderen Switchen führen, erkennt CNI wie auf der Karte (über LLDP und viele Geräte dahinter). Wird ein Uplink nicht erkannt, zählt er fürs Netzwerk fälschlich mit.
 - **Zeitstrahl:** jede Zeile ein Port, von links (Anfang) nach rechts (Ende). Je dunkler das Blau, desto höher die Auslastung (im dunklen Design: je heller). Ein **roter Strich** heißt kein Link, **Punkte** heißen keine Daten (Switch nicht erreichbar oder CNI lief nicht). Mit der Maus zeigen oder antippen nennt Zeit und Wert. Hinter dem Portnamen steht, wie oft der Link weg war.
-- **Port-Verlauf:** Zeile, Ereignis oder Tabellenzeile antippen zeigt den Durchsatz dieses Ports über die ganze Aufnahme – mit Link-Zeit, Abbrüchen, Mittel und Spitze.
+- **Port-Verlauf:** Zeile, Ereignis oder Tabellenzeile antippen zeigt den Durchsatz dieses Ports über die ganze Aufnahme – mit Link-Zeit, Abbrüchen, Datenmenge, Mittel und Spitze.
 - **Ereignisse:** jeder Link-Wechsel mit Uhrzeit, und wie lange der Link weg war. Auch: Switch nicht erreichbar / wieder da.
-- **Ports:** Tabelle aller Ports, Auffälliges zuerst.
-- **CSV Verlauf** und **CSV Ereignisse** laden die Aufnahme als Tabelle für Excel herunter. Der **Stift ✎** benennt sie um, **Löschen** entfernt sie.
+- **Ports:** Tabelle aller Ports mit Datenmenge, Mittel und Spitze, Auffälliges zuerst.
+- **PDF-Bericht** speichert die Auswertung als PDF zum Ablegen oder Weitergeben: Kennzahlen, Gesamtdurchsatz mit dem Verlauf des Netzes, Zeitstrahl aller Ports, Ereignisse und die Ports-Tabelle. Den Bericht gibt es auch von einer Aufnahme, die noch läuft – er zeigt dann den Stand bis jetzt.
+- **CSV Summen** (je Port, Switch und Netzwerk), **CSV Verlauf** und **CSV Ereignisse** laden die Aufnahme als Tabelle für Excel herunter. Der **Stift ✎** benennt sie um, **Löschen** entfernt sie.
 
 Gut zu wissen: War ein Switch nicht erreichbar, zählt das nicht als Link-Abbruch seiner Ports – für diese Zeit gibt es einfach keine Daten. Bei sehr langen Aufnahmen dauert das Auswerten auf dem Pi einige Sekunden.
 
