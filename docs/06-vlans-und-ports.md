@@ -116,6 +116,7 @@ Unter der Matrix bzw. unter **Anschlüsse** (**Switche → Ports**, ganz unten) 
 | **Config sichern** | Legt die laufende Config als Backup ab (zu finden unter **System → Backups**). |
 | **Config ansehen** | Zeigt die laufende Config, wie CNI sie zuletzt gelesen hat. |
 | **Identifizieren** | Die Locator-LED vorn am Switch blinkt 5 Minuten – so findest du ihn im Rack. **Blinkt – aus** schaltet sie vorher ab. Ändert keine Einstellung. Nur Aruba; dort blinkt die eine Locator-LED, nicht alle Port-LEDs. |
+| **Umbenennen** | Gibt dem Switch in CNI einen anderen Namen – siehe [Einen Switch benennen](#einen-switch-benennen). |
 | **Weboberfläche** | Öffnet die eigene Weboberfläche des Switches. |
 | **Neu starten** | Startet den Switch neu – erst nach einer Rückfrage. Alles, was an ihm hängt, ist ein bis zwei Minuten getrennt; auch Switche, die nur über ihn erreichbar sind. |
 
@@ -123,6 +124,21 @@ Unter der Matrix bzw. unter **Anschlüsse** (**Switche → Ports**, ganz unten) 
 - Fragt der Switch beim Neustart, ob er die laufende Einstellung vorher speichern soll, antwortet CNI mit Ja. CNI speichert nach jedem Anwenden ohnehin.
 - Der Neustart steht danach im Verlauf unter **System → Backups**.
 - Auf die Standard-Config zurücksetzen: siehe [Standard-Configs](09-standard-configs.md).
+
+## Einen Switch benennen
+
+Gefundene Switche heißen in CNI erst einmal so, wie sie sich selbst melden – oft alle gleich nach dem Modell – oder nach ihrer IP. Einen eigenen Namen (z. B. `FOH`, `Buehne-links`) vergibst du direkt, ohne Projekt:
+
+- in **Switche → Ports**: der **Stift ✎** neben dem Namen oder unten **Umbenennen**,
+- auf der **Karte**: Switch antippen, im Fenster der **Stift ✎** neben dem Namen.
+
+![Einen Switch benennen](bilder/switch-benennen.png)
+
+- **Der Name gilt sofort in CNI** – in allen Ansichten und für alle, die dieses CNI benutzen. Am Switch ändert sich dadurch nichts. Raum, gesperrte Ports, Zugangsdaten, Backups, offene Meldungen und vorgemerkte Änderungen bleiben beim Switch.
+- **Auch am Switch selbst als Hostname eintragen** (Häkchen, vorgewählt): Der Hostname wird nur **vorgemerkt**. Er steht unten in der Leiste bei den Änderungen und kommt wie alles erst nach der Vorschau auf den Switch. Ohne Häkchen heißt der Switch nur in CNI so.
+- Für den Hostnamen am besten ohne Umlaute und Leerzeichen – das nimmt nicht jeder Switch. Höchstens 32 Zeichen; zwei Switche können nicht gleich heißen.
+- Arbeitest du mit einem [Projekt](08-projekte.md), kommt der Name von der Rolle. Benenne dann die Rolle im Projekt um – sonst gilt sie dort als nicht zugewiesen.
+- Während gerade Änderungen übertragen werden, geht Umbenennen nicht.
 
 ## Einen neuen Switch einrichten wie einen vorhandenen
 

@@ -58,6 +58,7 @@ Programmiert wurde CNI mit Hilfe einer KI (Claude von Anthropic): Der Techniker 
 - **Zurücksetzen:** Switche nach der Produktion auf eure Standard-Config bringen – IPs und Hostname bleiben erhalten.
 - **Backups:** Vor jeder Änderung sichert CNI die laufende Config des Switches.
 - **CNI sichern:** Projekte, Standard-Configs, Einstellungen und Switch-Liste in einer Datei – für den Ersatz-Pi (ohne Passwörter).
+- **Aufnahme:** über Stunden oder Tage mitschreiben, welche Ports Link haben und wie voll sie sind – mit Zeitstrahl, Link-Abbrüchen und CSV für Excel
 - **Raspberry Pi einstellen:** Adresse des Netzwerk-Ports, eigenes WLAN, zweites Netz über USB-Netzwerkadapter oder ein vorhandenes WLAN, Uhrzeit und Neustart in der Oberfläche statt auf der Kommandozeile ([Kapitel 10](10-dhcp-und-meldungen.md#einstellungen-des-raspberry-pi)).
 
 ## Wo CNI läuft

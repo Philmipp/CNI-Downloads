@@ -84,6 +84,7 @@ Alle Switche mit ihren Verbindungen, die CNI per LLDP erkennt.
 - **Linien führen um die Switche herum,** nie durch sie hindurch, und jede bekommt nach Möglichkeit ihre eigene Spur. Kreuzen sich zwei Linien, laufen sie möglichst gerade durch – Knicke an Kreuzungen vermeidet CNI, damit nichts wie eine Abzweigung aussieht.
 - **Hervorheben:** Mit der Maus auf eine Linie, ihre Beschriftung oder einen verbundenen Port zeigen – dann treten diese Linie und die beiden Ports hervor, alles andere wird blass. Antippen bzw. Klicken zeigt Ports, Geschwindigkeit und Datenrate als Meldung.
 - **Ports:** Mit der Maus auf einen Port zeigen – CNI zeigt Geschwindigkeit, Auslastung, Portname und **was dranhängt**: das angeschlossene Gerät mit IP und VLAN bzw. bei Uplinks den Switch und Port gegenüber. **Klick auf den Port** öffnet die Port-Einstellungen wie in der Switch-Übersicht (Name, VLANs, an/aus, sperren, Live-Traffic). Klick daneben auf die Kachel zeigt wie bisher die Übersicht des Switches.
+- **Switch antippen** öffnet ein Fenster mit Raum, Verbindungen und angeschlossenen Geräten. Der **Stift ✎** neben dem Namen [benennt den Switch um](06-vlans-und-ports.md#einen-switch-benennen).
 - **Am Handy** stehen die Switche untereinander; die Linien laufen dann in einer Gasse am rechten Rand.
 - **Finden:** Gerät, IP, MAC, Switch oder Raum eintippen – CNI zeigt, an welchem Switch und Port es hängt.
 - **Räume:** Jeder Raum ist ein farbiges Band über seine Switche, mit dem Namen am Anfang. Die Switche aller Räume stehen dicht nebeneinander; passt ein Raum nicht mehr in die Zeile, geht sein Band in der nächsten weiter (dort steht „↳ Raumname“). So entstehen keine leeren Flächen, wenn ein Raum viele Switche hat und andere nur einen.
@@ -102,6 +103,30 @@ Alle Switche mit ihren Verbindungen, die CNI per LLDP erkennt.
 - **Am Handy** wird nicht gezogen: Switche antippen (mehrere nacheinander), dann in der Leiste den Raum wählen oder einen neuen anlegen.
 - Die Reihenfolge, die du ziehst, merkt sich CNI – auf der Karte und in der Übersicht. Was du nie gezogen hast, steht wie bisher nach der Verkabelung.
 - Am Switch ändert das alles nichts; es ordnet nur die Anzeige.
+
+## Netz → Aufnahme
+
+Die Aufnahme schreibt über Stunden oder Tage mit, **welche Ports Link haben** und **wie viel über sie läuft** – zum Beispiel über eine Probe oder eine ganze Show. Danach siehst du, wo ein Link weg war und wie voll die Leitungen wurden.
+
+**Starten:** **Netz → Aufnahme**, auf Wunsch einen Namen eintragen, **Aufnahme starten**. Solange sie läuft, zeigt ein roter Punkt oben im Kopf das auf jeder Seite; antippen führt zur Aufnahme. **Aufnahme beenden** hört auf – die Aufnahme bleibt unter **Frühere Aufnahmen**.
+
+- Die Aufnahme läuft auf dem Gerät, auf dem CNI läuft (Pi oder PC) – auch wenn kein Browser offen ist – und geht nach einem Neustart weiter. Die Zeit dazwischen fehlt dann und steht als „keine Daten“ in der Auswertung.
+- Sie liest nur und ändert nichts an den Switchen.
+- Jeder Link-Wechsel wird sofort festgehalten, der Durchsatz je Port alle 30 Sekunden als Mittel und Spitze.
+- Eine vergessene Aufnahme endet von selbst nach 14 Tagen oder 200 MB. Ein Tag mit rund 90 aktiven Ports braucht etwa 10 MB.
+
+**Ansehen** (auch während sie läuft):
+
+![Auswertung einer Aufnahme](bilder/aufnahme.png)
+
+- **Kennzahlen:** Dauer, Ports mit Link, Link-Abbrüche und die höchste Auslastung.
+- **Zeitstrahl:** jede Zeile ein Port, von links (Anfang) nach rechts (Ende). Je dunkler das Blau, desto höher die Auslastung (im dunklen Design: je heller). Ein **roter Strich** heißt kein Link, **Punkte** heißen keine Daten (Switch nicht erreichbar oder CNI lief nicht). Mit der Maus zeigen oder antippen nennt Zeit und Wert. Hinter dem Portnamen steht, wie oft der Link weg war.
+- **Port-Verlauf:** Zeile, Ereignis oder Tabellenzeile antippen zeigt den Durchsatz dieses Ports über die ganze Aufnahme – mit Link-Zeit, Abbrüchen, Mittel und Spitze.
+- **Ereignisse:** jeder Link-Wechsel mit Uhrzeit, und wie lange der Link weg war. Auch: Switch nicht erreichbar / wieder da.
+- **Ports:** Tabelle aller Ports, Auffälliges zuerst.
+- **CSV Verlauf** und **CSV Ereignisse** laden die Aufnahme als Tabelle für Excel herunter. Der **Stift ✎** benennt sie um, **Löschen** entfernt sie.
+
+Gut zu wissen: War ein Switch nicht erreichbar, zählt das nicht als Link-Abbruch seiner Ports – für diese Zeit gibt es einfach keine Daten. Bei sehr langen Aufnahmen dauert das Auswerten auf dem Pi einige Sekunden.
 
 ## Clients
 
