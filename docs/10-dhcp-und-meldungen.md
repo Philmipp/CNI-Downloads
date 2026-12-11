@@ -4,9 +4,11 @@
 
 ## Einstellungen des Raspberry Pi
 
-Läuft CNI auf einem Raspberry Pi, stellst du unter **System → Pi** ein, was sonst nur auf der Kommandozeile geht: die Adresse des Netzwerk-Ports, das eigene WLAN und die Uhrzeit. Dort fährst du den Pi auch sauber herunter. Unter Windows gibt es die Seite nicht; in der Demo steht dort ein simulierter Pi zum Ausprobieren.
+Läuft CNI auf einem Raspberry Pi, stellst du unter **System → Pi** ein, was sonst nur auf der Kommandozeile geht: die Adresse jedes Netzwerk-Anschlusses, das WLAN und die Uhrzeit. Dort fährst du den Pi auch sauber herunter. Unter Windows gibt es die Seite nicht; in der Demo steht dort ein simulierter Pi zum Ausprobieren.
 
 ![System → Pi](bilder/system-pi.png)
+
+Ganz oben steht **So erreichst du CNI**: jeder Anschluss des Pi mit dem Netz, in dem er steckt, und der Adresse, unter der du CNI dort öffnest. „du bist hier“ markiert den Anschluss, über den du gerade verbunden bist.
 
 **Netzwerk-Port** – der Anschluss ins Management-VLAN:
 
@@ -14,14 +16,38 @@ Läuft CNI auf einem Raspberry Pi, stellst du unter **System → Pi** ein, was s
 - **Beides** – feste Adresse und zusätzlich DHCP: Der Pi hat an diesem Anschluss immer seine feste Adresse (für das Show-Netz) und holt sich eine zweite per DHCP, sobald im Netz ein DHCP-Server antwortet. Praktisch für Updates: Kabel an ein Netz mit Internet stecken, aktualisieren, zurückstecken – ohne etwas umzustellen. Gateway und DNS-Server kommen dann vom DHCP-Server. Solange kein DHCP-Server da ist, steht am Anschluss „verbunden · sucht DHCP“; das ist in Ordnung.
 - Steckt kein Kabel, zeigt CNI, was gespeichert ist. Es gilt, sobald eines steckt.
 
-**Eigenes WLAN** – damit erreichst du CNI vom Handy oder Laptop ohne Kabel:
+**WLAN** – die Karte hat zwei Seiten: **Eigenes WLAN** (der Pi spannt selbst eines auf) und **Vorhandenes WLAN** (der Pi tritt einem bei, siehe [nächster Abschnitt](#den-pi-aus-einem-zweiten-netz-bedienen)). Ein Funkmodul kann immer nur eines von beiden.
+
+Eigenes WLAN – damit erreichst du CNI vom Handy oder Laptop ohne Kabel:
 
 - Name, Passwort (mindestens 8 Zeichen), Frequenz und Kanal. 2,4 GHz reicht weiter, 5 GHz ist meist weniger gestört (geht nur, wenn am Pi das WLAN-Land eingestellt ist).
 - Der Haken **WLAN eingeschaltet** schaltet es aus und wieder an.
 - Über den Feldern steht die Adresse, unter der CNI in diesem WLAN erreichbar ist.
 - Das Passwort zeigt CNI nie wieder an; ein leeres Feld heißt „unverändert“.
 
-Steckst du später einen USB-Netzwerkadapter oder eine zweite WLAN-Karte an, erscheint dafür von selbst eine weitere Karte. Die VLAN-Anschlüsse des DHCP-Servers stehen zur Ansicht dabei.
+Die VLAN-Anschlüsse des DHCP-Servers stehen zur Ansicht dabei.
+
+### Den Pi aus einem zweiten Netz bedienen
+
+Der eingebaute Netzwerk-Port steckt im Management-Netz der Switche – und du willst CNI vom Büro-, Regie- oder Hausnetz aus bedienen (oder dem Pi für Updates Internet geben)? Dafür bekommt der Pi einen zweiten Anschluss in dieses Netz. Es gibt zwei Wege:
+
+**USB-Netzwerkadapter:** Adapter in den Pi stecken, Kabel ins zweite Netz. Unter **System → Pi** erscheint von selbst eine Karte **USB-Netzwerkadapter**. Dort stellst du die Adresse genauso ein wie am eingebauten Port – meist passt **Automatisch (DHCP)**. Die Adresse, die er bekommen hat, steht oben bei „So erreichst du CNI“.
+
+**Vorhandenes WLAN:** In der Karte **WLAN** auf **Vorhandenes WLAN** umschalten, **WLANs suchen**, das WLAN antippen, Passwort eintragen, **Verbinden**.
+
+![Der Pi tritt einem vorhandenen WLAN bei](bilder/pi-wlan.png)
+
+- Das eigene WLAN des Pi geht dafür aus. Klappt die Verbindung nicht (falsches Passwort, außer Reichweite), läuft es sofort wieder.
+- Wie jede Netzwerk-Änderung gilt der Wechsel erst [auf Probe](#erst-auf-probe-dann-behalten). **Am einfachsten machst du ihn über das Netzwerkkabel** – dann bleibst du verbunden und drückst einfach **Behalten**. Bist du dabei über das eigene WLAN des Pi verbunden, verlierst du die Verbindung und musst ihn im anderen WLAN wiederfinden (App: „Im Netz suchen“); schaffst du das nicht in drei Minuten, ist das eigene WLAN wieder da.
+- Findet die Suche dein WLAN nicht, trag den Namen von Hand ein – solange das eigene WLAN läuft, sieht der Pi oft nicht alle. Versteckte WLANs und WLANs mit Benutzername und Passwort (Firmen-WLAN, „802.1X“) kann CNI nicht einrichten.
+- Der Pi merkt sich das WLAN. Ist es beim Einschalten nicht in Reichweite, soll er wieder sein eigenes aufmachen – so bleibt er auch unterwegs erreichbar.
+- **Zurück:** auf **Eigenes WLAN** umschalten und **Übernehmen**. Der Pi verlässt das andere WLAN und verbindet sich danach auch nicht mehr von selbst damit.
+
+Worauf du achten musst:
+
+- **Die beiden Netze brauchen verschiedene Adressbereiche.** Haben Management-Netz und zweites Netz denselben (z. B. beide `192.168.1.x`), weiß der Pi nicht, über welchen Anschluss er ein Gerät erreicht – Switche erscheinen dann als „nicht erreichbar“. CNI warnt oben auf der Seite, wenn das so ist.
+- **Im zweiten Netz kann jeder CNI öffnen**, der dort die Adresse kennt. Setz ein [Passwort für die Oberfläche](#passwort-für-die-oberfläche) – CNI erinnert daran, sobald der Pi in mehreren Netzen steckt und keines gesetzt ist.
+- Der Pi leitet von sich aus nichts zwischen den beiden Netzen weiter: Aus dem zweiten Netz bedienst du CNI, die Switche selbst erreichst du von dort nicht. Eine Firewall ist er aber nicht.
 
 ### Erst auf Probe, dann behalten
 
@@ -33,6 +59,7 @@ Eine falsche Adresse oder ein vertipptes WLAN-Passwort – und der Pi wäre nich
 - **Zurücknehmen** stellt sofort die alte wieder her.
 - Drückst du nichts – etwa weil du nicht mehr drankommst –, stellt der Pi nach drei Minuten von selbst die alte Einstellung wieder her. Auch dann, wenn er zwischendurch neu startet.
 - Änderst du den Anschluss, über den du gerade verbunden bist (dort steht „du bist hier verbunden“), sagt CNI vorher, wo es danach zu finden ist, und wechselt von selbst zur neuen Adresse, sobald der Pi dort antwortet. Beim WLAN heißt das: mit dem neuen Namen und Passwort neu verbinden.
+- Beim Wechsel zwischen eigenem und vorhandenem WLAN kommt ohne „Behalten“ das WLAN zurück, das vorher lief.
 
 ### Uhrzeit und Ausschalten
 

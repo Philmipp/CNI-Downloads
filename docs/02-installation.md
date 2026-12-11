@@ -71,7 +71,7 @@ Danach:
 - Einstellungen: `/opt/cni/config.yaml` – nach Änderungen `sudo systemctl restart cni`
 - Protokoll ansehen: `journalctl -u cni -f`
 - Daten (Projekte, Backups, Standard-Configs): `/opt/cni/data/`
-- Adresse, eigenes WLAN und Uhrzeit des Pi: in CNI unter **System → Pi** (siehe [Einstellungen des Raspberry Pi](10-dhcp-und-meldungen.md#einstellungen-des-raspberry-pi))
+- Adresse, WLAN, ein zweites Netz und die Uhrzeit des Pi: in CNI unter **System → Pi** (siehe [Einstellungen des Raspberry Pi](10-dhcp-und-meldungen.md#einstellungen-des-raspberry-pi))
 
 **Passwort für die Oberfläche setzen** (empfohlen, sobald der Pi in einem Show-VLAN oder über sein eigenes WLAN erreichbar ist): in CNI unter **System → Allgemein → Zugang zur Oberfläche** (siehe [Passwort für die Oberfläche](10-dhcp-und-meldungen.md#passwort-für-die-oberfläche)). Benutzername ist `admin`.
 
