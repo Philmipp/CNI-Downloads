@@ -133,4 +133,13 @@ Was das für dich heißt:
 - Neues nicht zum ersten Mal während einer Show ausprobieren.
 - Wenn etwas nicht stimmt: Meldung, Befehlsvorschau und Versionsnummer weitergeben (siehe [Fehlersuche](11-fehlersuche.md)).
 
+## Lizenzen
+
+CNI benutzt fremde Bausteine, die frei verwendet werden dürfen – zum Beispiel FastAPI und uvicorn für die Oberfläche, pysnmp und netmiko/paramiko für die Verbindung zu den Switchen, die Schriften DM Sans und DM Mono. Ihre Lizenzen und Lizenztexte stehen im Programm:
+
+- **Windows und Raspberry Pi:** **System → Allgemein → Lizenzen**. Beim installierten Windows-Programm zusätzlich als `Lizenzen.txt` im Programmordner.
+- **Android-App:** auf der Startseite ganz unten, **Lizenzen**.
+
+Zwei Bausteine stehen unter der LGPL (paramiko und scp, für SSH). Sie stecken unverändert und als lesbarer Quelltext im Programm; wo es ihren Quelltext gibt, steht in der Lizenzliste. Die Herstellernamen zu MAC-Adressen kommen aus der öffentlichen Liste der IEEE.
+
 Weiter: [2. Installation und Updates →](02-installation.md)

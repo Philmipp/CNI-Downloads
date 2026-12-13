@@ -27,7 +27,7 @@ Gedacht ist es für Leute, die Veranstaltungstechnik machen, nicht für Netzwerk
 
 | | Kapitel | Worum es geht |
 |---|---|---|
-| 1 | [Überblick](01-ueberblick.md) | Woher CNI kommt, wofür es gedacht ist, was es kann, welche Switche, Aufbau der Oberfläche, was schon erprobt ist |
+| 1 | [Überblick](01-ueberblick.md) | Woher CNI kommt, wofür es gedacht ist, was es kann, welche Switche, Aufbau der Oberfläche, was schon erprobt ist, Lizenzen |
 | 2 | [Installation und Updates](02-installation.md) | Windows, Android-App, Raspberry Pi, mit dem Windows-Programm einen Pi bedienen, Updates |
 | 3 | [Switche vorbereiten](03-switches-vorbereiten.md) | Grundkonfiguration für Aruba, Netgear, TP-Link, HP 1810 |
 | 4 | [Erste Schritte](04-erste-schritte.md) | Demo, Zugangsdaten, Switche hinzufügen und entfernen (neuer Job), Verbindungstest, Anzeige einstellen |

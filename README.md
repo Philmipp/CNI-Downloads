@@ -31,3 +31,5 @@ tar xzf cni-pi.tar.gz && sudo bash cni-pi/install.sh
 ```
 
 Mehr dazu im [Handbuch, Kapitel Installation](docs/02-installation.md).
+
+**Lizenzen:** CNI nutzt fremde Bausteine unter freien Lizenzen (MIT, BSD, Apache 2.0, LGPL, SIL OFL). Welche das sind und ihre Lizenztexte: im Programm unter System → Allgemein → Lizenzen und im [Handbuch, Kapitel Überblick](docs/01-ueberblick.md#lizenzen).
