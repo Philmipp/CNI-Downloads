@@ -38,6 +38,7 @@ Pro Rolle:
 - **Modell** – bestimmt die Portanzahl (Aruba 2530, Netgear M4250 (GSM4212P, M4250-26G4XF-PoE+), Netgear M4350-24F4V, TP-Link TL-SX3206HPP, HP 1810 …).
 - **Raum** – der Switch landet beim Zuweisen in diesem Raum.
 - **Geschützte Ports** – z. B. Uplinks und der Port zum CNI-Rechner; dort bleibt das Management-VLAN immer.
+- **Core-Switch** – Haken setzen für den zentralen Switch, an dem alle anderen hängen: Jeder Port führt dann alle Netze des Projekts, das Management-VLAN untagged, alle anderen tagged. CNI hält das selbst aktuell, auch für Netze, die du später anlegst. Portnamen trägst du weiter ein; gesperrte Ports bleiben, wie sie sind. In der Rollenliste steht „Core“ dahinter.
 
 Über den Einstellungen der Rolle steht sie als **Frontplatte**: jeder Port in der Farbe seines geplanten Netzes (weiß = mehrere Netze, leer = nicht verwaltet). Port antippen öffnet seine Einstellungen. Hat schon ein Switch diese Rolle, steht rechts in der Kopfzeile **zum Switch ›** – antippen öffnet diesen Switch unter **Switche → Ports**.
 
@@ -56,6 +57,7 @@ So reicht später ein Satz an die Kollegen: „Schau auf die Liste – du hast d
 
 ![VLAN-Matrix einer Rolle](bilder/projekt-matrix.png)
 
+- Steckt ein Port am Switch in einem Bündel (Trk1 …), gilt seine Einstellung dem ganzen Bündel – maßgeblich ist der erste Port des Bündels.
 - **Matrix** – wie unter [VLANs und Ports](06-vlans-und-ports.md): antippen, Rechtsklick, ziehen, lange drücken. Schraffierte Ports sind **nicht verwaltet** und bleiben am Switch, wie sie sind.
 - **Schnelleingabe** – z. B. Ports `1-8` → „untagged in“ → `10 sACN` → **Setzen**.
 - **Q an/aus** unter dem VLAN-Namen – diese Rolle ist in dem VLAN der IGMP-Querier.
