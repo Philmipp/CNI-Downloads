@@ -85,7 +85,7 @@ Alle Plattformen haben dieselbe Versionsnummer, z. B. **1.43**. Deine aktuelle V
 |---|---|
 | **Windows** | CNI schaut beim Start nach (ohne Internet passiert nichts). Gibt es eine neue Version: Hinweis oben, dann **System → Allgemein → Programm → Jetzt aktualisieren**. CNI lädt den Installer, prüft ihn, schließt sich, aktualisiert und startet neu. Von Hand: Menü **CNI → Nach Updates suchen**. |
 | **Raspberry Pi** | Schaut beim Start und alle 6 Stunden nach. **System → Allgemein → Programm → Jetzt aktualisieren** – dauert etwa eine Minute, die Oberfläche lädt sich danach selbst neu. Die Switche laufen dabei ungestört weiter. Ohne Internet am Einsatzort: Pi kurz ins Internet bringen, aktualisieren, zurück. |
-| **Android** | Die Startseite der App zeigt „Neue App-Version verfügbar → Herunterladen“. Einfach drüber installieren. |
+| **Android** | Die App schaut beim Start nach und lädt eine neue Version gleich im Hintergrund (auch im Show-WLAN ohne Internet, solange mobile Daten an sind). Auf der Startseite steht dann „Neue App-Version … ist bereit → **Installieren**“. Beim ersten Mal fragt Android einmalig, ob CNI Apps installieren darf (**Apps aus dieser Quelle zulassen**, danach zurück und nochmal tippen), und lässt das Update bestätigen. Ab Android 12 laufen weitere Updates danach ohne Nachfrage: Die App schließt sich kurz und ist danach aktualisiert. |
 
 Einstellungen, Projekte, Backups und vorgemerkte Änderungen bleiben bei jedem Update erhalten.
 
