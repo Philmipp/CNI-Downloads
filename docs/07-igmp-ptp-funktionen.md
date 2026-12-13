@@ -29,6 +29,8 @@ IGMP stellt CNI bisher nur bei **Aruba**-Switchen ein. Bei Netgear, TP-Link und 
 
 Der Netgear M4250 kann PTP als **End-to-End Transparent Clock** (PTPv2): Er rechnet die Zeit, die ein PTP-Paket im Switch verbringt, in das Paket ein. Ab Werk ist das an.
 
+Beim M4350 nutzt CNI dieselben Befehle. Ob der M4350 sie genauso annimmt, ist an einem echten Gerät noch nicht geprüft.
+
 **Anzeigen:** Auf der Switch-Karte unter **Netz** steht „PTP an“, „PTP an · n Ports aus“ oder „PTP aus“.
 
 **Einstellen:** **Switche → Ports**, den Netgear wählen, Karte **PTP · Transparent Clock**:

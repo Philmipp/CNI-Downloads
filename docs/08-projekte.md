@@ -35,7 +35,7 @@ Ab da arbeitest du wie mit jedem Projekt: Ports in den Rollen ändern, anwenden,
 Pro Rolle:
 
 - **Name** – wird auf Wunsch als Hostname auf den Switch geschrieben.
-- **Modell** – bestimmt die Portanzahl (Aruba 2530, Netgear AV-Line M4250 GSM4212P, TP-Link TL-SX3206HPP, HP 1810 …).
+- **Modell** – bestimmt die Portanzahl (Aruba 2530, Netgear M4250 (GSM4212P, M4250-26G4XF-PoE+), Netgear M4350-24F4V, TP-Link TL-SX3206HPP, HP 1810 …).
 - **Raum** – der Switch landet beim Zuweisen in diesem Raum.
 - **Geschützte Ports** – z. B. Uplinks und der Port zum CNI-Rechner; dort bleibt das Management-VLAN immer.
 

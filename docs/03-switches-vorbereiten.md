@@ -34,7 +34,7 @@ write memory
 - Optional, wenn alles läuft: `management-vlan 99` erlaubt den Zugriff auf den Switch nur noch aus VLAN 99. **Erst setzen, wenn CNI den Switch sicher über VLAN 99 erreicht.**
 - Habt ihr schon eine Standard-Config mit Management-IP, SSH und SNMP, reicht die natürlich.
 
-## Netgear AV-Line M4250 (z. B. GSM4212P)
+## Netgear M4250 und M4350 (z. B. GSM4212P, M4250-26G4XF-PoE+, M4350-24F4V)
 
 In der Weboberfläche des Switches:
 
@@ -43,7 +43,7 @@ In der Weboberfläche des Switches:
 - **SNMP v1/v2c** mit einer Community mit Lesezugriff anlegen (gleicher Name wie in CNI).
 - Benutzer ist meist `admin`.
 
-CNI richtet die Ports im „General“-Modus ein und speichert mit `write memory`. Die Ports heißen beim M4250 `0/1`, `0/2` …; in CNI siehst du einfach 1, 2 ….
+CNI richtet die Ports im „General“-Modus ein und speichert mit `write memory`. Die Ports heißen beim M4250 `0/1`, `0/2` …, beim M4350 (stapelbar) `1/0/1`, `1/0/2` …; in CNI siehst du einfach 1, 2 ….
 
 ## TP-Link TL-SX3206HPP
 

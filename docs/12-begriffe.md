@@ -10,7 +10,7 @@
 | **PVID** | Das VLAN, in das ein Switch ungekennzeichnete Pakete an einem Port steckt – normalerweise das untagged-VLAN. Beim Aruba automatisch, beim HP 1810 einzeln einzustellen. |
 | **Management-VLAN** | Das VLAN, über das CNI die Switche erreicht. Darf auf dem Weg zum CNI-Rechner nie fehlen. |
 | **Uplink** | Verbindung zu einem anderen Switch. CNI erkennt Uplinks über LLDP, Trunks oder viele MAC-Adressen an einem Port. In der Übersicht mit Rahmen. |
-| **Trunk** | Mehrere Kabel zwischen zwei Switchen, gebündelt zu einer Verbindung (beim Aruba „Trk1“). Auf der Karte als Doppellinie. |
+| **Trunk / Bündel / LAG** | Mehrere Kabel zwischen zwei Switchen, gebündelt zu einer Verbindung (beim Aruba „Trk1“, bei Netgear „lag 1“). Auf der Karte als Doppellinie. Einrichten: Kapitel 6, „Bündel (LAG)“. |
 | **Gesperrter Port** | Port, an dem CNI gar nichts ändert – weder von Hand noch per Projekt. In der Rolle gesperrt: die geplante Belegung ist vor versehentlichem Ändern geschützt. |
 | **Geschützter Port** | Port, auf dem CNI das Management-VLAN nicht entfernen und den Port nicht abschalten lässt – der Port zum CNI-Rechner und eingetragene Uplinks. |
 | **LLDP** | Switche und Geräte sagen ihren Nachbarn, wer sie sind. Daraus baut CNI die Karte. |

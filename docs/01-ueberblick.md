@@ -77,9 +77,9 @@ CNI erkennt den Switch-Typ automatisch. Je nach Typ kann es unterschiedlich viel
 
 | Switch | Anzeigen | VLANs, Ports, Namen | Weiteres |
 |---|---|---|---|
-| **Aruba 2530** (8G, 24G, 48G …) | ja | ja, per SSH | IGMP, IP/QoS/Jumbo pro VLAN, Switch-Funktionen, Standard-Config, Neustart |
-| **Netgear AV-Line M4250** (GSM4212P …) | ja | ja, per SSH | PTP (Transparent Clock), Neustart |
-| **TP-Link TL-SX3206HPP** (JetStream/Omada) | ja | ja, per SSH | Neustart |
+| **Aruba 2530** (8G, 24G, 48G …) | ja | ja, per SSH | Bündel (LAG), IGMP, IP/QoS/Jumbo pro VLAN, Switch-Funktionen, Standard-Config, Neustart |
+| **Netgear M4250 / M4350** (GSM4212P, M4250-26G4XF-PoE+, M4350-24F4V …) | ja | ja, per SSH | Bündel (LAG), PTP (Transparent Clock), Neustart |
+| **TP-Link TL-SX3206HPP** (JetStream/Omada) | ja | ja, per SSH | Bündel (LAG), Neustart |
 | **HP 1810G-24 / 1810-8G** | ja | **Schrittliste** für die Weboberfläche | – (der 1810 hat keine Kommandozeile) |
 | **Jeder andere Switch mit SNMP** (Gerätetyp „Universal“) | ja (Ports, Traffic, Fehler, Clients, VLANs, LLDP-Karte, Meldungen) | **per SNMP**, wenn der Schreibtest klappt – sonst Schrittliste | – (IGMP, QoS, PTP … sind nicht standardisiert) |
 
@@ -122,7 +122,8 @@ CNI wird laufend weitergebaut. Jede Änderung läuft durch automatische Tests un
 | | Stand |
 |---|---|
 | **Aruba 2530:** anzeigen, VLANs und Ports umstellen | im echten Einsatz erprobt |
-| **Netgear M4250, TP-Link, HP 1810, „Universal“ (Schreiben per SNMP)** | nach den Handbüchern der Hersteller gebaut, mit Tests und in der Demo geprüft – an echten Geräten dieser Typen noch nicht |
+| **Netgear M4250 und M4350, TP-Link, HP 1810, „Universal“ (Schreiben per SNMP)** | nach den Handbüchern der Hersteller gebaut, mit Tests und in der Demo geprüft – an echten Geräten dieser Typen noch nicht |
+| **Bündel (LAG) anlegen, ändern, auflösen** | mit Tests und in der Demo geprüft, an echten Switchen noch nicht bestätigt |
 | **Zurücksetzen auf die Standard-Config, Switch neu starten** | mit Tests und in der Demo geprüft, an echten Switchen noch nicht bestätigt |
 | **Einstellungen des Raspberry Pi** (Adresse, WLAN, Uhr), **Windows-Programm mit einem Pi verbinden** | mit Tests geprüft, im echten Einsatz noch nicht bestätigt |
 

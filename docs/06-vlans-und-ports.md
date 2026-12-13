@@ -125,6 +125,27 @@ Unter der Matrix bzw. unter **Anschlüsse** (**Switche → Ports**, ganz unten) 
 - Der Neustart steht danach im Verlauf unter **System → Backups**.
 - Auf die Standard-Config zurücksetzen: siehe [Standard-Configs](09-standard-configs.md).
 
+## Bündel (LAG): mehrere Kabel als eine Verbindung
+
+Mit einem **Bündel** laufen zwei oder mehr Kabel zwischen zwei Switchen als eine Verbindung: Die Bandbreite addiert sich, und fällt ein Kabel aus, läuft alles über die anderen weiter. Beim Aruba heißt das „Trunk“ (Trk1 …), bei Netgear und TP-Link „LAG“ bzw. „Port-Channel“.
+
+![Neues Bündel](bilder/buendel.png)
+
+Unter **Switche → Ports** (Ansicht Matrix) steht die Karte **Bündel (LAG)**:
+
+1. **Neues Bündel** tippen (oder bei einem vorhandenen **Ändern**).
+2. 2 bis 8 Ports antippen. Ports, die schon in einem anderen Bündel stecken oder gesperrt sind, sind ausgegraut.
+3. **Modus** wählen: **LACP** (beide Switche handeln das Bündel aus – nimm das, wenn die Gegenseite es kann) oder **statisch**.
+4. **Vormerken**, dann wie immer unter **Änderungen** prüfen und anwenden.
+
+Gut zu wissen:
+
+- **Das andere Ende muss genauso gebündelt sein**, mit demselben Modus. Bis beide Seiten eingerichtet sind, nur **ein** Kabel stecken – sonst entsteht eine Schleife.
+- Ein neues Bündel bekommt die **Netze des ersten Ports**. Danach stellst du die Netze in der Matrix am Bündel ein (Spalte Trk1 …), nicht mehr an den einzelnen Ports.
+- **Auflösen:** Beim Aruba bekommen die Ports die Netze des Bündels. Bei Netgear und TP-Link haben sie wieder ihre Einstellungen von vor dem Bündel – danach in der Matrix prüfen.
+- Über den Port, an dem CNI selbst hängt, richtet CNI kein Bündel ein – die Verbindung würde mittendrin abreißen.
+- HP 1810: CNI zeigt die Schritte für die Weboberfläche. Universal-Treiber: Bündel bitte in der Weboberfläche des Switches.
+
 ## Einen Switch benennen
 
 Gefundene Switche heißen in CNI erst einmal so, wie sie sich selbst melden – oft alle gleich nach dem Modell – oder nach ihrer IP. Einen eigenen Namen (z. B. `FOH`, `Buehne-links`) vergibst du direkt, ohne Projekt:
