@@ -58,6 +58,7 @@ Programmiert wurde CNI mit Hilfe einer KI (Claude von Anthropic): Der Techniker 
 - **Zurücksetzen:** Switche nach der Produktion auf eure Standard-Config bringen – IPs und Hostname bleiben erhalten.
 - **Backups:** Vor jeder Änderung sichert CNI die laufende Config des Switches.
 - **CNI sichern:** Projekte, Standard-Configs, Einstellungen und Switch-Liste in einer Datei – für den Ersatz-Pi (ohne Passwörter).
+- **Spanning Tree, PoE, Glasfaser:** wer die Root Bridge ist und welche Ports blockieren, PoE-Budget und Verbrauch je Port (mit Neustart eines Ports), Sende- und Empfangspegel der SFP-Module mit Verlauf ([Kapitel 5](05-netz-und-clients.md#netz--spanning-tree-poe-glasfaser))
 - **Aufnahme:** über Stunden oder Tage mitschreiben, welche Ports Link haben und wie voll sie sind – mit Zeitstrahl, Link-Abbrüchen und CSV für Excel
 - **Raspberry Pi einstellen:** Adresse des Netzwerk-Ports, eigenes WLAN, zweites Netz über USB-Netzwerkadapter oder ein vorhandenes WLAN, Uhrzeit und Neustart in der Oberfläche statt auf der Kommandozeile ([Kapitel 10](10-dhcp-und-meldungen.md#einstellungen-des-raspberry-pi)).
 
@@ -97,7 +98,7 @@ Der Rechner mit CNI muss die Switche also im Management-VLAN erreichen können (
 
 | Bereich | Unterseiten | Was du dort machst |
 |---|---|---|
-| **Netz** | Übersicht · Karte · **Monitor** | Status aller Switche als Frontplatten, Verbindungen, Auslastung, Geschwindigkeit, Netz je Port, Räume; Show-Monitor im Vollbild |
+| **Netz** | Übersicht · Karte · Spanning Tree · PoE · Glasfaser · Aufnahme · **Monitor** | Status aller Switche als Frontplatten, Verbindungen, Auslastung, Geschwindigkeit, Netz je Port, Räume; Root Bridge und blockierte Ports, PoE-Budget und Verbrauch, Pegel der Glasfaser-Module; Show-Monitor im Vollbild |
 | **Switche** | Ports · IGMP | Alles, was du an den laufenden Switchen einstellst: Port-/VLAN-Matrix, VLAN-Einstellungen, Switch-Funktionen, PTP, Multicast, Config sichern, Switch neu starten |
 | **Clients** | – | Alle Geräte im Netz mit Switch, Port, VLAN, IP, Hersteller |
 | **Projekt** | – | Vorplanung, Switche suchen und Rollen zuweisen, Portbelegung als PDF, Etiketten |
@@ -125,6 +126,7 @@ CNI wird laufend weitergebaut. Jede Änderung läuft durch automatische Tests un
 | **Netgear M4250 und M4350, TP-Link, HP 1810, „Universal“ (Schreiben per SNMP)** | nach den Handbüchern der Hersteller gebaut, mit Tests und in der Demo geprüft – an echten Geräten dieser Typen noch nicht |
 | **Bündel (LAG) anlegen, ändern, auflösen** | mit Tests und in der Demo geprüft, an echten Switchen noch nicht bestätigt |
 | **Zurücksetzen auf die Standard-Config, Switch neu starten** | mit Tests und in der Demo geprüft, an echten Switchen noch nicht bestätigt |
+| **Spanning Tree, PoE, Glasfaser** (anzeigen) und **PoE neu starten** | nach den Unterlagen der Hersteller gebaut, mit Tests und in der Demo geprüft – an echten Switchen noch nicht. Welche Werte ein Switch wirklich herausgibt, zeigt sich erst am Gerät. |
 | **Einstellungen des Raspberry Pi** (Adresse, WLAN, Uhr), **Windows-Programm mit einem Pi verbinden** | mit Tests geprüft, im echten Einsatz noch nicht bestätigt |
 
 Was das für dich heißt:

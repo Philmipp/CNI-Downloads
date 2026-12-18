@@ -31,7 +31,7 @@ Gedacht ist es für Leute, die Veranstaltungstechnik machen, nicht für Netzwerk
 | 2 | [Installation und Updates](02-installation.md) | Windows, Android-App, Raspberry Pi, mit dem Windows-Programm einen Pi bedienen, Updates |
 | 3 | [Switche vorbereiten](03-switches-vorbereiten.md) | Grundkonfiguration für Aruba, Netgear, TP-Link, HP 1810 |
 | 4 | [Erste Schritte](04-erste-schritte.md) | Demo, Zugangsdaten, Switche hinzufügen und entfernen (neuer Job), Verbindungstest, Anzeige einstellen |
-| 5 | [Netz und Clients](05-netz-und-clients.md) | Übersicht mit den Frontplatten der Switche, Show-Monitor im Vollbild, Karte, wo steckt welches Gerät |
+| 5 | [Netz und Clients](05-netz-und-clients.md) | Übersicht mit den Frontplatten der Switche, Show-Monitor im Vollbild, Karte, Spanning Tree, PoE, Glasfaser, wo steckt welches Gerät |
 | 6 | [VLANs und Ports](06-vlans-und-ports.md) | Der Bereich „Switche“: Matrix, VLAN-Einstellungen, Änderungen prüfen und anwenden, Backups, Switch neu starten, Ports sperren, CNI sichern und wiederherstellen |
 | 7 | [IGMP, PTP und Switch-Funktionen](07-igmp-ptp-funktionen.md) | Multicast, PTP beim Netgear, Loop-Schutz, EEE, Dante-QoS … |
 | 8 | [Projekte und Vorplanung](08-projekte.md) | Bestehende Installation übernehmen, im Büro planen (welches Gerät an welchen Port, Farben der Netze), vor Ort Switche zuweisen und aufspielen, Portbelegung als PDF zum Aufhängen, Etiketten |

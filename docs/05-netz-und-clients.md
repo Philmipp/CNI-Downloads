@@ -104,6 +104,57 @@ Alle Switche mit ihren Verbindungen, die CNI per LLDP erkennt.
 - Die Reihenfolge, die du ziehst, merkt sich CNI – auf der Karte und in der Übersicht. Was du nie gezogen hast, steht wie bisher nach der Verkabelung.
 - Am Switch ändert das alles nichts; es ordnet nur die Anzeige.
 
+## Netz → Spanning Tree, PoE, Glasfaser
+
+Drei Ansichten für die Fehlersuche. CNI liest die Werte alle 30 Sekunden von den Switchen; **Neu einlesen** im Reiter Switche liest sofort. Dieselben Werte stehen für jeden einzelnen Switch auch unter **Switche → Ports** in der Karte **Diagnose**.
+
+Welche Werte ein Switch herausgibt, hängt vom Hersteller ab. Fehlt etwas, steht dort „keine Daten“ oder „nennt der Switch nicht“ – CNI erfindet nichts dazu.
+
+### Spanning Tree
+
+![Spanning Tree](bilder/spanning-tree.png)
+
+Spanning Tree sorgt dafür, dass ein Ring keine Schleife wird: Eine Strecke bleibt als Reserve geschlossen und öffnet erst, wenn eine andere ausfällt.
+
+- **Oben** steht, wer die **Root Bridge** ist (der Switch, nach dem sich alle Wege richten), welche Ports gerade **blockiert** sind und wie oft sich die Wege in der letzten Stunde geändert haben.
+- **Wege zur Root Bridge:** Jeder Switch steht unter dem, über den er die Root Bridge erreicht – mit Port und Pfadkosten. Blockierte Strecken stehen als **Reserve-Weg** dabei.
+- **Frontplatten:** jeder Port in der Farbe seiner Rolle – weiß der Root-Port, grün weiter zum nächsten Switch, grau ein Endgerät, gelb gestreift blockiert. Port antippen zeigt Rolle, Pfadkosten und ob er als Edge-Port arbeitet.
+
+Worauf CNI hinweist:
+
+- **Viele Topologie-Änderungen** (ab 5 in einer Stunde): Irgendwo fällt ein Link immer wieder ab oder es wird umgesteckt. Bei jeder Änderung leeren alle Switche kurz ihre Adresstabellen – das kann Ton und Licht stören.
+- **Endgerät ohne Edge-Port** (oranger Rahmen): Ein- und Ausstecken dort löst jedes Mal eine Topologie-Änderung im ganzen Netz aus.
+- **Fremde Root Bridge:** Die Root Bridge ist ein Switch, den CNI nicht verwaltet – dann bestimmt ein fremder Switch die Wege.
+- **Verschiedene Root Bridges:** Das Netz ist geteilt oder Spanning Tree läuft nicht überall.
+
+CNI zeigt Spanning Tree nur an. Priorität und Edge-Ports stellst du am Switch ein.
+
+### PoE
+
+![PoE](bilder/poe.png)
+
+Für jeden Switch mit PoE: wie viel Strom gezogen wird, wie groß das Budget ist und was an jedem Port hängt.
+
+- **Balken:** grün ist, was gerade gezogen wird. Gestreift ist, was der Switch zusätzlich **reserviert** hat – manche Switche halten für jedes Gerät die volle Leistung seiner Klasse frei („nach Klasse verteilt“). Dann kann das Budget fast voll sein, obwohl wenig gezogen wird, und ein weiteres Gerät bekommt keinen Strom.
+- **Zeilen:** je PoE-Port das Gerät, seine Klasse und die Leistung jetzt. Antippen zeigt Spannung, Strom und Vorrang.
+
+**PoE neu starten:** Im Fenster eines Ports schaltet **PoE neu starten …** den Strom an diesem einen Port für etwa 5 Sekunden aus und wieder ein – das Gerät dort startet neu, ohne dass jemand zum Stecker laufen muss. CNI fragt vorher nach und speichert am Switch nichts.
+
+- An **gesperrten** Ports und an **Uplinks** bzw. dem Port zum CNI-Rechner macht CNI das nicht: Hängt dort ein Switch oder CNI selbst dran, käme CNI nach dem Ausschalten womöglich nicht mehr an den Switch.
+- Geht bei Aruba, Netgear und TP-Link über die Kommandozeile, beim Universal-Treiber per SNMP (wenn der Schreibtest geklappt hat). Beim HP 1810 nur in dessen Weboberfläche.
+
+### Glasfaser
+
+![Glasfaser](bilder/glasfaser.png)
+
+SFP-Module messen selbst, wie viel Licht sie senden und empfangen (DDM bzw. DOM). CNI zeigt je Strecke beide Enden – die Gegenseite findet es über LLDP.
+
+- **Skala:** Der Strich ist der Empfangspegel jetzt, in dBm. Grün ist in Ordnung, gelb der Warnbereich, rot der Alarmbereich – die Grenzen meldet jedes Modul selbst.
+- **Pegel gefallen:** CNI merkt sich den Empfangspegel bis zu zwölf Stunden (solange es läuft). Liegt er 3 dB oder mehr unter dem besten Wert, meldet CNI das – auch wenn die Warngrenze des Moduls noch nicht erreicht ist. Ist nur eine Richtung betroffen, liegt es an dieser einen Faser oder ihrem Stecker: verschmutzt, geknickt oder getreten.
+- **Verlauf und Module:** Kurve des Empfangspegels, Typ und Sendepegel der Module, Temperatur und die **Dämpfung** der Strecke (Sendepegel der einen Seite minus Empfangspegel der anderen).
+- **Reserve-Weg, blockiert:** Die Strecke ist optisch in Ordnung, Spanning Tree hält sie nur gerade geschlossen.
+- **Keine Messwerte:** Nicht jedes Modul kann DDM, vor allem billige Fremdmodule. CNI sieht die Strecke dann nur vom anderen Ende.
+
 ## Netz → Aufnahme
 
 Die Aufnahme schreibt über Stunden oder Tage mit, **welche Ports Link haben** und **wie viel über sie läuft** – zum Beispiel über eine Probe oder eine ganze Show. Danach siehst du, wo ein Link weg war und wie voll die Leitungen wurden.

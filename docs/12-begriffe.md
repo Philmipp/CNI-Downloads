@@ -27,6 +27,14 @@
 | **QoS / DSCP** | Bevorzugung bestimmter Pakete (z. B. Dante-Clock) gegenüber anderem Verkehr. |
 | **DHCP-Snooping** | Der Switch lässt DHCP-Antworten nur von erlaubten Ports zu – schützt vor fremden DHCP-Servern. |
 | **Loop-Schutz** | Erkennt, wenn ein Kabel eine Schleife baut, und schaltet den Port ab bzw. meldet es. |
+| **Spanning Tree (STP/RSTP/MSTP)** | Verhindert Schleifen: In einem Ring bleibt eine Strecke geschlossen und öffnet erst, wenn eine andere ausfällt. Kapitel 5. |
+| **Root Bridge** | Der Switch, nach dem Spanning Tree alle Wege ausrichtet – der mit der kleinsten Priorität. Sollte ein Switch in der Mitte des Netzes sein, kein zufälliger. |
+| **Root-Port / blockierter Port** | Root-Port: der Port, über den ein Switch die Root Bridge erreicht. Blockiert: der Port, den Spanning Tree als Reserve geschlossen hält. |
+| **Edge-Port** | Port für ein Endgerät: leitet sofort weiter, und Ein- und Ausstecken löst keine Topologie-Änderung aus. |
+| **Topologie-Änderung** | Spanning Tree hat die Wege neu berechnet. Alle Switche leeren dabei kurz ihre Adresstabellen. |
+| **PoE / Budget / Klasse** | Strom über das Netzwerkkabel. Das Budget ist, was der Switch insgesamt liefern kann; die Klasse sagt, wie viel ein Gerät höchstens braucht (Klasse 3: 15,4 W, Klasse 4: 30 W). |
+| **SFP / DDM (DOM)** | SFP: steckbares Modul für Glasfaser. DDM bzw. DOM: Das Modul misst selbst Sende- und Empfangspegel und Temperatur. |
+| **dBm / Dämpfung** | dBm: Maß für die Lichtleistung; je negativer, desto schwächer (−8 dBm ist gut, −20 dBm knapp). Dämpfung: was auf der Strecke verloren geht, in dB. |
 | **Rolle** | Im Projekt: eine geplante Switch-Position (FOH, Bühne-L …) mit ihrer Port-Belegung. Vor Ort bekommt jeder echte Switch eine Rolle. |
 | **Standard-Config** | Eure Lager-Konfiguration eines Switches, auf die CNI nach der Produktion zurücksetzen kann. |
 | **Nachbar** | Ein Switch, den CNI nicht verwaltet, aber per LLDP sieht und nur lesend anzeigt. |

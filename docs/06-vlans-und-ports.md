@@ -118,6 +118,7 @@ Unter der Matrix bzw. unter **Anschlüsse** (**Switche → Ports**, ganz unten) 
 | **Identifizieren** | Die Locator-LED vorn am Switch blinkt 5 Minuten – so findest du ihn im Rack. **Blinkt – aus** schaltet sie vorher ab. Ändert keine Einstellung. Nur Aruba; dort blinkt die eine Locator-LED, nicht alle Port-LEDs. |
 | **Umbenennen** | Gibt dem Switch in CNI einen anderen Namen – siehe [Einen Switch benennen](#einen-switch-benennen). |
 | **Weboberfläche** | Öffnet die eigene Weboberfläche des Switches. |
+| **Diagnose** (Karte darüber) | Spanning Tree, PoE und Glasfaser-Module dieses Switches: Root-Port und blockierte Ports, PoE-Budget und Leistung je Port (mit **PoE neu starten**), Empfangspegel der SFP-Module. **Alle Switche** führt zur Ansicht aller Switche unter Netz ([Kapitel 5](05-netz-und-clients.md#netz--spanning-tree-poe-glasfaser)). |
 | **Neu starten** | Startet den Switch neu – erst nach einer Rückfrage. Alles, was an ihm hängt, ist ein bis zwei Minuten getrennt; auch Switche, die nur über ihn erreichbar sind. |
 
 - **Neu starten** und die Config gibt es bei Aruba, Netgear M4250 und TP-Link. HP 1810 und Switche mit dem Universal-Treiber startest du in ihrer Weboberfläche neu.
