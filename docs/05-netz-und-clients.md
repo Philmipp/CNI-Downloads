@@ -85,7 +85,7 @@ Alle Switche mit ihren Verbindungen, die CNI per LLDP erkennt.
 - **Hervorheben:** Mit der Maus auf eine Linie, ihre Beschriftung oder einen verbundenen Port zeigen – dann treten diese Linie und die beiden Ports hervor, alles andere wird blass. Antippen bzw. Klicken zeigt Ports, Geschwindigkeit und Datenrate als Meldung.
 - **Ports:** Mit der Maus auf einen Port zeigen – CNI zeigt Geschwindigkeit, Auslastung, Portname und **was dranhängt**: das angeschlossene Gerät mit IP und VLAN bzw. bei Uplinks den Switch und Port gegenüber. **Klick auf den Port** öffnet die Port-Einstellungen wie in der Switch-Übersicht (Name, VLANs, an/aus, sperren, Live-Traffic). Klick daneben auf die Kachel zeigt wie bisher die Übersicht des Switches.
 - **Switch antippen** öffnet ein Fenster mit Raum, Verbindungen und angeschlossenen Geräten. Der **Stift ✎** neben dem Namen [benennt den Switch um](06-vlans-und-ports.md#einen-switch-benennen).
-- **Kompakt | Frontplatten** (unter dem Suchfeld): Am Handy ist **Kompakt** voreingestellt, am PC die großen Frontplatten. CNI merkt sich deine Wahl. In den Frontplatten am Handy stehen die Switche untereinander, die Linien laufen in einer Gasse am rechten Rand.
+- **Kompakt | Frontplatten** (neben dem Suchfeld, am Handy darunter): Am Handy ist **Kompakt** voreingestellt, am PC die großen Frontplatten. CNI merkt sich deine Wahl. In den Frontplatten am Handy stehen die Switche untereinander, die Linien laufen in einer Gasse am rechten Rand.
 
 ### Kompakt-Ansicht
 
@@ -103,7 +103,7 @@ Alle Switche mit ihren Verbindungen, die CNI per LLDP erkennt.
 
 ### Räume bearbeiten und Switche sortieren
 
-**Räume bearbeiten** (unter dem Suchfeld, rechts) schaltet die Karte zum Einrichten um. **Fertig** beendet es.
+**Räume bearbeiten** (neben dem Suchfeld, am Handy darunter) schaltet die Karte zum Einrichten um. **Fertig** beendet es.
 
 ![Räume bearbeiten: zwei Switche ausgewählt](bilder/karte-raeume.png)
 
