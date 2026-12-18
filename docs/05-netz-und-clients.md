@@ -85,7 +85,17 @@ Alle Switche mit ihren Verbindungen, die CNI per LLDP erkennt.
 - **Hervorheben:** Mit der Maus auf eine Linie, ihre Beschriftung oder einen verbundenen Port zeigen – dann treten diese Linie und die beiden Ports hervor, alles andere wird blass. Antippen bzw. Klicken zeigt Ports, Geschwindigkeit und Datenrate als Meldung.
 - **Ports:** Mit der Maus auf einen Port zeigen – CNI zeigt Geschwindigkeit, Auslastung, Portname und **was dranhängt**: das angeschlossene Gerät mit IP und VLAN bzw. bei Uplinks den Switch und Port gegenüber. **Klick auf den Port** öffnet die Port-Einstellungen wie in der Switch-Übersicht (Name, VLANs, an/aus, sperren, Live-Traffic). Klick daneben auf die Kachel zeigt wie bisher die Übersicht des Switches.
 - **Switch antippen** öffnet ein Fenster mit Raum, Verbindungen und angeschlossenen Geräten. Der **Stift ✎** neben dem Namen [benennt den Switch um](06-vlans-und-ports.md#einen-switch-benennen).
-- **Am Handy** stehen die Switche untereinander; die Linien laufen dann in einer Gasse am rechten Rand.
+- **Kompakt | Frontplatten** (unter dem Suchfeld): Am Handy ist **Kompakt** voreingestellt, am PC die großen Frontplatten. CNI merkt sich deine Wahl. In den Frontplatten am Handy stehen die Switche untereinander, die Linien laufen in einer Gasse am rechten Rand.
+
+### Kompakt-Ansicht
+
+![Karte kompakt am Handy](bilder/karte-kompakt.png)
+
+- **Eine Zeile je Switch:** Name, IP und Modell, die Zahl der Geräte und die höchste Auslastung. Die **Mini-Frontplatte** zeigt alle Ports als kleine Kästchen ohne Nummern, wie am Gerät angeordnet (ungerade oben) – in der Farbe, die oben gewählt ist (Auslastung, Geschwindigkeit oder Netz). Uplinks haben einen hellen Rand, Ports mit steigenden Fehlern einen roten.
+- **Verbindungen** stehen als Chips in der Zeile, z. B. `25 ⇄ Buehne-R 26 · 9,6 %`: eigener Port, Switch und Port gegenüber, Auslastung (bzw. Geschwindigkeit).
+- **Linien** laufen in einer Gasse links: von einem Chip zum passenden Chip im anderen Switch. Kurze Verbindungen liegen innen, lange außen. Farbe, Stärke, gestrichelt und doppelt bedeuten dasselbe wie in der großen Karte.
+- **Chip antippen** springt zum Switch am anderen Ende; die Linie dazu wird kurz hervorgehoben. **Zeile antippen** öffnet den Switch.
+- Die lange Liste aller Verbindungen steht zugeklappt unter **Alle Verbindungen als Liste**.
 - **Finden:** Gerät, IP, MAC, Switch oder Raum eintippen – CNI zeigt, an welchem Switch und Port es hängt.
 - **Räume:** Jeder Raum ist ein farbiges Band über seine Switche, mit dem Namen am Anfang. Die Switche aller Räume stehen dicht nebeneinander; passt ein Raum nicht mehr in die Zeile, geht sein Band in der nächsten weiter (dort steht „↳ Raumname“). So entstehen keine leeren Flächen, wenn ein Raum viele Switche hat und andere nur einen.
 - **Räume bearbeiten:** Räume anlegen (z. B. FOH-Platz, Bühne links) und Switche zuordnen – siehe unten. Die Räume gelten auch für die Übersicht.
@@ -93,7 +103,7 @@ Alle Switche mit ihren Verbindungen, die CNI per LLDP erkennt.
 
 ### Räume bearbeiten und Switche sortieren
 
-**Räume bearbeiten** (rechts neben dem Suchfeld) schaltet die Karte zum Einrichten um. **Fertig** beendet es.
+**Räume bearbeiten** (unter dem Suchfeld, rechts) schaltet die Karte zum Einrichten um. **Fertig** beendet es.
 
 ![Räume bearbeiten: zwei Switche ausgewählt](bilder/karte-raeume.png)
 
