@@ -136,7 +136,11 @@ Ab Werk sucht CNI in den eigenen Netzen des Rechners (z. B. `10.10.1.0/24`). Hab
 - **Weitere Netze oder Bereiche** – pro Zeile ein Netz (`10.10.2.0/24`), ein Bereich von–bis (`10.10.2.10-60`) oder eine einzelne IP. Zusammen höchstens 4096 Adressen.
 - **Eigene IP** (nur Raspberry Pi) – CNI erreicht Switche in einem anderen IP-Netz nur mit einer eigenen Adresse in diesem Netz, außer ein Router verbindet die Netze. Trag eine **freie** Adresse mit Netzmaske ein, z. B. `10.10.2.250/24`. CNI prüft, ob sie frei ist, setzt sie selbst an der Netzwerkschnittstelle (dort, wo es die Switche erreicht) und behält sie, solange der Bereich eingetragen ist – auch nach einem Neustart. Löschst du den Bereich, nimmt CNI die Adresse wieder weg.
 - Unter jeder Zeile steht, wie CNI das Netz erreicht: „erreichbar über eth0“ passt; bei „kein eigenes Netz“ fehlt die eigene IP.
-- **Windows:** Die eigene IP trägst du selbst ein (braucht Admin-Rechte): Systemsteuerung → Netzwerk- und Freigabecenter → Adaptereinstellungen ändern → LAN-Adapter → Eigenschaften → Internetprotokoll, Version 4 → Eigenschaften → **Erweitert** → IP-Adressen → **Hinzufügen**. Das geht nur, wenn die erste Adresse fest eingestellt ist (nicht per DHCP).
+- **Windows:** Im Fenster des Programms steht im Suchbereich die Karte **Eigene IP an diesem Rechner**. Freie Adresse mit Netzmaske eintragen (z. B. `10.10.2.250/24`), den Netzwerkadapter wählen, **Setzen**. Windows fragt einmal nach Admin-Rechten. CNI prüft vorher, ob unter der Adresse schon jemand antwortet. Die Adresse bleibt auch nach einem Neustart, bis du sie dort mit **Entfernen** wieder wegnimmst. Das geht auch, wenn der Adapter seine erste Adresse per DHCP bekommt.
+
+  ![Eigene IP unter Windows](bilder/windows-eigene-ip.png)
+
+  Im Browser oder in der App (über die Freigabe im Netzwerk) gibt es die Karte nicht – dort bleibt der Weg von Hand: Systemsteuerung → Netzwerk- und Freigabecenter → Adaptereinstellungen ändern → LAN-Adapter → Eigenschaften → Internetprotokoll, Version 4 → Eigenschaften → **Erweitert** → IP-Adressen → **Hinzufügen**.
 - Die Suche fragt mit der **Standard-Community**. Haben die fremden Switche eine andere, die Standard-Community vorübergehend umstellen oder die Switche danach per IP mit eigenen Zugangsdaten hinzufügen.
 
 Nach **Speichern und suchen** stehen die gefundenen Switche in der Liste und lassen sich wie gewohnt einer Rolle zuweisen.

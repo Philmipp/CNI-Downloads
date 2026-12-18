@@ -74,6 +74,11 @@ In dem VLAN ist kein Switch als Querier eingestellt (oder er hat keine IP im VLA
 | Android-App findet CNI nicht | Handy im selben Netz? Pi: Port 8080. Windows: ab Werk nur lokal erreichbar – **System → Freigabe im Netzwerk** einschalten und die Firewall-Frage von Windows zulassen, siehe [Installation](02-installation.md#windows). Hat das WLAN **kein Internet** (Show-Netz, WLAN des Pi), schickt Android den Verkehr sonst über die mobilen Daten: App aktualisieren (ab 1.87 nimmt sie in so einem Netz von selbst das WLAN) oder zum Testen die mobilen Daten ausschalten |
 | Handy-Browser (Chrome) zeigt `ERR_LOCAL_NETWORK_PERMISSION_MISSING` | Ab Android 17 braucht der Browser eine Erlaubnis für Geräte im eigenen Netz. Einstellungen → Apps → Chrome → Berechtigungen → **Geräte in der Nähe** erlauben, Seite neu laden |
 | Pi: Update findet nichts | Der Pi braucht dafür kurz Internet |
+| Meldung „Beschädigte Datei – letzter guter Stand genommen“ | Dem Pi (oder Rechner) ist beim Schreiben der Strom weggeblieben. CNI arbeitet mit dem Stand von davor – prüfen, ob die letzte Änderung (Switch hinzugefügt, Einstellung, Projekt) noch da ist, und sie sonst wiederholen. Siehe [Wenn dem Pi der Strom wegbleibt](10-dhcp-und-meldungen.md#wenn-dem-pi-der-strom-wegbleibt) |
+| „Switche melden selbst“: Empfang läuft nicht | Port 514 ist belegt (läuft ein anderes Syslog-Programm?) oder darf nicht geöffnet werden. Auf dem Pi einmal `sudo bash install.sh` bzw. das Update laufen lassen; sonst `syslog_port` in der `config.yaml` ändern |
+| „Switche melden selbst“: eingerichtet, aber es kommt nichts an | Schickt der Switch an die richtige Adresse (die in der Karte steht)? Unter Windows: Firewall lässt CNI zu? Liegt ein Router dazwischen, muss er UDP 514 durchlassen |
+| Windows: „Eigene IP“ – nach der Frage von Windows passiert nichts | Ist der Adapter verbunden (Kabel steckt)? Ohne Verbindung merkt sich Windows die Adresse, zeigt sie aber nicht. Wurde die Frage nach den Admin-Rechten abgelehnt, sagt CNI „Abgebrochen“ |
+| Mit dem Benutzer „ansicht“ fehlen Reiter und Knöpfe | Gewollt: Das ist der [Zugang nur zum Ansehen](10-dhcp-und-meldungen.md#zugang-nur-zum-ansehen) |
 | Windows: **Export** tut nichts | Bis Version 1.46 ließ das Fenster keine Downloads zu. Ab 1.47 öffnet sich „Speichern unter“ – aktualisieren |
 | Zelle lässt sich nicht umschalten, Meldung „gesperrt“ | Der Port ist gesperrt – Portnummer antippen → **Entsperren** |
 | Unter Änderungen: „Port … ist gesperrt und bleibt, wie er ist“ | Gewollt: An gesperrten Ports ändert CNI nichts, auch nicht per Projekt |
@@ -89,6 +94,6 @@ Neue Switch-Typen und große Änderungen erst an einem Switch ausprobieren:
 2. Ein VLAN an einem freien Port.
 3. Die Befehlsvorschau unter **Änderungen** lesen, bevor du anwendest.
 
-Im echten Einsatz erprobt ist CNI bisher am Aruba 2530 (anzeigen, VLANs und Ports umstellen). Die Unterstützung für Netgear, TP-Link und HP 1810 folgt den Handbüchern der Hersteller; an echten Geräten dieser Typen ist sie noch nicht erprobt. Die ganze Liste steht im [Überblick](01-ueberblick.md#stand-was-erprobt-ist). Wenn etwas nicht klappt: Meldung und Befehlsvorschau weitergeben.
+An echten Switchen erprobt ist CNI am Aruba 2530 (anzeigen, VLANs und Ports umstellen, zurücksetzen, neu starten), am TP-Link (anzeigen, VLANs und Ports umstellen) und am HP 1810 (anzeigen, Schrittliste). Die Unterstützung für Netgear folgt den Handbüchern des Herstellers; an echten Geräten ist sie noch nicht erprobt. Die ganze Liste steht im [Überblick](01-ueberblick.md#stand-was-erprobt-ist). Wenn etwas nicht klappt: Meldung und Befehlsvorschau weitergeben.
 
 Weiter: [12. Begriffe →](12-begriffe.md)

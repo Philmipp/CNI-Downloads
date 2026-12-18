@@ -196,12 +196,38 @@ Nicht verwechseln mit **geschützten** Ports (Schild): Dort bleibt nur das Manag
 
 **System → Backups**, Switch wählen:
 
+![Backups und Verlauf](bilder/backups-verlauf.png)
+
 - **Backup jetzt** – sichert die laufende Config sofort.
 - **running-config anzeigen** – die aktuelle Config des Switches.
-- **Gespeicherte Backups** – automatisch vor jeder Änderung und von Hand; antippen zeigt den Inhalt.
-- **Verlauf** – wann auf welche Switche wie viele Befehle gingen und ob es geklappt hat.
+- **Vergleichen …** – legt zwei Stände nebeneinander (siehe unten).
+- **Gespeicherte Backups** – automatisch vor jeder Änderung und von Hand, mit Datum und Anlass; antippen zeigt den Inhalt.
+- **Verlauf** – was CNI wann auf welche Switche gespielt hat und ob es geklappt hat. Zeile aufklappen zeigt die Befehle. Der Verlauf bleibt auch nach einem Neustart von CNI (die letzten 50 Einträge).
 
 Ein Backup zurückspielen (Aruba): die Backup-Datei unter **System → Standard** als Vorlage hochladen und den Switch darauf zurücksetzen (siehe [Kapitel 9](09-standard-configs.md)).
+
+### Zwei Stände vergleichen
+
+**Vergleichen …** zeigt, was sich an der Config eines Switches geändert hat: ein Backup gegen die aktuelle Config, gegen ein anderes Backup oder – beim Aruba – gegen die Standard-Config.
+
+![Config vergleichen](bilder/backups-vergleich.png)
+
+- Rot mit **−**: steht nur im älteren Stand. Grün mit **+**: steht nur im neueren.
+- Zeilen, die sich bei jedem Auslesen ändern (der Kopf mit Datum), lässt CNI weg.
+- Der Vergleich liest nur. Die „aktuelle Config“ ist die, die CNI zuletzt per SSH gelesen hat (alle zwei Minuten; **Neu einlesen** beim Switch holt sie sofort).
+
+### Rückgängig
+
+Hast du etwas aufgespielt, das du so nicht wolltest: Im **Verlauf** steht am Eintrag rechts **Rückgängig …** – und direkt nach dem Anwenden unter dem Ergebnis „Rückgängig machen …“.
+
+![Rückgängig](bilder/rueckgaengig.png)
+
+- CNI merkt sich vor jedem Aufspielen, wie der Switch eingerichtet war. **Rückgängig** richtet ihn wieder so ein.
+- **Auch das wird nur vorgemerkt:** Du landest bei **Änderungen**, siehst die Befehle und wendest sie an – oder verwirfst sie.
+- **Zurückgenommen wird:** Netze (angelegt, gelöscht, Name, IGMP), welches Netz an welchem Port liegt, Portnamen, Ports an/aus und der Hostname.
+- **Nicht dabei:** Switch-Funktionen (Loop-Schutz, Spiegelung …), Bündel und PTP. Dafür liegt die Config von davor bei den Backups.
+- Nimmst du einen älteren Eintrag zurück, geht auch alles zurück, was seither an diesen Ports geändert wurde – die Vorschau zeigt es.
+- Einträge ohne Befehle an den Switch (Identifizieren, Neustart, Schritte in der Weboberfläche beim HP 1810) lassen sich nicht zurücknehmen.
 
 ## CNI sichern und wiederherstellen
 

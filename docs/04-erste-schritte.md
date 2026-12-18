@@ -47,6 +47,18 @@ In der Liste unter **System → Switche** zeigt der Punkt vor jedem Switch, ob C
 
 Das Ergebnis steht direkt darunter. Was die Fehlermeldungen bedeuten, steht in [Fehlersuche](11-fehlersuche.md).
 
+## Firmware der Switche
+
+Unter **System → Switche** steht in der Karte **Firmware**, welchen Stand jeder Switch selbst nennt – nach Modell sortiert.
+
+![Firmware-Übersicht](bilder/system-firmware.png)
+
+- **Hervorgehoben** ist ein Switch, der einen anderen Stand hat als die übrigen desselben Modells. Das ist oft der Grund, wenn sich gleiche Switche verschieden verhalten.
+- Bei zwei Switchen mit zwei verschiedenen Ständen zeigt CNI beide – welcher „richtig“ ist, weiß es nicht.
+- Ein Strich heißt: Dieser Switch nennt seinen Stand nicht in der Gerätebeschreibung (manche TP-Link).
+- Der [Systemcheck](05-netz-und-clients.md#systemcheck-vor-der-show) nennt abweichende Stände als Hinweis.
+- CNI zeigt den Stand nur an. Firmware einspielen kann es nicht.
+
 ## Switche entfernen und neuer Job
 
 Wenn sich etwas ändert oder die Produktion vorbei ist: **System → Switche**.

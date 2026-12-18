@@ -35,7 +35,10 @@ Programmiert wurde CNI mit Hilfe einer KI (Claude von Anthropic): Der Techniker 
 - **Überwachen:** Status, Laufzeit und Auslastung jedes Ports, Durchsatz-Verlauf, Fehlerzähler, Geschwindigkeit der Links (100M, 1G, 10G …).
 - **Karte:** die Verbindungen zwischen den Switchen, von Port zu Port, mit Auslastung.
 - **Finden:** welches Gerät an welchem Switch und Port steckt, in welchem VLAN, mit welcher IP und welchem Namen.
-- **Melden:** Switch weg, Uplink getrennt, Port-Fehler, kein IGMP-Querier – oben in der Leiste und auf Wunsch als Push aufs Handy.
+- **Melden:** Switch weg, Uplink getrennt, Port-Fehler, kein IGMP-Querier, doppelte IP-Adresse – oben in der Leiste, auf Wunsch als Push aufs Handy, im Windows-Programm auch als Windows-Benachrichtigung.
+- **Switche melden selbst:** Schicken die Switche ihre Meldungen an CNI (Syslog), kommt „Link weg“ sofort an, und Loop, Lüfter, Netzteil und PoE-Fehler meldet CNI weiter ([Kapitel 10](10-dhcp-und-meldungen.md#switche-melden-selbst)).
+- **Nur ansehen:** ein eigener Zugang für Kollegen, FOH oder einen Bildschirm – Übersicht, Karte, Fronten der Switche, PoE und Glasfaser, ohne etwas ändern zu können ([Kapitel 10](10-dhcp-und-meldungen.md#zugang-nur-zum-ansehen)).
+- **Firmware-Übersicht:** welcher Switch welchen Stand hat und wer von den übrigen desselben Modells abweicht.
 - **Show-Monitor:** alle Switche, Meldungen und Durchsatz im Vollbild – für einen Bildschirm an FOH während der Show.
 
 **Switche einstellen**
@@ -56,7 +59,9 @@ Programmiert wurde CNI mit Hilfe einer KI (Claude von Anthropic): Der Techniker 
 **Aufräumen und absichern**
 
 - **Zurücksetzen:** Switche nach der Produktion auf eure Standard-Config bringen – IPs und Hostname bleiben erhalten.
-- **Backups:** Vor jeder Änderung sichert CNI die laufende Config des Switches.
+- **Backups:** Vor jeder Änderung sichert CNI die laufende Config des Switches. Zwei Stände lassen sich vergleichen.
+- **Rückgängig:** Ein Aufspielen zurücknehmen – CNI merkt sich den Stand davor und zeigt die Befehle zurück erst in der Vorschau ([Kapitel 6](06-vlans-und-ports.md#rückgängig)).
+- **Stromausfall:** CNI schreibt seine Dateien so, dass ein gezogener Stecker am Pi sie nicht zerstört ([Kapitel 10](10-dhcp-und-meldungen.md#wenn-dem-pi-der-strom-wegbleibt)).
 - **CNI sichern:** Projekte, Standard-Configs, Einstellungen und Switch-Liste in einer Datei – für den Ersatz-Pi (ohne Passwörter).
 - **Spanning Tree, PoE, Glasfaser:** wer die Root Bridge ist und welche Ports blockieren, PoE-Budget und Verbrauch je Port (mit Neustart eines Ports), Sende- und Empfangspegel der SFP-Module mit Verlauf ([Kapitel 5](05-netz-und-clients.md#netz--spanning-tree-poe-glasfaser))
 - **Aufnahme:** über Stunden oder Tage mitschreiben, welche Ports Link haben und wie voll sie sind – mit Zeitstrahl, Link-Abbrüchen und CSV für Excel
@@ -122,12 +127,21 @@ CNI wird laufend weitergebaut. Jede Änderung läuft durch automatische Tests un
 
 | | Stand |
 |---|---|
-| **Aruba 2530:** anzeigen, VLANs und Ports umstellen | im echten Einsatz erprobt |
-| **Netgear M4250 und M4350, TP-Link, HP 1810, „Universal“ (Schreiben per SNMP)** | nach den Handbüchern der Hersteller gebaut, mit Tests und in der Demo geprüft – an echten Geräten dieser Typen noch nicht |
-| **Bündel (LAG) anlegen, ändern, auflösen** | mit Tests und in der Demo geprüft, an echten Switchen noch nicht bestätigt |
-| **Zurücksetzen auf die Standard-Config, Switch neu starten** | mit Tests und in der Demo geprüft, an echten Switchen noch nicht bestätigt |
+| **Aruba 2530:** anzeigen, VLANs und Ports umstellen, auf die Standard-Config zurücksetzen, neu starten, Identifizieren | an echten Switchen erprobt |
+| **TP-Link:** anzeigen, VLANs und Ports umstellen | an echten Switchen erprobt |
+| **HP 1810:** anzeigen und die Schrittliste für seine Weboberfläche | an echten Switchen erprobt |
+| **Netgear M4250 und M4350, „Universal“ (Schreiben per SNMP)** | nach den Handbüchern der Hersteller gebaut, mit Tests und in der Demo geprüft – an echten Geräten dieser Typen noch nicht |
+| **Bündel (LAG) anlegen, ändern, auflösen; Core-Rolle** | mit Tests und in der Demo geprüft, an echten Switchen noch nicht bestätigt |
+| **Neu starten und Zurücksetzen bei anderen Herstellern als Aruba** | mit Tests geprüft, an echten Switchen noch nicht bestätigt |
 | **Spanning Tree, PoE, Glasfaser** (anzeigen) und **PoE neu starten** | nach den Unterlagen der Hersteller gebaut, mit Tests und in der Demo geprüft – an echten Switchen noch nicht. Welche Werte ein Switch wirklich herausgibt, zeigt sich erst am Gerät. |
-| **Einstellungen des Raspberry Pi** (Adresse, WLAN, Uhr), **Windows-Programm mit einem Pi verbinden** | mit Tests geprüft, im echten Einsatz noch nicht bestätigt |
+| **Einstellungen des Raspberry Pi** (Adresse, eigenes und fremdes WLAN, USB-Netzwerkadapter, „Auf Probe“, Herunterfahren) | am echten Pi erprobt |
+| **Windows-Programm:** mit einem Pi verbinden, Freigabe im Netzwerk | erprobt |
+| **Android-App:** Anmeldung mit Passwort; **Etiketten** auf dem echten Bogen | erprobt |
+| **Neustart von CNI nach „Wiederherstellen“** (Windows und Pi) | mit Tests geprüft, im echten Einsatz noch nicht bestätigt |
+| **Firmware-Übersicht, doppelte IP-Adressen, Backups vergleichen, Rückgängig, Zugang nur zum Ansehen** | mit Tests und in der Demo geprüft, im echten Einsatz noch nicht. Rückgängig schickt Befehle derselben Art wie jedes Aufspielen |
+| **Switche melden selbst** (Syslog) | Empfang mit Tests geprüft. Woran CNI „Link weg“, Loop usw. erkennt, stammt aus den Handbüchern der Hersteller – an echten Switchen noch nicht |
+| **Stromausfall-Schutz der Dateien** | mit Tests geprüft (beschädigte Dateien nachgestellt), kein Test mit wirklich gezogenem Stecker am Pi |
+| **Windows:** zweite IP per Knopf, Windows-Benachrichtigung | die zweite IP läuft beim Bauen auf einem echten Windows durch (setzen und entfernen); auf einem Laptop mit der Rückfrage nach Admin-Rechten und die Benachrichtigung am Bildschirm noch nicht bestätigt |
 
 Was das für dich heißt:
 

@@ -49,6 +49,8 @@ Meldet ein Switch Probleme, steht das direkt auf seiner Frontplatte (z. B. „1 
 | IGMP | In jedem Netz mit IGMP ein Querier? Überall gleich eingestellt? |
 | Fehler auf Ports | Steigen irgendwo die Fehlerzähler? |
 | Geschwindigkeit der Ports | Ports mit nur 10 Mbit/s (meist ein defektes Kabel); Ports mit 100 Mbit/s als Hinweis |
+| Doppelte IP-Adressen | Benutzen zwei Geräte dieselbe Adresse? |
+| Firmware | Haben gleiche Switche denselben Stand? Abweichungen sind ein Hinweis, kein Fehler |
 | Meldungen | offene und quittierte |
 | Vorgemerkte Änderungen | noch nicht angewendet? |
 
@@ -205,6 +207,7 @@ Alle Geräte im Netz: CNI führt die MAC-Tabellen aller Switche zusammen.
 - Der **Farbpunkt** vor dem VLAN ist die Farbe des Netzes – so siehst du auf einen Blick, wer im selben Netz hängt.
 - **Nur direkt angeschlossene:** blendet Einträge auf Uplinks aus – so steht jedes Gerät nur einmal da, an seinem echten Port.
 - **Sortieren** nach Port, IP, Name oder VLAN.
+- **Doppelte IP-Adressen:** Haben zwei Geräte dieselbe Adresse, steht oben ein Hinweis und hinter der Adresse **doppelt**. Die Adresse im Hinweis antippen zeigt nur die betroffenen Geräte. CNI meldet es auch (siehe [Meldungen](10-dhcp-und-meldungen.md#meldungen)) – erst, wenn es bei zwei Prüfungen hintereinander so ist, denn beim Tauschen eines Geräts steht die alte MAC-Adresse noch kurz in den Tabellen der Switche. Erkennen kann CNI das nur bei Geräten, deren IP es kennt (siehe unten).
 - Der **Hersteller** kommt aus der MAC-Adresse.
 - **Gerät antippen:** Die Karte öffnet sich und zeigt, wo es steckt – sein Switch ist hervorgehoben, der Port blinkt orange, oben steht Gerät, Switch, Port und Raum (mit Knopf zu den Port-Details). Nach 5 Sekunden blendet die Markierung in einer Sekunde weich aus – die Karte bleibt dabei an derselben Stelle. ✕ nimmt sie sofort weg.
 

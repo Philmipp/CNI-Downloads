@@ -85,6 +85,26 @@ Ohne Passwort kann jeder, der im selben Netz ist, CNI bedienen. Am Raspberry Pi 
 - Im **Windows-Programm** stellst du das Passwort bei der **Freigabe im Netzwerk** ein (System → Allgemein); das eigene Fenster braucht keins.
 - Ein Passwort aus der `config.yaml` (`web: password:`) gilt weiter, solange in der Oberfläche keines gesetzt ist.
 
+## Zugang nur zum Ansehen
+
+Für Kollegen, FOH oder einen Bildschirm, die zuschauen, aber nichts verstellen sollen: ein zweites Passwort unter **System → Allgemein → Zugang nur zum Ansehen**.
+
+![Zugang nur zum Ansehen](bilder/nur-ansehen-karte.png)
+
+- Anmelden mit dem Benutzer **ansicht** und dem Passwort von dort. Den Zugang gibt es nur neben einem Passwort für CNI selbst (am Pi: „Zugang zur Oberfläche“, unter Windows: „Freigabe im Netzwerk“).
+- Zu sehen sind **Übersicht**, **Karte**, die **Fronten** der einzelnen Switche (mit deren PoE- und Glasfaser-Werten), **PoE** und **Glasfaser**, dazu der Show-Monitor und die Meldungen.
+
+  ![Die Nur-Ansicht](bilder/nur-ansehen.png)
+
+- Unter **Switche** steht jeder Switch groß, wie er im Rack aussieht. Ein Port lässt sich antippen: Es zeigt, was dort angeschlossen ist und wie viel gerade läuft – ohne Einstellungen.
+
+  ![Fronten in der Nur-Ansicht](bilder/nur-ansehen-fronten.png)
+
+- **Ändern geht nicht** – auch nicht quittieren, sperren oder PoE schalten. CNI lehnt das für diesen Zugang selbst ab; es hängt nicht nur daran, dass die Knöpfe fehlen.
+- Configs, Backups, Zugangsdaten, Projekte und die Clientliste als eigene Seite sieht dieser Zugang nicht.
+- **So sieht es aus** zeigt dir die Ansicht, ohne dich umzumelden. Zurück: oben auf „Vorschau“ tippen.
+- Das Fenster des Windows-Programms selbst hat immer den vollen Zugang.
+
 ## DHCP-Server (nur Raspberry Pi)
 
 Der Pi kann in jedem VLAN DHCP-Server sein – praktisch für Laptops, Tablets und Geräte, die eine Adresse brauchen.
@@ -116,6 +136,9 @@ CNI prüft laufend und meldet:
 - steigende Fehler auf einem Port,
 - Port stark ausgelastet (Schwelle einstellbar, Standard 90 %),
 - IGMP ohne Querier,
+- zwei Geräte mit derselben IP-Adresse,
+- der Switch meldet selbst: Loop erkannt, Lüfter, Netzteil, Temperatur, PoE-Fehler (nur wenn er seine Meldungen an CNI schickt – nächster Abschnitt),
+- nach einem Stromausfall war eine Datei von CNI beschädigt, und CNI hat den letzten guten Stand genommen,
 - Aufspielen fehlgeschlagen,
 - optional: SSH-Anmeldung schlägt fehl.
 
@@ -132,6 +155,44 @@ Offene Meldungen zählt die Sprechblase oben rechts; antippen zeigt die Liste. B
 **Einstellen:** **System → Allgemein → Benachrichtigungen** – welche Meldungen du willst, Auslastungs-Schwelle, **Testmeldung senden**.
 
 ![Benachrichtigungen einstellen](bilder/system-benachrichtigungen.png)
+
+**Windows-Programm:** Ist das Fenster minimiert oder hinter anderen Programmen, zeigt Windows eine neue Meldung zusätzlich als Benachrichtigung unten rechts. Abschalten oder ausprobieren: der Haken **Windows-Benachrichtigung** in derselben Karte (mit „testen“). Das Programm muss dafür laufen – ist das Fenster geschlossen, meldet nichts mehr. Die Benachrichtigung erscheint unter dem Namen „Windows PowerShell“; darüber löst CNI sie aus.
+
+## Switche melden selbst
+
+Normalerweise fragt CNI die Switche alle paar Sekunden ab. Die Switche können ihre Meldungen zusätzlich von sich aus an CNI schicken (Syslog). Das bringt drei Dinge:
+
+- **„Link weg“ kommt sofort an.** CNI liest den Switch dann gleich neu, statt bis zur nächsten Abfrage zu warten.
+- **Ganz kurze Aussetzer zählen mit.** Ein Wackelkontakt, der zwischen zwei Abfragen kommt und geht, fiel sonst nicht auf.
+- **Loop, Lüfter, Netzteil, Temperatur und PoE-Fehler** erfährt CNI überhaupt nur so – und meldet sie weiter.
+
+**System → Allgemein → Switche melden selbst** zeigt, ob der Empfang läuft und welcher Switch schon schickt:
+
+![Switche melden selbst](bilder/switche-melden.png)
+
+- **Aruba:** **Bei … einrichten** merkt je Switch eine Zeile vor (`logging <Adresse von CNI>`). Wie immer kommt sie erst nach der Vorschau unter **Änderungen** auf den Switch.
+- **Netgear, TP-Link, HP 1810, andere:** In der Weboberfläche des Switches als **Syslog-Server** die Adresse eintragen, die in der Karte steht.
+- **Standard-Config:** Dieselbe Zeile gehört in eure Standard-Config. Sonst ist sie nach dem Zurücksetzen weg.
+- Die letzten Meldungen eines Switches stehen unter **Switche → Ports** in **Meldungen des Switches** (die letzten 200, bis CNI neu startet).
+
+  ![Meldungen eines Switches](bilder/switch-meldungen.png)
+
+- CNI hört auf Port 514 (UDP). Unter Windows muss die Firewall das Programm zulassen (dieselbe Frage wie beim ersten Start). Anderer Port oder ganz aus: `syslog_port` in der `config.yaml` (0 = aus).
+- Wechselt CNI seine Adresse (anderer Pi, Laptop statt Pi), schicken die Switche weiter an die alte. Die Karte zeigt dann „schickt noch nichts an CNI“ – einmal neu einrichten.
+- Meldungen von Adressen, die CNI nicht als Switch kennt, zeigt die Karte unten. Der Inhalt einer Meldung wird nur angezeigt, nie ausgeführt.
+
+Noch nicht an echten Switchen erprobt: Die Muster, an denen CNI „Link weg“, Loop und die anderen Arten erkennt, stammen aus den Handbüchern der Hersteller.
+
+## Wenn dem Pi der Strom wegbleibt
+
+Auf einer Produktion zieht früher oder später jemand den Stecker. CNI schreibt seine eigenen Dateien deshalb so, dass dabei nichts kaputtgeht:
+
+- Eine Datei wird immer **ganz oder gar nicht** ersetzt. Eine halbe Switch-Liste oder leere Einstellungen gibt es nicht.
+- Vom Stand davor bleibt eine **Reserve** liegen (`….bak` im Datenordner). Ist eine Datei nach einem Stromausfall trotzdem leer oder beschädigt, nimmt CNI die Reserve und meldet das („Beschädigte Datei – letzter guter Stand genommen“). Dann kurz prüfen, ob die letzte Änderung noch da ist.
+- Das gilt für Switch-Liste, Einstellungen, Zugangsdaten, Projekte, Räume, gesperrte Ports, DHCP-Bereiche, Standard-Configs und den Verlauf – auf dem Pi wie unter Windows.
+- Ein **Update** tauscht das Programm in einem Schritt: Bleibt dabei der Strom weg, ist entweder noch das alte oder schon das neue da.
+
+Was das nicht ist: ein Schreibschutz für die ganze SD-Karte. Das Betriebssystem des Pi schreibt weiter wie gewohnt. Eine Sicherung von CNI (System → Backups → **CNI sichern**) vor einer Produktion bleibt eine gute Idee.
 
 ## Push aufs Handy
 
